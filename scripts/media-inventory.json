@@ -138,7 +138,7 @@
       "asset": "book/assets/blender/mesh-oblique.jpg",
       "source": "scripts/prepare_blender_figures.py",
       "kind": "annotated-user-screenshot",
-      "sha256": "8a4f90e17bab8d92a0d65c9d85a72121d1974129543c818ba1b92e9f2f46d80c",
+      "sha256": "afed416aa27fb0d86496c3a1d5865a4de210938be8c41bfd056cf47a3db6cedb",
       "inputs": [
         {
           "path": "scripts/data/blender-screenshots/mesh-oblique.png",
@@ -150,7 +150,7 @@
       "asset": "book/assets/blender/mesh-reference.jpg",
       "source": "scripts/prepare_blender_figures.py",
       "kind": "annotated-user-screenshot",
-      "sha256": "9fd4236d63474023ba80e60e404706cf5586e037e3f725a73bf73331353c18a1",
+      "sha256": "1f1be821bad1e02556bd988d97b2442688724b9d0fd7ee6ee8fab4e4fae64cbb",
       "inputs": [
         {
           "path": "scripts/data/blender-screenshots/reference-front.png",
@@ -1495,6 +1495,30 @@
       "source": "scripts/draw_simulation_workflow.py",
       "kind": "script-rendered",
       "sha256": "02b90899debcebc3758f8a06c34b82628e1c968b1a20f67528695c2ccd7a5401"
+    },
+    {
+      "asset": "book/assets/software-cameras/render-a.png",
+      "source": "scripts/draw_software_cameras.py",
+      "kind": "script-rendered",
+      "sha256": "10ef74fe1082106f5f7c5e5d5c830c938a1fae8a26e420a78c3a00625e6d0297"
+    },
+    {
+      "asset": "book/assets/software-cameras/render-b.png",
+      "source": "scripts/draw_software_cameras.py",
+      "kind": "script-rendered",
+      "sha256": "d25b07ff9ab9fcd7b87b32a5c5d32ccbcca2641399d014cff344c1ee465c5d47"
+    },
+    {
+      "asset": "book/assets/software-cameras/setup-a.png",
+      "source": "scripts/draw_software_cameras.py",
+      "kind": "script-rendered",
+      "sha256": "79f9eaeb7ae0947bbca259132c1a2f500814cd8ca4c715fe89cde2d7f0d710f6"
+    },
+    {
+      "asset": "book/assets/software-cameras/setup-b.png",
+      "source": "scripts/draw_software_cameras.py",
+      "kind": "script-rendered",
+      "sha256": "dd7512b3e528898828883cb0fdb4a02c72593784c06352a9d0cc4ade67be9d84"
     },
     {
       "asset": "book/assets/software-physics/box-fall-01.png",

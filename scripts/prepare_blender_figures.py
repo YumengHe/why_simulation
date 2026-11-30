@@ -40,13 +40,19 @@ def annotated(name, rect, filename, labels):
     ImageDraw.Draw(canvas).rectangle((0, 112, width, width + 112), fill='#303030')
     canvas.paste(photo, (left, top))
     draw = ImageDraw.Draw(canvas)
-    for text, x, point, color in labels:
-        draw.text((x, 25), text, fill=INK, font=font(34))
-        start = (x + draw.textlength(text, font=font(34)) / 2, 75)
+    draw.text((28, 12), 'Blender · 3D viewport', fill=INK, font=font(30))
+    for number, (text, x, point, color) in enumerate(labels, 1):
+        # Matching numbered keys avoid long leaders across the model.
+        draw.ellipse((x, 62, x+34, 96), fill=color)
+        draw.text((x+17, 79), str(number), fill=PAPER, font=font(24), anchor='mm')
+        draw.text((x+45, 63), text, fill=INK, font=font(29))
         px = left + (point[0] - rect[0]) * photo.width / source.width
         py = top + (point[1] - rect[1]) * photo.height / source.height
-        draw.line([start, (start[0], 85), (px, py)], fill=color, width=4)
-        draw.ellipse((px-6, py-6, px+6, py+6), fill=color, outline=PAPER, width=2)
+        bx, by = px - 48, py - 42
+        draw.line([(bx, by), (px, py)], fill=color, width=3)
+        draw.ellipse((px-4, py-4, px+4, py+4), fill=color, outline=PAPER, width=1)
+        draw.ellipse((bx-18, by-18, bx+18, by+18), fill=color, outline=PAPER, width=2)
+        draw.text((bx, by), str(number), fill=PAPER, font=font(26), anchor='mm')
     canvas.save(OUTPUT / filename, quality=92, subsampling=0)
 
 
@@ -78,8 +84,8 @@ def main():
         ('2D reference image', 500, (1474, 490), GOLD),
     ])
     annotated('mesh-oblique.png', (45, 110, 710, 948), 'mesh-oblique.jpg', [
-        ('Small flat faces', 48, (240, 469), BLUE),
-        ('Reference image', 530, (701, 288), GOLD),
+        ('3D mesh', 45, (240, 469), BLUE),
+        ('2D reference image', 500, (701, 288), GOLD),
     ])
     crop('workspace.png', (1230, 530, 1835, 1210), 880).save(OUTPUT/'scene-viewport.jpg', quality=92, subsampling=0)
     crop('workspace.png', (240, 800, 1100, 1630), 880).save(OUTPUT/'render-gray.jpg', quality=92, subsampling=0)

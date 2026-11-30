@@ -6,10 +6,10 @@
   <title>3D software · Why Simulation?</title>
   <meta name="description" content="An introduction to Blender, Maya, and MeshLab, illustrated with modeling, rendering, animation, and rigid-body physics examples.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/book.css?v=bab7b102421a">
-  <script src="assets/book.js?v=bab7b102421a" defer></script>
-  <script src="assets/articulation.js?v=bab7b102421a" defer></script>
-  <script src="assets/frames.js?v=bab7b102421a" defer></script>
+  <link rel="stylesheet" href="assets/book.css?v=8993bb0b0a25">
+  <script src="assets/book.js?v=8993bb0b0a25" defer></script>
+  <script src="assets/articulation.js?v=8993bb0b0a25" defer></script>
+  <script src="assets/frames.js?v=8993bb0b0a25" defer></script>
 
 </head>
 <body data-review-additions="false">
@@ -72,46 +72,52 @@
     <p>The gray model is made of small, flat faces. Together, they form the head, hat, and other parts. The colored rectangle is a <strong>2D reference image</strong> used as a guide while modeling.</p>
     <div class="blender-image-pair">
       <figure class="blender-figure">
-        <a href="assets/blender/mesh-reference.jpg" data-enlarge aria-label="Enlarge the mesh and reference-image labels"><img src="assets/blender/mesh-reference.jpg" width="880" height="992" alt="A gray mesh in front of a colored reference image. Blue points to the mesh; gold points to the orange boundary of the reference image."><span class="figure-enlarge" aria-hidden="true">⤢</span></a>
-        <figcaption><strong>Modeling against a reference.</strong> The orange outline marks the selected reference image.</figcaption>
+        <a href="assets/blender/mesh-reference.jpg" data-enlarge aria-label="Enlarge the mesh and reference-image labels"><img src="assets/blender/mesh-reference.jpg" width="880" height="992" alt="A gray mesh in front of a colored reference image. In this Blender 3D viewport screenshot, blue marker 1 identifies the mesh and gold marker 2 identifies the reference-image boundary."><span class="figure-enlarge" aria-hidden="true">⤢</span></a>
+        <figcaption><strong>Modeling in Blender.</strong> Marker 1 identifies the 3D mesh; marker 2 points to the orange boundary of the selected 2D reference image.</figcaption>
       </figure>
       <figure class="blender-figure">
-        <a href="assets/blender/mesh-oblique.jpg" data-enlarge aria-label="Enlarge the angled mesh view"><img src="assets/blender/mesh-oblique.jpg" width="880" height="992" alt="An angled Blender view showing the model’s small flat faces and the flat reference image behind it."><span class="figure-enlarge" aria-hidden="true">⤢</span></a>
-        <figcaption><strong>Inspecting from another angle.</strong> The model has depth; the reference remains a flat picture.</figcaption>
+        <a href="assets/blender/mesh-oblique.jpg" data-enlarge aria-label="Enlarge the angled mesh view"><img src="assets/blender/mesh-oblique.jpg" width="880" height="992" alt="Blender 3D viewport screenshot from another angle. Blue marker 1 identifies the 3D mesh; gold marker 2 points to the boundary of the flat 2D reference image."><span class="figure-enlarge" aria-hidden="true">⤢</span></a>
+        <figcaption><strong>Another angle in Blender’s 3D viewport.</strong> The mesh (1) has depth. The reference image (2) is a flat picture behind it; its rectangular boundary is visible.</figcaption>
       </figure>
     </div>
     <p>We can move around the model in Blender’s <strong>3D viewport</strong>—the editing area—to inspect its shape. A reference picture helps with modeling; it is not the camera or the finished render. <a href="https://docs.blender.org/manual/en/4.5/modeling/empties.html#image">Blender’s reference-image guide</a> explains this setup.</p>
 
     <h4>2. Choose the virtual camera’s view</h4>
     <p>Think of placing a camera in front of a sculpture. In Blender, we position a virtual camera, aim it at the model, and choose how much of the scene fits in the frame. This camera defines the view used for the final image.</p>
-    <div id="camera-view-examples" class="blender-camera-examples">
-      <p>The yellow wireframe below is the <strong>camera object</strong> in the scene. Each row pairs a camera setup with a preview of the model from that viewpoint.</p>
-      <div class="blender-image-pair">
-        <figure class="blender-figure">
-          <a href="assets/blender/camera-setup-a.jpg" data-enlarge aria-label="Enlarge camera position A"><img src="assets/blender/camera-setup-a.jpg" width="880" height="992" loading="lazy" alt="Camera setup A: a yellow camera wireframe stands to the left of the portrait model. A gold leader identifies the virtual camera."><span class="figure-enlarge" aria-hidden="true">⤢</span></a>
-          <figcaption><strong>Camera position A.</strong> An outside view shows where the camera sits relative to the model.</figcaption>
+    <div id="camera-view-examples" class="cabinet-camera-example">
+      <p>To see the camera setup clearly, return to our cabinet. <strong>Each left-hand diagram shows a camera in the scene; the image on its right is rendered by that exact camera.</strong> The outside viewpoint used to draw the diagrams stays fixed.</p>
+      <div class="cabinet-camera-legend" aria-label="Camera diagram legend">
+        <span><i class="camera-position-key" aria-hidden="true"></i>Gold dot: camera position</span>
+        <span><i class="camera-direction-key" aria-hidden="true">→</i>Blue arrow: viewing direction</span>
+        <span><i class="camera-field-key" aria-hidden="true"></i>Gold outline and tint: field of view</span>
+      </div>
+      <div class="cabinet-camera-row">
+        <figure>
+          <img src="assets/software-cameras/setup-a.png" width="960" height="820" loading="lazy" alt="Fixed outside view of the cabinet with camera A in front. A gold dot marks its position, a blue arrow points toward the cabinet, and a gold view pyramid opens around the cabinet.">
+          <figcaption><strong>A · Camera in front.</strong> The arrow aims at the cabinet’s center.</figcaption>
         </figure>
-        <figure class="blender-figure">
-          <a href="assets/blender/camera-view-a.jpg" data-enlarge aria-label="Enlarge viewpoint A"><img src="assets/blender/camera-view-a.jpg" width="880" height="992" loading="lazy" alt="Viewpoint A shows the hat and rounded head, while the model’s eyes and nose are hidden. Blender’s grid and guide lines remain visible."><span class="figure-enlarge" aria-hidden="true">⤢</span></a>
-          <figcaption><strong>View A.</strong> The eyes and nose are hidden from this angle.</figcaption>
+        <figure>
+          <img src="assets/software-cameras/render-a.png" width="960" height="820" loading="lazy" alt="Image rendered by camera A: the same closed cabinet seen from the front, with its blue drawer, gold door, and fixed handles.">
+          <figcaption><strong>A · Corresponding image.</strong> The drawer and door are seen from the front.</figcaption>
         </figure>
       </div>
-      <div class="blender-image-pair">
-        <figure class="blender-figure">
-          <a href="assets/blender/camera-setup-b.jpg" data-enlarge aria-label="Enlarge camera position B"><img src="assets/blender/camera-setup-b.jpg" width="880" height="992" loading="lazy" alt="Camera setup B: the selected yellow camera is in the lower right, facing the portrait model. A gold leader identifies it."><span class="figure-enlarge" aria-hidden="true">⤢</span></a>
-          <figcaption><strong>Camera position B.</strong> The camera looks toward the model from another position.</figcaption>
+      <div class="cabinet-camera-row">
+        <figure>
+          <img src="assets/software-cameras/setup-b.png" width="960" height="820" loading="lazy" alt="The same fixed outside view, with camera B moved to the cabinet’s front-right. Its blue viewing arrow and gold field-of-view pyramid point toward the same cabinet center.">
+          <figcaption><strong>B · Camera at the front-right.</strong> Move around the cabinet and aim at the same center.</figcaption>
         </figure>
-        <figure class="blender-figure">
-          <a href="assets/blender/camera-view-b.jpg" data-enlarge aria-label="Enlarge viewpoint B"><img src="assets/blender/camera-view-b.jpg" width="880" height="992" loading="lazy" alt="Viewpoint B shows the portrait’s eyes, nose, blue hat, and orange scarf, with Blender’s grid and guide lines still visible."><span class="figure-enlarge" aria-hidden="true">⤢</span></a>
-          <figcaption><strong>View B.</strong> The eyes and nose are now visible.</figcaption>
+        <figure>
+          <img src="assets/software-cameras/render-b.png" width="960" height="820" loading="lazy" alt="Image rendered by camera B: the cabinet’s front and right side are visible, using the same model, materials, lights, and lens as camera A.">
+          <figcaption><strong>B · Corresponding image.</strong> The right side becomes visible beside the front.</figcaption>
         </figure>
       </div>
-      <p><strong>A different viewpoint reveals different parts of the same model.</strong> We can choose another camera view without rebuilding the mesh. The grid and black guide lines in these previews are Blender overlays, not part of the portrait.</p>
+      <p><strong>Only the camera’s position and orientation change.</strong> The cabinet, materials, lighting, lens, and image size stay the same. The gold outline shows a portion of the camera’s view pyramid; it opens outward as distance from the camera increases. The marked position, direction, and view boundaries are calculated from the same camera settings used to render the image.</p>
+      <p class="cabinet-camera-note">The cabinet images are rendered in Blender from a script. Camera symbols, arrows, and view boundaries are explanatory overlays on the outside-view diagrams.</p>
     </div>
     <figure class="book-diagram" id="diagram-3d-software-flow-1" data-diagram="3d-software-flow-1" aria-labelledby="diagram-3d-software-flow-1-title"><div class="diagram-panel"><div class="diagram-heading"><span class="diagram-kicker">Workflow</span><h3 id="diagram-3d-software-flow-1-title">Scene, camera, and rendering</h3></div><ol class="diagram-flow"><li><div class="diagram-card"><span class="diagram-card-label">01</span><strong class="diagram-card-title">3D scene</strong><div class="diagram-card-text"><p>Model, materials, and lights.</p></div></div><svg class="diagram-arrow diagram-arrow--down" viewBox="0 0 16 24" aria-hidden="true" focusable="false"><path d="M8 1V23m-5-5 5 5 5-5"/></svg></li><li><div class="diagram-card"><span class="diagram-card-label">02</span><strong class="diagram-card-title">Virtual camera</strong><div class="diagram-card-text"><p>Choose the viewpoint and framing.</p></div></div><svg class="diagram-arrow diagram-arrow--down" viewBox="0 0 16 24" aria-hidden="true" focusable="false"><path d="M8 1V23m-5-5 5 5 5-5"/></svg></li><li><div class="diagram-card"><span class="diagram-card-label">03</span><strong class="diagram-card-title">Render</strong><div class="diagram-card-text"><p>Calculate a 2D picture from that view.</p></div></div></li></ol></div></figure>
 
     <h4>3. Render the surface appearance</h4>
-    <p>With the camera set, the renderer calculates the output image. Blender displays it in the <strong>Render Result</strong> window.</p>
+    <p>With the camera set, the renderer calculates the output image. Returning to the portrait example, Blender displays that image in the <strong>Render Result</strong> window.</p>
     <div class="blender-image-pair blender-view-pair">
       <figure class="blender-figure">
         <a href="assets/blender/scene-viewport.jpg" data-enlarge aria-label="Enlarge the 3D editing view"><img src="assets/blender/scene-viewport.jpg" width="880" height="989" loading="lazy" alt="The gray portrait model standing in Blender’s 3D viewport, with a perspective grid around it."><span class="figure-enlarge" aria-hidden="true">⤢</span></a>

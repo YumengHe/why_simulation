@@ -41,6 +41,7 @@ DIRECTORIES={
     'simulation-platforms':'draw_simulation_platforms.py',
     'maya':'draw_maya_examples.py',
     'software-physics':'render_blender_physics.py',
+    'software-cameras':'draw_software_cameras.py',
 }
 DIAGRAM_SCRIPTS={
     'draw_voxel_cabinet.py':{'cabinet-representation-voxels'},

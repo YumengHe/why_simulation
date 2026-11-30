@@ -784,3 +784,18 @@ sup.citation a{text-decoration:none}
 .reference-list li::marker{color:var(--muted)}
 .reference-list li:target{background:var(--gold-soft);outline:6px solid var(--gold-soft)}
 .reference-list em{font-style:italic}
+
+/* Matched camera setups and actual camera renders share one fixed canvas. */
+.cabinet-camera-example{margin:20px 0 26px}
+.cabinet-camera-legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0;color:var(--muted);font-size:13px;line-height:1.5}
+.cabinet-camera-legend>span{display:inline-flex;align-items:center;gap:8px}
+.camera-position-key{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ad7d22}
+.camera-direction-key{font-style:normal;font-size:22px;line-height:1;color:#3b79a1}
+.camera-field-key{display:inline-block;width:19px;height:11px;border:1px solid #ad7d22;background:#eee3c5}
+.cabinet-camera-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:860px;margin:24px auto 32px;align-items:start}
+.cabinet-camera-row figure{margin:0;min-width:0}
+.cabinet-camera-row img{display:block;width:100%;height:auto;aspect-ratio:960/820;border:1px solid var(--line);border-radius:6px}
+.cabinet-camera-row figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
+.cabinet-camera-row figcaption strong{color:var(--ink)}
+.cabinet-camera-note{font-size:13px;color:var(--muted)}
+@container(max-width:580px){.cabinet-camera-row{grid-template-columns:1fr;gap:20px;max-width:440px}.cabinet-camera-legend{gap:8px 16px}}
