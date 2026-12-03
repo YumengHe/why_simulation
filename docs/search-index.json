@@ -2,17 +2,12 @@
   {
     "title": "Overview",
     "url": "overview.html#chapter-start",
-    "text": "Overview Why simulation? It lets us try an action in a modeled world, calculate what happens, and repeat the experiment with different conditions. This free online book follows one familiar task: opening a drawer. We begin with how AI models understand instructions, then build the 3D object and describe how it moves. Simple explanations, illustrations, and moving examples connect these ideas. Language, vision, and robot actions — understanding a request, reading a picture, and choosing a movement. 3D representation, rendering, reconstruction, and generation — what is stored, how it becomes an image, and how methods create it. Articulated objects — parts, joints, and URDF files. Simulation — preparing a physical model, testing forces, and adding robot interaction."
+    "text": "Overview Why simulation? It lets us try an action in a modeled world, calculate what happens, and repeat the experiment with different conditions. This free online book follows one familiar task: opening a drawer. We begin with how AI models understand instructions, then build the 3D object and describe how it moves. Simple explanations, illustrations, and moving examples connect these ideas. LLM, VLM and VLA — understanding a request, reading a picture, and choosing a movement. 3D representation, rendering, reconstruction, and generation — what is stored, how it becomes an image, and how methods create it. Articulated objects — parts, joints, and URDF files. Simulation — preparing a physical model, testing forces, and adding robot interaction."
   },
   {
-    "title": "Contributing",
+    "title": "Co-authors",
     "url": "overview.html#contributing",
-    "text": "Contributing This book is developed by Yumeng He and Chenfanfu Jiang . You can contact either author through their linked homepage."
-  },
-  {
-    "title": "Version",
-    "url": "overview.html#version",
-    "text": "Version 0.1.0"
+    "text": "Co-authors Yumeng He , University of California, Los Angeles Chenfanfu Jiang , University of California, Los Angeles Beixi Du , Cornell University"
   },
   {
     "title": "Community Contributors",
@@ -22,12 +17,12 @@
   {
     "title": "Citation",
     "url": "overview.html#citation",
-    "text": "Citation To cite this online book, use: Yumeng He and Chenfanfu Jiang. Why Simulation? 2026. Version 0.1.0. BibTeX Copy BibTeX @misc{he2026whysimulation, author = {He, Yumeng and Jiang, Chenfanfu}, title = {Why Simulation?}, year = {2026}, howpublished = {Online book}, url = {https://heyumeng.com/why_simulation/overview.html}, note = {Version 0.1.0} } Download BibTeX"
+    "text": "Citation To cite this online book, use: BibTeX Copy BibTeX @misc{he2026whysimulation, author = {He, Yumeng and Jiang, Chenfanfu and Du, Beixi}, title = {Why Simulation?}, year = {2026}, howpublished = {Online book}, url = {https://heyumeng.com/why_simulation/overview.html}, note = {Version 0.1.0} } Download BibTeX"
   },
   {
-    "title": "1. Language, vision, and robot actions",
+    "title": "1. LLM, VLM and VLA",
     "url": "llm-vlm-vla.html#chapter-start",
-    "text": "1. Language, vision, and robot actions Explaining how to open a drawer, finding its handle in a picture, and commanding a robot to pull it require different abilities. This chapter uses the same cabinet to introduce three kinds of model: a large language model (LLM) , a vision-language model (VLM) , and a vision-language-action model (VLA) . We will compare what information each receives and what it produces. We will also distinguish understanding a picture from generating one, and see how an assistant can call another model to help with either task. One cabinet, three abilities Explain the task. Locate the handle. Choose an action. The inputs and outputs of the three cabinet examples Model Example input Example output LLM “How do I open a drawer?” Written instructions. VLM Cabinet image + “Where is the handle?” An answer based on the image. VLA Robot camera image + “Open the drawer.” Movement and gripper commands."
+    "text": "1. LLM, VLM and VLA Explaining how to open a drawer, finding its handle in a picture, and commanding a robot to pull it require different abilities. This chapter uses the same cabinet to introduce three kinds of model: a large language model (LLM) , a vision-language model (VLM) , and a vision-language-action model (VLA) . We will compare what information each receives and what it produces. We will also distinguish understanding a picture from generating one, and see how an assistant can call another model to help with either task. One cabinet, three abilities Explain the task. Locate the handle. Choose an action. The inputs and outputs of the three cabinet examples Model Example input Example output LLM “How do I open a drawer?” Written instructions. VLM Cabinet image + “Where is the handle?” An answer based on the image. VLA Robot camera image + “Open the drawer.” Movement and gripper commands."
   },
   {
     "title": "LLM: work with language",

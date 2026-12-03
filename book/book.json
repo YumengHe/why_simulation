@@ -10,7 +10,7 @@
     },
     {
       "number": "1",
-      "title": "Language, vision, and robot actions",
+      "title": "LLM, VLM and VLA",
       "source": "chapters/llm-vlm-vla.html",
       "output": "llm-vlm-vla.html",
       "description": "Compare LLM, VLM, and VLA with a cabinet: language, image understanding, image generation, model tools, and robot actions.",
@@ -353,5 +353,6 @@
       "nerf-query-inputs": "field-rendering.html"
     }
   },
-  "review_highlight_additions": false
+  "review_highlight_additions": false,
+  "version": "0.1.0"
 }

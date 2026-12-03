@@ -109,7 +109,7 @@ def build():
             if group:
                 group_config = config['groups'][group]
                 group_review = ' draft-addition' if group_config.get('review_added') else ''
-                navigation += f'<li class="chapter-group"><span class="chapter-group-title{group_review}"><span class="nav-number">{escape(group_config["number"])}.</span>{escape(group_config["title"])}</span><ol class="chapter-children">'
+                navigation += f'<li class="chapter-group"><a class="chapter-group-title{group_review}" href="{escape(chapter["output"])}#chapter-start"><span class="nav-number">{escape(group_config["number"])}.</span>{escape(group_config["title"])}</a><ol class="chapter-children">'
             current_group = group
         subgroup = chapter.get('subgroup')
         if subgroup != current_subgroup:
@@ -117,7 +117,7 @@ def build():
                 navigation += '</ol></li>'
             if subgroup:
                 subgroup_title = config['groups'][group]['subgroups'][subgroup]
-                navigation += f'<li class="chapter-subgroup"><span class="chapter-subgroup-title">{escape(subgroup_title)}</span><ol class="chapter-subpages">'
+                navigation += f'<li class="chapter-subgroup"><a class="chapter-subgroup-title" href="{escape(chapter["output"])}#chapter-start">{escape(subgroup_title)}</a><ol class="chapter-subpages">'
             current_subgroup = subgroup
         number = f'<span class="nav-number">{escape(chapter["number"])}{"" if group else "."}</span>' if chapter.get('number') else ''
         chapter_review = ' draft-addition' if chapter.get('review_added') else ''
@@ -152,6 +152,7 @@ def build():
         replacements = {
             'page_title': escape(chapter['title']), 'book_title': escape(config['title']),
             'home_page': escape(chapters[0]['output']),
+            'book_version': escape(config['version']),
             'description': escape(chapter.get('description', chapter['title'])),
             'repository': escape(config['repository']), 'navigation': navigation.replace('href="'+escape(chapter['output'])+'#', 'href="#'),
             'content': chapter['content'], 'pagination': pagination, 'source': escape(chapter['source']),
