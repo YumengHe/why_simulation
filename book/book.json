@@ -18,115 +18,70 @@
     },
     {
       "number": "2.1",
-      "title": "Overview: 3D representations",
+      "title": "What is a 3D representation?",
       "source": "chapters/3d-generation.html",
       "output": "3d-generation.html",
-      "description": "How do we represent a 3D cabinet? \u2014 what is stored in 3D.",
-      "group": "3d-generation",
-      "review_added": true,
-      "subgroup": "representation"
+      "description": "We follow one cabinet through several ways of describing it. Start with familiar 2D files and editing workflows, then choose the representation that supports your next task.",
+      "group": "3d-generation"
     },
     {
       "number": "2.2",
-      "title": "Meshes: representation",
+      "title": "Mesh",
       "source": "chapters/meshes.html",
       "output": "meshes.html",
-      "description": "Meshes: surfaces and useful detail \u2014 what is stored in 3D.",
-      "group": "3d-generation",
-      "subgroup": "representation"
+      "description": "A mesh describes surfaces with connected faces. We first inspect and render the cabinet’s mesh, then follow two ways to obtain it: reconstruct a photographed object or generate a proposed asset.",
+      "group": "3d-generation"
     },
     {
       "number": "2.3",
-      "title": "CAD: functions, surfaces, and meshes",
-      "source": "chapters/cad.html",
-      "output": "cad.html",
-      "description": "Describe the cabinet handle with a function, form bounded CAD surfaces, generate meshes, and change design dimensions.",
-      "group": "3d-generation",
-      "subgroup": "representation"
+      "title": "Point cloud",
+      "source": "chapters/point-clouds.html",
+      "output": "point-clouds.html",
+      "description": "A point cloud records positions on the cabinet. We examine the stored samples, then compare how COLMAP, DUSt3R, and VGGT reconstruct them from photographs and how Point-E generates a proposed cloud.",
+      "group": "3d-generation"
     },
     {
-      "source": "chapters/gaussians-and-fields.html",
-      "output": "gaussians-and-fields.html",
       "number": "2.4",
-      "title": "Gaussians and fields: representation",
-      "subgroup": "representation",
-      "group": "3d-generation",
-      "description": "Gaussians and spatial fields \u2014 what is stored in 3D."
+      "title": "CAD",
+      "source": "chapters/cad.html",
+      "output": "cad.html",
+      "description": "CAD can describe the cabinet handle with bounded mathematical surfaces and keep an editable construction. We follow its functions, dimensions, mesh export, and methods that create CAD from text, points, or images.",
+      "group": "3d-generation"
     },
     {
       "number": "2.5",
-      "title": "Meshes: rendering with a camera",
-      "source": "chapters/rendering.html",
-      "output": "rendering.html",
-      "description": "Cameras and mesh rendering \u2014 how a camera view is calculated.",
-      "group": "3d-generation",
-      "subgroup": "rendering"
+      "title": "NeRF and radiance fields",
+      "source": "chapters/nerf.html",
+      "output": "nerf.html",
+      "description": "This appearance-focused route explains how a field produces pictures and how photographs can teach that field. Read it when your task involves reconstructing views; surface geometry and physical setup are covered in the mesh and simulation chapters.",
+      "group": "3d-generation"
     },
     {
-      "source": "chapters/gaussian-rendering.html",
-      "output": "gaussian-rendering.html",
       "number": "2.6",
-      "title": "Gaussians: rendering",
-      "subgroup": "rendering",
+      "title": "3DGS / 4DGS",
+      "source": "chapters/gaussian-splatting.html",
+      "output": "gaussian-splatting.html",
+      "description": "Gaussians describe appearance using soft elements in 3D. We follow what is stored, how it is rendered, and how it is reconstructed or generated. The 2DGS comparison explains surface-focused reconstruction; 4D-GS adds changes over time.",
       "group": "3d-generation",
-      "description": "Gaussian projection and blending \u2014 how a camera view is calculated.",
       "scripts": [
         "representation-demo.js"
       ]
     },
     {
-      "source": "chapters/field-rendering.html",
-      "output": "field-rendering.html",
       "number": "2.7",
-      "title": "Radiance fields: rendering with NeRF",
-      "subgroup": "rendering",
-      "group": "3d-generation",
-      "description": "Radiance fields: rays to pixels \u2014 how a camera view is calculated."
+      "title": "Representation conversion",
+      "source": "chapters/representation-conversion.html",
+      "output": "representation-conversion.html",
+      "description": "Choose a conversion according to the information your next tool needs. Each arrow below describes a geometric operation, with an example using the same cabinet.",
+      "group": "3d-generation"
     },
     {
       "number": "2.8",
-      "title": "Reconstruction: cameras, points, and meshes",
-      "source": "chapters/cameras-and-geometry.html",
-      "output": "cameras-and-geometry.html",
-      "description": "Reconstruction with COLMAP, DUSt3R, and VGGT: cameras, pointmaps, point clouds, and surface meshes.",
-      "group": "3d-generation",
-      "review_added": true,
-      "subgroup": "reconstruction"
-    },
-    {
-      "number": "2.9",
-      "title": "Gaussians: reconstruction with 3DGS and 2DGS",
-      "source": "chapters/gaussian-splatting.html",
-      "output": "gaussian-splatting.html",
-      "description": "Fit a cabinet with 3D Gaussian volumes or 2D surface Gaussians, render new views, and extract surface geometry.",
-      "group": "3d-generation",
-      "review_added": true,
-      "subgroup": "reconstruction"
-    },
-    {
-      "number": "2.10",
-      "title": "Radiance fields: reconstruction with NeRF",
-      "source": "chapters/nerf.html",
-      "output": "nerf.html",
-      "description": "Reconstruct a cabinet with NeRF \u2014 how photographs or pretrained models produce 3D data.",
-      "group": "3d-generation",
-      "subgroup": "reconstruction"
-    },
-    {
-      "number": "2.11",
-      "title": "Generation: TRELLIS and Hunyuan3D",
-      "source": "chapters/generating-3d-assets.html",
-      "output": "generating-3d-assets.html",
-      "description": "Compare original TRELLIS and Hunyuan3D 2.0: multiple output representations, mesh generation, and texture generation.",
-      "group": "3d-generation",
-      "review_added": true,
-      "subgroup": "reconstruction"
-    },
-    {
-      "title": "3D software",
+      "title": "Software",
       "source": "chapters/3d-software.html",
       "output": "3d-software.html",
-      "description": "An introduction to Blender, Maya, and MeshLab, illustrated with modeling, rendering, animation, and rigid-body physics examples."
+      "description": "Use these tools to inspect, edit, assemble, render, and animate the representations introduced in this chapter. The same cabinet connects the examples.",
+      "group": "3d-generation"
     },
     {
       "number": "3.1",
@@ -141,7 +96,7 @@
       "title": "From 3D shape to a movable object",
       "source": "chapters/visual-to-simulation.html",
       "output": "visual-to-simulation.html",
-      "description": "Prepare a cabinet\u2019s visible parts and describe the joints that make it movable.",
+      "description": "Prepare a cabinet’s visible parts and describe the joints that make it movable.",
       "group": "articulated-objects"
     },
     {
@@ -165,7 +120,7 @@
       "title": "Changing a URDF",
       "source": "chapters/changing-urdf.html",
       "output": "changing-urdf.html",
-      "description": "Watch what happens when we change a drawer\u2019s direction, turn a hinge into a slide, remove a part, or swap shapes while keeping the joints.",
+      "description": "Watch what happens when we change a drawer’s direction, turn a hinge into a slide, remove a part, or swap shapes while keeping the joints.",
       "group": "articulated-objects"
     },
     {
@@ -184,7 +139,7 @@
       "scripts": [
         "physics-demo.js"
       ],
-      "description": "Compare chosen positions with simulated motion, then see how pulling force, mass, friction, and letting go change a drawer\u2019s movement.",
+      "description": "Compare chosen positions with simulated motion, then see how pulling force, mass, friction, and letting go change a drawer’s movement.",
       "group": "simulation"
     },
     {
@@ -192,7 +147,7 @@
       "title": "Preparing a simulation model",
       "source": "chapters/preparing-simulation.html",
       "output": "preparing-simulation.html",
-      "description": "Prepare a cabinet\u2019s parts, collision shapes, physical properties, and starting pose.",
+      "description": "Prepare a cabinet’s parts, collision shapes, physical properties, and starting pose.",
       "group": "simulation"
     },
     {
@@ -223,13 +178,7 @@
   "groups": {
     "3d-generation": {
       "number": "2",
-      "title": "3D representation, rendering, reconstruction & generation",
-      "review_added": true,
-      "subgroups": {
-        "representation": "A. Representation",
-        "rendering": "B. Rendering",
-        "reconstruction": "C. Reconstruction and generation"
-      }
+      "title": "3D representations"
     },
     "articulated-objects": {
       "number": "3",
@@ -277,82 +226,127 @@
       "drawer-motion-output": "mujoco-experiments.html",
       "simulation-render": "mujoco-experiments.html",
       "robot-pull-control": "robot-interaction.html",
-      "creating-an-object": "generating-3d-assets.html",
-      "building-and-storing": "generating-3d-assets.html",
-      "one-image-two-outputs": "generating-3d-assets.html",
-      "image-to-3d-to-image": "generating-3d-assets.html",
+      "creating-an-object": "meshes.html",
+      "building-and-storing": "meshes.html",
+      "one-image-two-outputs": "meshes.html",
+      "image-to-3d-to-image": "meshes.html",
       "simulation-asset": "visual-to-simulation.html",
       "movable-cabinet": "visual-to-simulation.html",
-      "from-shape-to-motion": "visual-to-simulation.html",
-      "representation-map": "gaussians-and-fields.html"
-    },
-    "gaussian-splatting.html": {
-      "blend-calculation": "gaussian-rendering.html",
-      "blend-description": "gaussian-rendering.html",
-      "blended-pixel": "gaussian-rendering.html",
-      "cabinet-opacity": "gaussian-rendering.html",
-      "cabinet-opacity-caption": "gaussian-rendering.html",
-      "cabinet-opacity-description": "gaussian-rendering.html",
-      "cabinet-opacity-example": "gaussian-rendering.html",
-      "cabinet-opacity-image": "gaussian-rendering.html",
-      "cabinet-opacity-value": "gaussian-rendering.html",
-      "cabinet-projection-description": "gaussian-rendering.html",
-      "cabinet-projection-player": "gaussian-rendering.html",
-      "cabinet-projection-video": "gaussian-rendering.html",
-      "front-opacity": "gaussian-rendering.html",
-      "opacity-blue-gradient": "gaussian-rendering.html",
-      "opacity-example": "gaussian-rendering.html",
-      "opacity-front-splat": "gaussian-rendering.html",
-      "opacity-gold-gradient": "gaussian-rendering.html",
-      "opacity-lab": "gaussian-rendering.html",
-      "opacity-value": "gaussian-rendering.html",
-      "projection-player": "gaussian-rendering.html",
-      "projection-video": "gaussian-rendering.html",
-      "projection-video-description": "gaussian-rendering.html",
-      "weight-back": "gaussian-rendering.html",
-      "weight-background": "gaussian-rendering.html",
-      "weight-front": "gaussian-rendering.html"
+      "from-shape-to-motion": "visual-to-simulation.html"
     },
     "meshes.html": {
       "what-is-blender": "3d-software.html"
     },
     "rendering.html": {
-      "projection-player": "gaussian-rendering.html",
-      "opacity-example": "gaussian-rendering.html",
-      "blended-pixel": "gaussian-rendering.html",
-      "blend-description": "gaussian-rendering.html",
-      "cabinet-projection-description": "gaussian-rendering.html",
-      "front-opacity": "gaussian-rendering.html",
-      "rendering-gaussians": "gaussian-rendering.html",
-      "cabinet-opacity-value": "gaussian-rendering.html",
-      "rendering-a-field": "field-rendering.html",
-      "opacity-lab": "gaussian-rendering.html",
-      "cabinet-opacity-example": "gaussian-rendering.html",
-      "blend-calculation": "gaussian-rendering.html",
-      "cabinet-opacity-caption": "gaussian-rendering.html",
-      "cabinet-opacity-description": "gaussian-rendering.html",
-      "opacity-blue-gradient": "gaussian-rendering.html",
-      "cabinet-projection-video": "gaussian-rendering.html",
-      "opacity-value": "gaussian-rendering.html",
-      "cabinet-opacity-image": "gaussian-rendering.html",
-      "opacity-front-splat": "gaussian-rendering.html",
-      "weight-back": "gaussian-rendering.html",
-      "projection-video": "gaussian-rendering.html",
-      "weight-front": "gaussian-rendering.html",
-      "opacity-gold-gradient": "gaussian-rendering.html",
-      "weight-background": "gaussian-rendering.html",
-      "cabinet-opacity": "gaussian-rendering.html",
-      "cabinet-projection-player": "gaussian-rendering.html",
-      "rendering-to-reconstruction": "cameras-and-geometry.html",
-      "projection-video-description": "gaussian-rendering.html"
+      "projection-player": "gaussian-splatting.html",
+      "opacity-example": "gaussian-splatting.html",
+      "blended-pixel": "gaussian-splatting.html",
+      "blend-description": "gaussian-splatting.html",
+      "cabinet-projection-description": "gaussian-splatting.html",
+      "front-opacity": "gaussian-splatting.html",
+      "rendering-gaussians": "gaussian-splatting.html",
+      "cabinet-opacity-value": "gaussian-splatting.html",
+      "rendering-a-field": "nerf.html",
+      "opacity-lab": "gaussian-splatting.html",
+      "cabinet-opacity-example": "gaussian-splatting.html",
+      "blend-calculation": "gaussian-splatting.html",
+      "cabinet-opacity-caption": "gaussian-splatting.html",
+      "cabinet-opacity-description": "gaussian-splatting.html",
+      "opacity-blue-gradient": "gaussian-splatting.html",
+      "cabinet-projection-video": "gaussian-splatting.html",
+      "opacity-value": "gaussian-splatting.html",
+      "cabinet-opacity-image": "gaussian-splatting.html",
+      "opacity-front-splat": "gaussian-splatting.html",
+      "weight-back": "gaussian-splatting.html",
+      "projection-video": "gaussian-splatting.html",
+      "weight-front": "gaussian-splatting.html",
+      "opacity-gold-gradient": "gaussian-splatting.html",
+      "weight-background": "gaussian-splatting.html",
+      "cabinet-opacity": "gaussian-splatting.html",
+      "cabinet-projection-player": "gaussian-splatting.html",
+      "rendering-to-reconstruction": "3d-generation.html",
+      "projection-video-description": "gaussian-splatting.html",
+      "gaussians-and-nerf": "meshes.html",
+      "rendering-tools": "meshes.html"
     },
-    "nerf.html": {
-      "nerf-network": "gaussians-and-fields.html",
-      "nerf-rendering": "field-rendering.html",
-      "nerf-complete-image": "field-rendering.html",
-      "nerf-query-inputs": "field-rendering.html"
+    "gaussians-and-fields.html": {
+      "gaussian-data": "gaussian-splatting.html",
+      "spatial-fields": "nerf.html",
+      "nerf-network": "nerf.html",
+      "representation-map": "3d-generation.html"
+    },
+    "field-rendering.html": {
+      "rendering-a-field": "nerf.html",
+      "nerf-query-inputs": "nerf.html",
+      "nerf-rendering": "nerf.html",
+      "nerf-complete-image": "nerf.html"
+    },
+    "generating-3d-assets.html": {
+      "creating-an-object": "meshes.html",
+      "image-to-3d-to-image": "meshes.html",
+      "building-and-storing": "meshes.html",
+      "radiance-field-output": "nerf.html",
+      "one-image-two-outputs": "meshes.html",
+      "hunyuan3d": "meshes.html",
+      "trellis-and-hunyuan": "meshes.html",
+      "generation-further-reading": "meshes.html"
+    },
+    "gaussian-rendering.html": {
+      "rendering-gaussians": "gaussian-splatting.html",
+      "projection-video": "gaussian-splatting.html",
+      "projection-player": "gaussian-splatting.html",
+      "projection-video-description": "gaussian-splatting.html",
+      "cabinet-projection-video": "gaussian-splatting.html",
+      "cabinet-projection-player": "gaussian-splatting.html",
+      "cabinet-projection-description": "gaussian-splatting.html",
+      "opacity-example": "gaussian-splatting.html",
+      "opacity-lab": "gaussian-splatting.html",
+      "opacity-blue-gradient": "gaussian-splatting.html",
+      "opacity-gold-gradient": "gaussian-splatting.html",
+      "opacity-front-splat": "gaussian-splatting.html",
+      "opacity-value": "gaussian-splatting.html",
+      "front-opacity": "gaussian-splatting.html",
+      "blended-pixel": "gaussian-splatting.html",
+      "blend-description": "gaussian-splatting.html",
+      "weight-front": "gaussian-splatting.html",
+      "weight-back": "gaussian-splatting.html",
+      "weight-background": "gaussian-splatting.html",
+      "blend-calculation": "gaussian-splatting.html",
+      "cabinet-opacity-example": "gaussian-splatting.html",
+      "cabinet-opacity-image": "gaussian-splatting.html",
+      "cabinet-opacity-caption": "gaussian-splatting.html",
+      "cabinet-opacity-value": "gaussian-splatting.html",
+      "cabinet-opacity": "gaussian-splatting.html",
+      "cabinet-opacity-description": "gaussian-splatting.html"
+    },
+    "cameras-and-geometry.html": {
+      "rendering-to-reconstruction": "3d-generation.html",
+      "reconstruction-workflow": "3d-generation.html",
+      "camera-and-geometry-inputs": "point-clouds.html",
+      "colmap-cabinet": "point-clouds.html",
+      "dust3r-cabinet": "point-clouds.html",
+      "pointmap-and-cloud": "point-clouds.html",
+      "vggt-cabinet": "point-clouds.html",
+      "compare-reconstruction-methods": "point-clouds.html",
+      "inputs-to-3dgs-and-nerf": "point-clouds.html",
+      "points-to-surfaces": "meshes.html"
+    },
+    "2d-to-3d.html": {
+      "from-2d-to-3d": "3d-generation.html",
+      "software-and-rendered-images": "3d-generation.html",
+      "organize-a-scene": "3d-software.html",
+      "conversion-and-editability": "representation-conversion.html"
     }
   },
   "review_highlight_additions": false,
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "legacy_page_redirects": {
+    "rendering.html": "meshes.html",
+    "gaussian-rendering.html": "gaussian-splatting.html",
+    "field-rendering.html": "nerf.html",
+    "cameras-and-geometry.html": "point-clouds.html",
+    "generating-3d-assets.html": "meshes.html",
+    "gaussians-and-fields.html": "gaussian-splatting.html",
+    "2d-to-3d.html": "3d-generation.html"
+  }
 }

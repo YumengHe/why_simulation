@@ -1,27 +1,36 @@
-<header class="chapter-header" id="chapter-start">
-  <h1>3D software: Blender, Maya, and MeshLab</h1>
-  <p class="lead">3D software lets us create and edit models, make camera images, and work with movement. The mesh is the shape data; the application provides tools for working with it.</p>
-</header>
+<header class="chapter-header" id="chapter-start"><h1><span class="chapter-number">2.8</span> Software</h1><p class="lead">Use these tools to inspect, edit, assemble, render, and animate the representations introduced in this chapter. The same cabinet connects the examples.</p><nav class="representation-index" aria-label="On this page"><a href="3d-software.html#blender-introduction">Blender</a><a href="3d-software.html#maya-introduction">Maya</a><a href="3d-software.html#meshlab">MeshLab</a><a href="3d-software.html#organize-a-scene">Think of OpenUSD as an organized scene project</a><a href="3d-software.html#what-is-blender">Modeling and rendering</a><a href="3d-software.html#maya">Animation in Blender and Maya</a><a href="3d-software.html#software-physics">Physics simulation: a box falls onto a shelf</a><a href="3d-software.html#cabinet-editing-workflow">A cabinet workflow</a></nav></header>
 
 <section id="blender-introduction" data-title="Blender" class="overview-section">
-  <h2>Blender</h2>
-  <p><a href="https://docs.blender.org/manual/en/4.4/getting_started/about/index.html">Blender</a>{{cite:blender_manual}} is a free, open-source application for creating 3D content. We can build and edit meshes, add materials and lights, animate objects, run physics simulations, and render camera images. For a cabinet, it can handle everything from shaping the drawer to making a video of its movement.</p>
+  <h2><span class="section-number">2.8.1</span> Blender</h2>
+  <p><a href="https://docs.blender.org/manual/en/4.4/getting_started/about/index.html">Blender</a> is a free, open-source application for creating 3D content. We can build and edit meshes, add materials and lights, animate objects, run physics simulations, and render camera images. For a cabinet, it can handle everything from shaping the drawer to making a video of its movement.</p>
 </section>
 
 <section id="maya-introduction" data-title="Maya" class="overview-section">
-  <h2>Maya</h2>
-  <p><a href="https://www.autodesk.com/products/maya/overview">Autodesk Maya</a>{{cite:autodesk_maya}} is a 3D creation application with tools for modeling, rigging, animation, rendering, and simulation. We can use it to build a cabinet, set up controls for its moving parts, and produce images or animation. <strong>The rigging, keyframe, and animation-curve tools illustrated below are available in both Maya and Blender.</strong></p>
+  <h2><span class="section-number">2.8.2</span> Maya</h2>
+  <p><a href="https://www.autodesk.com/products/maya/overview">Autodesk Maya</a> is a 3D creation application with tools for modeling, rigging, animation, rendering, and simulation. We can use it to build a cabinet, set up controls for its moving parts, and produce images or animation. <strong>The rigging, keyframe, and animation-curve tools illustrated below are available in both Maya and Blender.</strong></p>
 </section>
 
 <section id="meshlab" data-title="MeshLab" class="overview-section">
-  <h2>MeshLab</h2>
-  <p><a href="https://www.meshlab.net/">MeshLab</a>{{cite:LocalChapterEvents:ItalChap:ItalianChapConf2008:129-136}} focuses on inspecting and processing triangle meshes. We can use it to clean up a reconstructed cabinet, remove stray fragments, and reduce the number of faces. After simplifying a model, check that the handle keeps its shape and the opening behind it remains clear.</p>
+  <h2><span class="section-number">2.8.3</span> MeshLab</h2>
+  <p><a href="https://www.meshlab.net/">MeshLab</a> focuses on inspecting and processing triangle meshes. We can use it to clean up a reconstructed cabinet, remove stray fragments, and reduce the number of faces. After simplifying a model, check that the handle keeps its shape and the opening behind it remains clear.</p>
   <p>MeshLab’s role here is to prepare the geometry. For the rigging and keyframe animation shown below, we use Blender or Maya. A mesh cleaned in MeshLab can be exported and opened in either application.</p>
-  <p>The following examples illustrate <a href="#what-is-blender">modeling and rendering</a>, <a href="#maya">animation</a>, and <a href="#software-physics">physics simulation</a>. The screenshots identify the application used; the animation diagrams explain concepts shared by Blender and Maya.</p>
+  <p>The following examples illustrate <a href="3d-software.html#what-is-blender">modeling and rendering</a>, <a href="3d-software.html#maya">animation</a>, and <a href="3d-software.html#software-physics">physics simulation</a>. The screenshots identify the application used; the animation diagrams explain concepts shared by Blender and Maya.</p>
+</section>
+
+<section id="organize-a-scene" data-title="Think of OpenUSD as an organized scene project">
+  <h2><span class="section-number">2.8.4</span> Think of OpenUSD as an organized scene project</h2>
+  <p>In a 2D project, a folder might gather a background image, a logo, and several photographs. The editing project also remembers where each element belongs. <strong>For OpenUSD, imagine a scene project that gathers 3D assets and records how they fit together.</strong></p>
+  <p>For the cabinet, this includes its body, drawer, door, materials, lights, and cameras. The scene description records their positions and relationships. It can refer to an asset stored elsewhere, so that asset can be reused in several scenes.</p>
+  <figure class="bridge-figure">
+    <img src="assets/2d-to-3d/scene.svg" width="960" height="520" loading="lazy" alt="A simplified scene list of cabinet parts, materials, camera and light, alongside those elements arranged in 3D.">
+    <figcaption>Geometry is one part of the scene. The scene also describes placement, materials, cameras, and lighting. The camera and light symbols show their roles in this teaching illustration.</figcaption>
+  </figure>
+  <p>OpenUSD provides a common way to describe and assemble this information across tools. Its <strong>layers</strong> can combine different contributions: one can describe the cabinet geometry, while another adds lighting or changes its placement. The <a href="https://openusd.org/release/intro.html">OpenUSD introduction</a> explains how assets, references, and layers form a scene.</p>
+  <p>The folder analogy helps us picture the organization. The scene description supplies the additional instructions: put this cabinet here, assign this material to the drawer, and view it through this camera.</p>
 </section>
 
 <section id="what-is-blender" data-title="Modeling and rendering">
-  <h2>Modeling and rendering</h2>
+  <h2><span class="section-number">2.8.5</span> Modeling and rendering</h2>
   <p>First, build the object’s shape and make a picture of it. The screenshots in this example use <strong>Blender</strong>. Maya also provides mesh editing, materials, lights, cameras, and rendering; its interface looks different.</p>
 
   <div class="blender-example" id="mesh-camera-render">
@@ -108,7 +117,7 @@
 </section>
 
 <section id="maya" data-title="Animation in both applications">
-  <h2>Animation in Blender and Maya</h2>
+  <h2><span class="section-number">2.8.6</span> Animation in Blender and Maya</h2>
   <p>Blender and Maya provide the rigging, keyframe, and animation-curve tools used in these examples. <strong>MeshLab is a tool for processing meshes. It does not offer the rigging and keyframe animation tools used below.</strong></p>
   <p>Consider an animated arm reaching toward our cabinet, followed by the drawer opening. We first set up controls for the parts, then choose their positions over time. The diagrams illustrate the ideas rather than either application’s interface.</p>
 
@@ -140,7 +149,7 @@
 </section>
 
 <section id="software-physics" data-title="Physics simulation example">
-  <h2>Physics simulation: a box falls onto a shelf</h2>
+  <h2><span class="section-number">2.8.7</span> Physics simulation: a box falls onto a shelf</h2>
   <p>Open the lower door of the same cabinet, place a small box above its bottom shelf, and let go. We want gravity to make it fall and contact with the shelf to stop it. <strong>Blender and Maya can both run this kind of rigid-body simulation</strong>, in which the objects move without changing shape.</p>
   <p>The example below was calculated in <strong>Blender</strong> using its rigid-body physics system. The cabinet and box were built by a script, and a fixed camera rendered the calculated positions.</p>
   <ol class="representation-steps">
@@ -170,7 +179,7 @@
 </section>
 
 <section id="cabinet-editing-workflow" data-title="A cabinet workflow">
-  <h2>A cabinet workflow</h2>
+  <h2><span class="section-number">2.8.8</span> A cabinet workflow</h2>
   <ol class="representation-steps">
     <li><strong>Open the model.</strong> Import an existing cabinet mesh or create its parts in the editor.</li>
     <li><strong>Inspect and edit.</strong> Check the size, orientation, drawer interior, and handle opening. Repair missing geometry and keep parts that should move separately.</li>

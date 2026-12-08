@@ -1,60 +1,52 @@
-<header class="chapter-header draft-addition" id="chapter-start">
-  <h1><span class="chapter-number">2.1</span> Overview: 3D representations</h1>
-  <p class="chapter-purpose draft-addition"><strong>A. Representation</strong></p>
-  <p class="lead">A photograph stores an image from one viewpoint. A 3D representation stores information about the cabinet in space, so software can inspect it or calculate views from other positions.</p>
-  <p>This chapter separates three questions: <strong>what 3D data is stored</strong>, <strong>how that data becomes a picture</strong>, and <strong>how we obtain the data from photographs or a prompt</strong>. The same cabinet appears throughout.</p>
-  <nav class="chapter-roadmap" aria-label="Three groups in Chapter 2">
-    <a href="#what-is-a-representation"><strong>A. Representation</strong><span>2.1–2.4 · What do we store?</span></a>
-    <a href="rendering.html"><strong>B. Rendering</strong><span>2.5–2.7 · How do we make a view?</span></a>
-    <a href="cameras-and-geometry.html"><strong>C. Reconstruction and generation</strong><span>2.8–2.11 · How do we create the 3D data?</span></a>
-  </nav>
-</header>
+<header class="chapter-header" id="chapter-start"><h1><span class="chapter-number">2.1</span> What is a 3D representation?</h1><p class="lead">We follow one cabinet through several ways of describing it. Start with familiar 2D files and editing workflows, then choose the representation that supports your next task.</p><nav class="representation-index" aria-label="On this page"><a href="3d-generation.html#what-is-a-representation">What information describes the cabinet?</a><a href="3d-generation.html#from-2d-to-3d">Start with familiar image files</a><a href="3d-generation.html#software-and-rendered-images">Editing software and scene organization</a><a href="3d-generation.html#representation-method-renderer">How do we obtain and use a representation?</a><a href="3d-generation.html#chapter-reading-map">Choose a route through the chapter</a></nav></header>
 
-
-
-<section class="representation-lesson draft-addition" id="what-is-a-representation" data-title="What is stored?">
-  <h2><span class="section-number">2.1.1</span> What is stored?</h2>
-<p>A <strong>representation</strong> is a way of describing an object with data. For the same cabinet, we might save individual 3D points, connected surface patches, values in grid cells, soft colored blobs, or a function that answers questions about locations in space. CAD models can describe bounded surfaces with mathematical functions and keep design dimensions.</p>
-<p>The examples below can describe the cabinet in 3D, but they store different information. Start with what each contains; the rendering group then explains how software uses it to draw a picture.</p>
-<p>The drawings below use one teaching cabinet: a teal body, a blue drawer, and a gold door. <strong>Both pull handles are fixed to their parts.</strong> The silver handle moves with the drawer; the gold handle moves with the door. We use these same parts in <a href="articulated-objects.html#chapter-start">Chapter 3</a>.</p>
-<div class="representation-overview-grid">
-  <figure><img src="assets/diagrams/cabinet-representation-points.png" width="340" height="320" alt="Separate colored 3D points outline the teaching cabinet without connecting faces"><figcaption><h3>Point cloud</h3><p><strong>Store:</strong> a list of 3D positions, sometimes with colors.</p><p>Points can outline the drawer and handle. The list does not specify which points form a continuous surface.</p></figcaption></figure>
-  <figure><img src="assets/diagrams/cabinet-representation-triangles.png" width="340" height="320" alt="The same cabinet represented by connected triangular surface patches"><figcaption><h3>Mesh</h3><p><strong>Store:</strong> 3D corner positions, called vertices, and surface patches, called faces, connecting them.</p><p>The faces describe the cabinet’s surfaces. A face can have three sides (a triangle) or four (a quad).</p></figcaption></figure>
-  <figure><img src="assets/cad/cabinet.png" width="600" height="590" alt="The shared cabinet with its round handle highlighted for the CAD example"><figcaption><h3>CAD surfaces</h3><p><strong>Store:</strong> mathematical surfaces, their boundaries, and connections. A design can also retain dimensions and construction steps.</p><p>A radius and a surface function describe the round grip. <a href="cad.html">Section 2.3</a> explains how this becomes a mesh.</p></figcaption></figure>
-  <figure id="voxel-grid"><img src="assets/diagrams/cabinet-representation-voxels.png" width="340" height="320" alt="The same cabinet represented by occupied cells of a 3D grid, with stepped outlines around the handles"><figcaption><h3>Voxel grid</h3><p><strong>Store:</strong> values in small 3D cells, called voxels. Think of a pixel grid extended into depth.</p><p>For this cabinet, each cell records whether its center lies in the cabinet material. We draw occupied cells as little boxes and leave empty cells clear. Smaller cells can capture thinner details, with more cells to store and process.</p></figcaption></figure>
-  <figure><img src="assets/diagrams/cabinet-representation-gaussians.png" width="340" height="320" alt="Soft overlapping colored marks illustrate a Gaussian representation of the same cabinet"><figcaption><h3>3D Gaussians</h3><p><strong>Store:</strong> each blob’s position, size, orientation, opacity, and appearance.</p><p>Each blob is a soft shape in 3D. Its opacity controls how strongly its color contributes and hides what is behind it. Many blue blobs can form the drawer’s image.</p></figcaption></figure>
-  <figure><img src="assets/diagrams/cabinet-representation-field.png" width="340" height="320" alt="Three query locations on a faint cabinet illustrate asking a field for color and density"><figcaption><h3>Radiance field</h3><p><strong>Describe:</strong> the color seen from a direction and the density at locations in 3D. Density controls how strongly a small region blocks the view.</p><p>Near the drawer front, the answers may be blue and strongly blocking; in the air, almost no blocking. The dots mark example queries, not a stored point cloud.</p></figcaption></figure>
-</div>
-<p>The voxel view uses the same cabinet geometry as the other examples. Its stepped outline comes from the size of the grid cells.</p>
-<p>These representations contain information in 3D. The image-making steps are grouped under <a href="rendering.html">Rendering, Sections 2.5–2.7</a>.</p>
-<p>Further reading: <a href="https://www.open3d.org/docs/release/tutorial/geometry/pointcloud.html">point clouds</a>{{cite:Zhou2018}}, <a href="https://docs.blender.org/manual/en/4.5/modeling/meshes/structure.html">mesh structure</a>{{cite:blender_manual}}, <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">3D Gaussians</a>{{cite:kerbl20233dgaussiansplattingrealtime}}, <a href="https://www.open3d.org/docs/release/tutorial/geometry/voxelization.html">voxel grids</a>{{cite:Zhou2018}}, and <a href="https://www.matthewtancik.com/nerf">NeRF’s radiance field</a>{{cite:mildenhall2020nerfrepresentingscenesneural}}.</p>
+<section id="what-is-a-representation" data-title="What information describes the cabinet?">
+<h2><span class="section-number">2.1.1</span> What information describes the cabinet?</h2>
+<p>A <strong>3D representation</strong> is a way to describe an object in space. The cabinet can be stored as connected faces, sampled points, mathematical surfaces, or information used to render its appearance. Each choice makes some operations easier.</p>
+<p>A mesh gives us surface patches to edit. A point cloud gives us positions to measure. CAD can keep a round handle’s surface and design dimensions. NeRF and Gaussian methods are especially useful when we want pictures from new viewpoints.</p><figure class="bridge-figure"><img src="assets/representation-guide/overview.svg" width="960" height="570" loading="lazy" alt="The same cabinet as an image, a triangle mesh, and sampled points, with file format, software and scene organization distinguished below."><figcaption>The same cabinet can have different descriptions. Scripted teaching views; the point cloud was sampled from the mesh.</figcaption></figure>
 </section>
 
-<section class="representation-lesson draft-addition" id="representation-method-renderer" data-title="Representation, method, and renderer">
-  <h2><span class="section-number">2.1.2</span> Representation, method, and renderer</h2>
-<p>Making a 3D cabinet involves three different roles: a method creates the data, a representation specifies what is kept, and a renderer turns it into a picture.</p>
-<dl class="nerf-answers">
-  <div><dt>Representation</dt><dd><strong>What information do we keep?</strong> For example, the cabinet’s vertices and faces, or a set of 3D Gaussians.</dd></div>
-  <div><dt>Reconstruction or generation method</dt><dd><strong>How do we obtain that information?</strong> Reconstruction tries to recover the cabinet seen in photographs. A generator can propose a cabinet using patterns learned from many examples, including guesses about unseen parts.</dd></div>
-  <div><dt>Renderer</dt><dd><strong>How do we make a picture from it?</strong> Software uses the representation and a camera to calculate a 2D image.</dd></div>
-</dl>
-<p>A method’s supported outputs depend on its design. Some methods produce surface geometry; some produce Gaussians; others support several representations. We first learn what those outputs contain, then follow how methods create them.</p>
-<p>For example: a method creates the cabinet as a mesh → we save its surface data → a mesh renderer draws a front view. The saved 3D data can also be used to draw a side view. A single method can support several output representations; <a href="generating-3d-assets.html">TRELLIS in Section 2.11</a> is one example.</p>
-<p>The <a href="cameras-and-geometry.html#reconstruction-workflow">workflow map in Section 2.8</a> connects these roles and shows where rendering is reused during reconstruction.</p>
-</section>
-
-<section class="representation-lesson" id="chapter-reading-map" data-title="Follow the same representation across A, B, and C">
-  <h2><span class="section-number">2.1.3</span> Follow the same representation across the chapter</h2>
-  <p>Read across a row to find the same representation in all three groups: <strong>what it contains</strong>, <strong>how it makes an image</strong>, and <strong>how photographs can help build it</strong>.</p>
+<section id="from-2d-to-3d" data-title="Start with familiar image files">
+  <h2><span class="section-number">2.1.2</span> Start with familiar image files</h2>
+  <p>In 2D work, you may receive a PNG, JPEG, or a camera's RAW file. They all belong to image workflows, but they keep different information and offer different editing possibilities. You choose a format for the next task, and sometimes convert a file so another application can use it.</p>
+  <p>Working in 3D also involves choosing what to keep and how to pass it between tools. The same cabinet can be described as a <strong>mesh, a point cloud, CAD geometry, 3D Gaussians, or a radiance field</strong>. These are different <strong>representations</strong>: each stores a different kind of description of the object.</p>
+  <p>For example, a mesh describes the cabinet with connected faces; a point cloud records sampled positions; a CAD model can describe the handle using mathematical surfaces and design dimensions. The useful choice depends on the task. We might use measured points to inspect a scan, CAD dimensions to design a replacement handle, or Gaussians to display reconstructed views.</p>
+  <p><strong>A file format carries that description.</strong> PNG and JPEG can both carry pixel images. Similarly, OBJ and STL can carry mesh geometry, while STEP can exchange CAD geometry. The representation tells us what information describes the object; the format tells software how to save and read it.</p>
   <div class="learning-table-wrap"><table class="learning-table">
-    <thead><tr><th scope="col">Representation</th><th scope="col">A · What is stored?</th><th scope="col">B · How is it rendered?</th><th scope="col">C · How is it obtained?</th></tr></thead>
+    <thead><tr><th scope="col">What we are saving</th><th scope="col">Example formats</th><th scope="col">For our cabinet</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Mesh</th><td><a href="meshes.html">2.2 · Surfaces</a></td><td><a href="rendering.html">2.5 · Camera and visible faces</a></td><td><a href="cameras-and-geometry.html#points-to-surfaces">2.8.7 · Points to surfaces</a></td></tr>
-      <tr><th scope="row">CAD</th><td><a href="cad.html">2.3 · Functions and bounded surfaces</a></td><td><a href="cad.html#cad-to-mesh">Generate a mesh for rendering</a></td><td><a href="cad.html#cad-design-edit">Author dimensions and design relationships</a></td></tr>
-      <tr><th scope="row">3D Gaussians</th><td><a href="gaussians-and-fields.html#gaussian-data">2.4.1 · Blobs</a></td><td><a href="gaussian-rendering.html">2.6 · Project and blend</a></td><td><a href="gaussian-splatting.html">2.9 · Fit with 3DGS</a></td></tr>
-      <tr><th scope="row">Radiance field</th><td><a href="gaussians-and-fields.html#spatial-fields">2.4.2 · Color and density</a></td><td><a href="field-rendering.html">2.7 · Rays to pixels</a></td><td><a href="nerf.html">2.10 · Train a NeRF</a></td></tr>
+      <tr><th scope="row">A pixel image</th><td>PNG, JPEG</td><td>A picture of the cabinet from one camera.</td></tr>
+      <tr><th scope="row">Mesh geometry</th><td>OBJ, STL</td><td>Vertices and faces describing its panels and handles.</td></tr>
+      <tr><th scope="row">CAD geometry</th><td>STEP</td><td>Bounded surfaces describing the handle's shape.</td></tr>
     </tbody>
   </table></div>
-  <p>The shared camera concepts appear in <a href="rendering.html">2.5</a>; camera and geometry estimation from photographs appears in <a href="cameras-and-geometry.html">2.8</a>. Point clouds and voxel grids are introduced alongside meshes in this overview. The worked examples cover CAD design, mesh surfaces, Gaussians, and radiance fields.</p>
-  <p><a href="generating-3d-assets.html">2.11 · Generation with TRELLIS</a> introduces another way to create these representations: a pretrained system proposes an asset from an input image. Its supported outputs connect back to the representation and rendering groups.</p>
+  <p>Conversions vary in what they preserve. Saving a finished picture can leave its editing layers behind. Likewise, exporting CAD geometry can keep the shape while the original project's construction steps and editable dimensions stay in the authoring file. It helps to keep that original project when further design changes are expected.</p>
+</section>
+
+<section id="software-and-rendered-images" data-title="Editing software and scene organization">
+<h2><span class="section-number">2.1.3</span> Editing software and scene organization</h2>
+<p><strong><a href="3d-software.html#blender-introduction">Blender</a> is like Photoshop in this analogy: it is where we work.</strong> We bring in objects, edit shapes, arrange the cabinet, assign materials, and choose a camera to render a picture. Blender supports meshes, curves, surfaces, and other object types; import support depends on the data and available tools.</p>
+<p><strong>Think of <a href="3d-software.html#organize-a-scene">OpenUSD</a> as an organized scene project.</strong> Like a folder of images plus a layout, it brings assets together and records where they belong. The scene can reference cabinet geometry, assign materials, and include lights and cameras. OpenUSD’s layers let different contributions be assembled into that scene.</p>
+<p>A designer or a generation system can create the handle as CAD, <a href="representation-conversion.html#cad-to-mesh-conversion">tessellate its surfaces into a mesh</a>, and bring that mesh into Blender. The design, the exchanged file, the editing application, and the final picture each have a different role.</p>
+<p><a href="https://docs.blender.org/manual/en/3.6/scene_layout/object/types.html">Blender object types</a> · <a href="https://openusd.org/release/intro.html">OpenUSD introduction</a>.</p>
+</section>
+
+<span id="rendering-to-reconstruction"></span><span id="reconstruction-workflow"></span>
+<section id="representation-method-renderer" data-title="How do we obtain and use a representation?">
+<h2><span class="section-number">2.1.4</span> How do we obtain and use a representation?</h2>
+<p><strong>Reconstruction</strong> estimates an existing object from observations. Photographs or measured points provide evidence about the real cabinet. <strong>Generation</strong> uses learned patterns to propose a cabinet from a prompt or image, including its unseen regions.</p><p>The output depends on the method. TRELLIS can produce several representations; a surface-reconstruction method produces a mesh. A <strong>renderer</strong> then uses the chosen representation and a camera to calculate an image.</p><p>Each representation below has its own explanation, uses, and reconstruction or generation examples. A method can appear in more than one section when it supports multiple outputs.</p>
+</section>
+
+<section id="chapter-reading-map" data-title="Choose a route through the chapter">
+<h2><span class="section-number">2.1.5</span> Choose a route through the chapter</h2>
+<span id="representation-map"></span><p><strong>For a drawer-opening simulation, start with mesh geometry, CAD when design dimensions matter, conversion, and software.</strong> Continue to Chapter 3 for parts and joints and Chapter 4 for collision shapes and physical properties. Point clouds are useful when your starting point is a scan or photographs. NeRF and Gaussian chapters offer an optional route for appearance reconstruction and new-view rendering.</p>
+<table class="learning-table"><thead><tr><th>Section</th><th>What it keeps</th><th>Examples of creating it</th></tr></thead><tbody>
+<tr><th><a href="meshes.html">2.2 Mesh</a></th><td>Vertices and connected faces</td><td>Surface reconstruction; TRELLIS; Hunyuan3D</td></tr>
+<tr><th><a href="point-clouds.html">2.3 Point cloud</a></th><td>Sampled positions, often with color</td><td>COLMAP; DUSt3R; VGGT; Point-E</td></tr>
+<tr><th><a href="cad.html">2.4 CAD</a></th><td>Bounded surfaces; optional design history</td><td>Authored designs; Text2CAD; CAD-Recode; Img2CAD</td></tr>
+<tr><th><a href="nerf.html">2.5 NeRF</a></th><td>A learned radiance field</td><td>Fit scene photographs; DreamFusion</td></tr>
+<tr><th><a href="gaussian-splatting.html">2.6 3DGS / 4DGS</a></th><td>Gaussians; time-dependent changes for dynamic scenes</td><td>3DGS; 2DGS; 4D-GS; TRELLIS Gaussian output</td></tr>
+<tr><th><a href="representation-conversion.html">2.7 Conversion</a></th><td>Transfer geometry into another representation</td><td>Sampling, tessellation, field extraction, fitting</td></tr>
+<tr><th><a href="3d-software.html">2.8 Software</a></th><td>Edit and organize the resulting assets</td><td>Blender; Maya; MeshLab; OpenUSD</td></tr></tbody></table>
+<p id="voxel-grid">A <strong>voxel grid</strong> stores values in small 3D cells, like a pixel grid extended into depth. Cells can store occupancy or distance values. We use these shape fields in <a href="representation-conversion.html#shape-fields">the conversion chapter</a>.</p>
 </section>

@@ -57,7 +57,6 @@ def render(key, d):
     out = [f'<figure class="book-diagram" id="diagram-{escape(key)}" data-diagram="{escape(key)}" aria-labelledby="{title_id}"'+
            (f' aria-describedby="{caption_id}"' if d.get('caption') else '')+'>',
            '<div class="diagram-panel"><div class="diagram-heading">',
-           f'<span class="diagram-kicker">{escape(d.get("kicker", "Workflow"))}</span>',
            f'<h3 id="{title_id}">{escape(d["title"])}</h3>']
     if d.get('intro'):
         out.append(f'<p>{escape(d["intro"])}</p>')

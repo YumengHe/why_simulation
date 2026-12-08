@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meshes: representation · Why Simulation?</title>
-  <meta name="description" content="Meshes: surfaces and useful detail — what is stored in 3D.">
+  <title>Mesh · Why Simulation?</title>
+  <meta name="description" content="A mesh describes surfaces with connected faces. We first inspect and render the cabinet’s mesh, then follow two ways to obtain it: reconstruct a photographed object or generate a proposed asset.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/book.css?v=cfc49bbb2485">
-  <script src="assets/book.js?v=cfc49bbb2485" defer></script>
-  <script src="assets/articulation.js?v=cfc49bbb2485" defer></script>
-  <script src="assets/frames.js?v=cfc49bbb2485" defer></script>
+  <link rel="stylesheet" href="assets/book.css?v=b30ce9be6527">
+  <script src="assets/book.js?v=b30ce9be6527" defer></script>
+  <script src="assets/articulation.js?v=b30ce9be6527" defer></script>
+  <script src="assets/frames.js?v=b30ce9be6527" defer></script>
 <script>(() => { const routes = {"what-is-blender": "3d-software.html"}; function redirect() { const hash = location.hash.slice(1); if (routes[hash]) location.replace(routes[hash]+location.hash); } redirect(); addEventListener("hashchange", redirect); })();</script>
 
 </head>
@@ -18,7 +18,7 @@
   <aside id="sidebar" class="sidebar" aria-label="Book contents">
     <a class="book-name" href="overview.html">Why Simulation?</a>
     <span class="book-version" aria-label="Book version">v0.1.0</span>
-    <nav aria-label="Chapters"><ol class="chapter-list"><li><a class="chapter-link" href="overview.html#chapter-start">Overview</a></li><li><a class="chapter-link draft-addition" href="llm-vlm-vla.html#chapter-start"><span class="nav-number">1.</span>LLM, VLM and VLA</a></li><li class="chapter-group"><a class="chapter-group-title draft-addition" href="3d-generation.html#chapter-start"><span class="nav-number">2.</span>3D representation, rendering, reconstruction &amp; generation</a><ol class="chapter-children"><li class="chapter-subgroup"><a class="chapter-subgroup-title" href="3d-generation.html#chapter-start">A. Representation</a><ol class="chapter-subpages"><li><a class="chapter-link draft-addition" href="3d-generation.html#chapter-start"><span class="nav-number">2.1</span>Overview: 3D representations</a></li><li><a class="chapter-link" href="#chapter-start"><span class="nav-number">2.2</span>Meshes: representation</a></li><li><a class="chapter-link" href="cad.html#chapter-start"><span class="nav-number">2.3</span>CAD: functions, surfaces, and meshes</a></li><li><a class="chapter-link" href="gaussians-and-fields.html#chapter-start"><span class="nav-number">2.4</span>Gaussians and fields: representation</a></li></ol></li><li class="chapter-subgroup"><a class="chapter-subgroup-title" href="rendering.html#chapter-start">B. Rendering</a><ol class="chapter-subpages"><li><a class="chapter-link" href="rendering.html#chapter-start"><span class="nav-number">2.5</span>Meshes: rendering with a camera</a></li><li><a class="chapter-link" href="gaussian-rendering.html#chapter-start"><span class="nav-number">2.6</span>Gaussians: rendering</a></li><li><a class="chapter-link" href="field-rendering.html#chapter-start"><span class="nav-number">2.7</span>Radiance fields: rendering with NeRF</a></li></ol></li><li class="chapter-subgroup"><a class="chapter-subgroup-title" href="cameras-and-geometry.html#chapter-start">C. Reconstruction and generation</a><ol class="chapter-subpages"><li><a class="chapter-link draft-addition" href="cameras-and-geometry.html#chapter-start"><span class="nav-number">2.8</span>Reconstruction: cameras, points, and meshes</a></li><li><a class="chapter-link draft-addition" href="gaussian-splatting.html#chapter-start"><span class="nav-number">2.9</span>Gaussians: reconstruction with 3DGS and 2DGS</a></li><li><a class="chapter-link" href="nerf.html#chapter-start"><span class="nav-number">2.10</span>Radiance fields: reconstruction with NeRF</a></li><li><a class="chapter-link draft-addition" href="generating-3d-assets.html#chapter-start"><span class="nav-number">2.11</span>Generation: TRELLIS and Hunyuan3D</a></li></ol></li></ol></li><li><a class="chapter-link" href="3d-software.html#chapter-start">3D software</a></li><li class="chapter-group"><a class="chapter-group-title" href="articulated-objects.html#chapter-start"><span class="nav-number">3.</span>Articulated objects</a><ol class="chapter-children"><li><a class="chapter-link" href="articulated-objects.html#chapter-start"><span class="nav-number">3.1</span>Parts, joints, and motion</a></li><li><a class="chapter-link" href="visual-to-simulation.html#chapter-start"><span class="nav-number">3.2</span>From 3D shape to a movable object</a></li><li><a class="chapter-link" href="frames-and-urdf.html#chapter-start"><span class="nav-number">3.3</span>Frames, orientation &amp; URDF</a></li><li><a class="chapter-link" href="reading-urdf.html#chapter-start"><span class="nav-number">3.4</span>Reading a URDF file</a></li><li><a class="chapter-link" href="changing-urdf.html#chapter-start"><span class="nav-number">3.5</span>Changing a URDF</a></li><li><a class="chapter-link" href="automatic-articulation.html#chapter-start"><span class="nav-number">3.6</span>Automatically build articulated models</a></li></ol></li><li class="chapter-group"><a class="chapter-group-title" href="animation-and-simulation.html#chapter-start"><span class="nav-number">4.</span>Simulation</a><ol class="chapter-children"><li><a class="chapter-link" href="animation-and-simulation.html#chapter-start"><span class="nav-number">4.1</span>From animation to simulation</a></li><li><a class="chapter-link" href="preparing-simulation.html#chapter-start"><span class="nav-number">4.2</span>Preparing a simulation model</a></li><li><a class="chapter-link" href="mujoco-experiments.html#chapter-start"><span class="nav-number">4.3</span>MuJoCo experiments</a></li><li><a class="chapter-link" href="robot-interaction.html#chapter-start"><span class="nav-number">4.4</span>Robot interaction and control</a></li><li><a class="chapter-link" href="simulation-platforms.html#chapter-start"><span class="nav-number">4.5</span>From physics engines to robot learning tasks</a></li></ol></li></ol></nav>
+    <nav aria-label="Chapters"><ol class="chapter-list"><li><a class="chapter-link" href="overview.html#chapter-start">Overview</a></li><li><a class="chapter-link draft-addition" href="llm-vlm-vla.html#chapter-start"><span class="nav-number">1.</span>LLM, VLM and VLA</a></li><li class="chapter-group"><a class="chapter-group-title" href="3d-generation.html#chapter-start"><span class="nav-number">2.</span>3D representations</a><ol class="chapter-children"><li><a class="chapter-link" href="3d-generation.html#chapter-start"><span class="nav-number">2.1</span>What is a 3D representation?</a></li><li><a class="chapter-link" href="#chapter-start"><span class="nav-number">2.2</span>Mesh</a></li><li><a class="chapter-link" href="point-clouds.html#chapter-start"><span class="nav-number">2.3</span>Point cloud</a></li><li><a class="chapter-link" href="cad.html#chapter-start"><span class="nav-number">2.4</span>CAD</a></li><li><a class="chapter-link" href="nerf.html#chapter-start"><span class="nav-number">2.5</span>NeRF and radiance fields</a></li><li><a class="chapter-link" href="gaussian-splatting.html#chapter-start"><span class="nav-number">2.6</span>3DGS / 4DGS</a></li><li><a class="chapter-link" href="representation-conversion.html#chapter-start"><span class="nav-number">2.7</span>Representation conversion</a></li><li><a class="chapter-link" href="3d-software.html#chapter-start"><span class="nav-number">2.8</span>Software</a></li></ol></li><li class="chapter-group"><a class="chapter-group-title" href="articulated-objects.html#chapter-start"><span class="nav-number">3.</span>Articulated objects</a><ol class="chapter-children"><li><a class="chapter-link" href="articulated-objects.html#chapter-start"><span class="nav-number">3.1</span>Parts, joints, and motion</a></li><li><a class="chapter-link" href="visual-to-simulation.html#chapter-start"><span class="nav-number">3.2</span>From 3D shape to a movable object</a></li><li><a class="chapter-link" href="frames-and-urdf.html#chapter-start"><span class="nav-number">3.3</span>Frames, orientation &amp; URDF</a></li><li><a class="chapter-link" href="reading-urdf.html#chapter-start"><span class="nav-number">3.4</span>Reading a URDF file</a></li><li><a class="chapter-link" href="changing-urdf.html#chapter-start"><span class="nav-number">3.5</span>Changing a URDF</a></li><li><a class="chapter-link" href="automatic-articulation.html#chapter-start"><span class="nav-number">3.6</span>Automatically build articulated models</a></li></ol></li><li class="chapter-group"><a class="chapter-group-title" href="animation-and-simulation.html#chapter-start"><span class="nav-number">4.</span>Simulation</a><ol class="chapter-children"><li><a class="chapter-link" href="animation-and-simulation.html#chapter-start"><span class="nav-number">4.1</span>From animation to simulation</a></li><li><a class="chapter-link" href="preparing-simulation.html#chapter-start"><span class="nav-number">4.2</span>Preparing a simulation model</a></li><li><a class="chapter-link" href="mujoco-experiments.html#chapter-start"><span class="nav-number">4.3</span>MuJoCo experiments</a></li><li><a class="chapter-link" href="robot-interaction.html#chapter-start"><span class="nav-number">4.4</span>Robot interaction and control</a></li><li><a class="chapter-link" href="simulation-platforms.html#chapter-start"><span class="nav-number">4.5</span>From physics engines to robot learning tasks</a></li></ol></li></ol></nav>
     <div class="sidebar-links">
       <a href="https://heyumeng.com/ArticulateArena-web/">ArticulateArena ↗</a>
       <a href="https://github.com/YumengHe/why_simulation">Code ↗</a>
@@ -40,36 +40,32 @@
         <p id="search-status" role="status"></p>
         <ul id="search-results"></ul>
       </div>
-      <article><header class="chapter-header" id="chapter-start">
-  <h1><span class="chapter-number">2.2</span> Meshes: representation</h1>
-  <p class="chapter-purpose draft-addition"><strong>A. Representation</strong></p>
-<nav class="representation-trail" aria-label="Mesh reading route"><strong>Mesh:</strong> <a href="meshes.html">Representation · 2.2</a><span> · </span><a href="rendering.html">Rendering · 2.5</a><span> · </span><a href="cameras-and-geometry.html#points-to-surfaces">Reconstruction · 2.8.7</a></nav>
-</header>
+      <article><header class="chapter-header" id="chapter-start"><h1><span class="chapter-number">2.2</span> Mesh</h1><p class="lead">A mesh describes surfaces with connected faces. We first inspect and render the cabinet’s mesh, then follow two ways to obtain it: reconstruct a photographed object or generate a proposed asset.</p><nav class="representation-index" aria-label="On this page"><a href="meshes.html#points-and-meshes">Vertices, edges, and surface faces</a><a href="meshes.html#gaussians-and-nerf">Render mesh surfaces</a><a href="meshes.html#points-to-surfaces">From points to a mesh</a><a href="meshes.html#creating-an-object">Generate a mesh with TRELLIS</a><a href="meshes.html#one-image-two-outputs">TRELLIS: choosing an output for the cabinet</a><a href="meshes.html#hunyuan3d">Hunyuan3D: first shape, then texture</a><a href="meshes.html#trellis-and-hunyuan">Compare the workflows and outputs</a></nav></header>
 
 <section class="split-chapter" id="points-and-meshes" data-title="Meshes: surfaces and useful detail">
-
+<h2><span class="section-number">2.2.1</span> Vertices, edges, and surface faces</h2>
   <p>A <strong>mesh describes surface shape using connected patches</strong>. For a drawer, these can describe the outside, the inner walls, and the bottom. The empty space inside the drawer stays empty: a surface mesh does not mean the whole object is filled with material.</p>
   <p>A <strong>point cloud</strong> records sampled positions in 3D. A mesh also records how positions connect to form surfaces. The positions are called vertices, their connections are edges, and the surface patches are faces. Moving the positions changes the shape; changing their connections changes how the surface is assembled.</p>
   <div class="representation-grid">
-    <figure><img src="assets/diagrams/representation-points.svg" width="320" height="250" alt="Unconnected samples on the surfaces of a box"><figcaption><h2>Point cloud</h2><p>Useful for recording measurements. Gaps may mean an area was never observed, rather than a real hole.</p></figcaption></figure>
-    <figure><img src="assets/diagrams/representation-triangles.svg" width="320" height="250" alt="Box surfaces represented by connected triangular patches"><figcaption><h2>Triangle mesh</h2><p class="draft-addition">Three-sided surface patches. Each triangle is flat, which makes its shape straightforward to calculate and draw.</p></figcaption></figure>
-    <figure><img src="assets/diagrams/representation-quads.svg" width="320" height="250" alt="The same box with a grid of four-sided patches"><figcaption><h2>Quad mesh</h2><p class="draft-addition">Four-sided surface patches. Regular rows can be convenient for editing. Software can divide them into triangles to draw the surface.</p></figcaption></figure>
+    <figure><img src="assets/diagrams/representation-points.svg" width="320" height="250" alt="Unconnected samples on the surfaces of a box"><figcaption><h3>Point cloud</h3><p>Useful for recording measurements. Gaps may mean an area was never observed, rather than a real hole.</p></figcaption></figure>
+    <figure><img src="assets/diagrams/representation-triangles.svg" width="320" height="250" alt="Box surfaces represented by connected triangular patches"><figcaption><h3>Triangle mesh</h3><p class="draft-addition">Three-sided surface patches. Each triangle is flat, which makes its shape straightforward to calculate and draw.</p></figcaption></figure>
+    <figure><img src="assets/diagrams/representation-quads.svg" width="320" height="250" alt="The same box with a grid of four-sided patches"><figcaption><h3>Quad mesh</h3><p class="draft-addition">Four-sided surface patches. Regular rows can be convenient for editing. Software can divide them into triangles to draw the surface.</p></figcaption></figure>
   </div>
   <div class="representation-lesson draft-addition" id="triangle-and-quad-meshes">
-    <h2>Triangle and quad meshes on the same cabinet</h2>
+    <h3>Triangle and quad meshes on the same cabinet</h3>
     <p>Both are surface meshes. In a <strong>quad mesh</strong>, each face has four sides. In a <strong>triangle mesh</strong>, each face has three. The cabinet below uses the same corner positions and camera in both views; only the face connections change.</p>
     <div class="representation-examples">
       <figure><img src="assets/diagrams/cabinet-representation-quads.png" width="340" height="320" alt="Cabinet surfaces divided into rows of four-sided mesh faces"><figcaption><h3>Quad faces</h3><p>Regular rows make it convenient to select and reshape a strip of the surface.</p></figcaption></figure>
       <figure><img src="assets/diagrams/cabinet-representation-triangles.png" width="340" height="320" alt="The same cabinet surface patches divided diagonally into triangular faces"><figcaption><h3>Triangle faces</h3><p>Each four-sided patch here is divided into two triangles. The cabinet’s shape stays the same.</p></figcaption></figure>
     </div>
     <h3>Why use triangles or quads?</h3>
-    <p><strong>Quads are useful for editing:</strong> rows of four-sided faces make it easier to select a strip of the cabinet surface and reshape it. <strong>Triangles are useful for rendering:</strong> three corners define a flat patch that software can project and draw. A common workflow is to edit with quads and let the software divide them into triangles for rendering. <a href="https://docs.blender.org/manual/en/4.5/modeling/modifiers/generate/triangulate.html">Blender’s triangulation tool.</a><sup class="citation">[<a href="#ref-blender_manual">1</a>]</sup></p>
+    <p><strong>Quads are useful for editing:</strong> rows of four-sided faces make it easier to select a strip of the cabinet surface and reshape it. <strong>Triangles are useful for rendering:</strong> three corners define a flat patch that software can project and draw. A common workflow is to edit with quads and let the software divide them into triangles for rendering. <a href="https://docs.blender.org/manual/en/4.5/modeling/modifiers/generate/triangulate.html">Blender’s triangulation tool.</a></p>
     <p><strong>Face type and amount of detail are two separate choices.</strong> A mesh can have a few large triangles or many small triangles; the same applies to quads. More, well-placed corners can follow a curved handle more closely, while more faces generally require more storage and processing. In the two cabinets above, splitting each flat quad into two triangles leaves the surface in exactly the same place.</p>
   </div>
-  <p>Measured points can be turned into a mesh by estimating a connected surface. <a href="cameras-and-geometry.html#points-to-surfaces">Section 2.8.7</a> explains where this surface-reconstruction step fits.</p>
+  <p>Measured points can be turned into a mesh by estimating a connected surface. <a href="meshes.html#points-to-surfaces">Section 2.2.3</a> explains where this surface-reconstruction step fits.</p>
 
   <div class="representation-lesson" id="same-four-corners">
-    <h2>Why can a mesh look angular?</h2>
+    <h3>Why can a mesh look angular?</h3>
     <p>A round bar has a curved surface. A mesh builds that surface from <strong>flat pieces</strong>. Imagine joining flat strips around the bar: a few wide strips make obvious corners; many narrow strips follow the curve more closely.</p>
     <div class="representation-examples">
       <figure><img src="assets/diagrams/cylinder-mesh-coarse.svg" width="320" height="300" alt="A blue 3D bar with six wide flat side faces and an angular hexagonal top"><figcaption><h3>6 faces around the side</h3><p>Each face is wide. Look at the top edge: the bar has clear corners.</p></figcaption></figure>
@@ -98,15 +94,131 @@
   <p>For software used to inspect and edit these surfaces, see the <a href="3d-software.html">3D software guide</a>.</p>
 </section>
 
+<section class="split-chapter" id="gaussians-and-nerf" data-title="Render mesh surfaces">
+  <h2 class="draft-addition"><span class="section-number">2.2.2</span> Render mesh surfaces</h2>
 
-<section id="references" data-title="References">
-<h2>References</h2>
-<ol class="reference-list">
-  <li id="ref-blender_manual">Blender Foundation. <em>Blender Reference Manual</em>. Online documentation, 2026. Accessed 25 November 2026. <a href="https://docs.blender.org/manual/">link</a></li>
+  <p class="draft-addition">The previous section described the stored surface data. Rendering starts with that data already available and asks what a camera would see.</p>
+  <p>A mesh supplies <strong>the surfaces of objects in a scene</strong>. A scene also specifies where those objects are placed, where the camera looks, and how surfaces are colored and lit. The renderer uses that information to calculate an image.</p>
+  <p>A <strong>texture</strong> is often an image placed on a surface, like a printed pattern. A <strong>material</strong> controls how the surface responds to light—for example, whether a handle looks like dull plastic or shiny metal.</p>
+  <div class="representation-lesson" id="rendering-tools">
+    <h3>Which tool makes these pictures?</h3>
+    <p><strong>A renderer is the software that calculates the picture.</strong> We give it a 3D scene and a virtual camera: where the camera is, which way it looks, and how wide its view is. The software calculates the pixels and saves the result as an image.</p>
+    <p>Think of photographing a cabinet from the left, front, and right. In rendering, we place a <em>virtual</em> camera at those three positions. We keep the same 3D cabinet and calculate a new picture from each position.</p>
+    <p>For an example in a 3D application, see <a href="3d-software.html#mesh-camera-render">the Blender modeling and rendering example</a>, which shows a mesh, camera viewpoints, and the rendered picture.</p>
+    <div class="learning-table-wrap">
+      <table class="learning-table rendering-tools-table">
+        <thead><tr><th>What we have</th><th>Example tool</th><th>What we do</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A mesh</th><td><a href="3d-software.html#what-is-blender">Blender</a>, using a renderer such as Eevee or Cycles.</td><td>Load the model, set its appearance, place lights and a camera, then render and save an image.</td></tr>
+
+
+        </tbody>
+      </table>
+    </div>
+    <p><strong>For this book’s Gaussian cabinet videos, we wrote a small renderer in Python.</strong> It calculates the projected marks and their color mixtures. The left, front, and right pictures all come from the same cabinet data. Rendering many frames while moving the camera, then joining those frames into a video, gives the <a href="gaussian-splatting.html#cabinet-projection-video">moving-camera example</a>.</p>
+    <p>A screenshot can record a picture already displayed by a viewer. Here, the renderer saves its calculated images directly.</p>
+  </div>
+  <div class="representation-examples">
+    <figure><img src="assets/diagrams/cabinet-wireframe.svg" width="320" height="300" alt="A cabinet assembled from surface meshes, shown with triangle edges"><figcaption><h3>Stored surfaces</h3><p>The mesh gives the cabinet its shape and depth.</p></figcaption></figure>
+    <figure><img src="assets/diagrams/cabinet-rendered.svg" width="320" height="300" alt="The same cabinet viewed from the same camera with teal body, blue drawer and gold door"><figcaption><h3>One camera view</h3><p>The surfaces become colored areas in an image. The construction edges need not be visible.</p></figcaption></figure>
+  </div>
+  <p>One common mesh-rendering process is <strong>rasterization</strong>:</p>
+  <ol class="representation-steps">
+    <li><strong>Project the triangles.</strong> Use the camera’s position, viewing direction, and lens to map their 3D corners to 2D image positions. With a perspective camera, a farther object generally appears smaller.</li>
+    <li><strong>Find what each pixel sees.</strong> Work out which projected triangles cover it. For opaque surfaces, keep the nearest visible surface; a closed door hides what is behind it.</li>
+    <li><strong>Calculate the color.</strong> Use the visible surface’s material, texture, direction, and lighting. Repeat across the image.</li>
+  </ol>
+  <p>Imagine walking around a real cabinet: the cabinet stays still, but you see a different side. A virtual camera works similarly. Keep the 3D cabinet in place, move the camera from the front to the side, and render again. The new image shows the surfaces visible from the side. We do not need to rebuild the mesh for that camera movement.</p>
+  <p>This is what the mesh contributes: <strong>the cabinet’s surfaces in 3D</strong>. The camera chooses the view, and the renderer calculates the picture. <a href="https://docs.blender.org/manual/en/4.0/render/introduction.html">More on rendering</a>.</p>
+
+</section>
+
+<section class="representation-lesson" id="points-to-surfaces" data-title="Reconstruct a mesh from cabinet photographs">
+<h2><span class="section-number">2.2.3</span> From points to a mesh</h2>
+
+<p>To obtain a <strong>mesh of the photographed cabinet</strong>, we need surface faces as well as 3D positions. This route builds on the <a href="point-clouds.html#camera-and-geometry-inputs">camera and point estimates explained in the next chapter</a>:</p>
+<ol class="representation-steps">
+  <li><strong>Prepare dense surface points.</strong> Starting from sparse COLMAP output, estimate depth across the photographs and combine the results into a dense point cloud. With DUSt3R or VGGT, collect reliable positions from the predicted pointmaps in a shared coordinate frame. These routes supply samples on the cabinet’s panels and handle.</li>
+  <li><strong>Estimate a surface from those points.</strong> A surface-reconstruction algorithm uses the samples to decide where a continuous surface should lie. It may also use estimates of which way the surface faces. It creates connected faces that follow that surface.</li>
+  <li><strong>Save and inspect the mesh.</strong> The result contains vertices and faces, as introduced in <a href="meshes.html">Section 2.2</a>. Check that the panel shapes, handle, and spaces around moving parts have been captured.</li>
 </ol>
+<p>For example, the dense points may mark many locations on the drawer front. The mesh adds surface patches covering the panel between those locations. Around the handle, the reconstructed surface should follow the grip and preserve the opening behind it.</p>
+<p><strong>COLMAP’s dense route: photographs + cameras → depth estimates → dense 3D points → a surface mesh.</strong> Predicted pointmaps offer another source of dense points for surface reconstruction. The Gaussian and NeRF routes in Sections <a href="gaussian-splatting.html">2.6</a> and <a href="nerf.html">2.5</a> fit blobs or a network to the photographs.</p>
+<p>Photo coverage and the surface-reconstruction method affect which details can be recovered. <a href="https://colmap.github.io/tutorial.html#multi-view-stereo">COLMAP’s dense reconstruction tools</a> and <a href="https://www.open3d.org/docs/release/tutorial/geometry/surface_reconstruction.html">Open3D’s surface-reconstruction examples</a> show implementations of this route.</p>
+</section>
+
+<section id="creating-an-object" data-title="Generate a mesh with TRELLIS">
+<h2><span class="section-number">2.2.4</span> Generate a mesh with TRELLIS</h2>
+<span id="image-to-3d-to-image"></span><span id="building-and-storing"></span><p><strong>Input:</strong> a cabinet picture. Suppose it shows the front and little of the back or interior. TRELLIS uses patterns learned during training to propose the unseen shape.</p><p><strong>Steps:</strong> the original TRELLIS first selects locations in a sparse 3D grid, then generates local descriptions of shape and appearance. A learned decoder converts that shared description into the chosen output. Here we select a mesh.</p><p><strong>Output:</strong> vertices and connected faces describing a proposed cabinet. For textured GLB export, its pipeline can transfer appearance from generated Gaussians onto the mesh. Inspect the handle and hidden surfaces before preparing a particular real cabinet for simulation.</p><p>TRELLIS also supports <a href="gaussian-splatting.html#gaussian-generation">Gaussian output</a> and <a href="nerf.html#radiance-field-output">radiance-field output</a>, described with those representations. These examples refer to <strong>original TRELLIS</strong>. <a href="https://microsoft.github.io/TRELLIS/">Project and output examples</a>.</p>
+</section>
+
+<section class="representation-lesson" id="one-image-two-outputs" data-title="TRELLIS: choosing an output for the cabinet">
+    <h2><span class="section-number">2.2.5</span> TRELLIS: choosing an output for the cabinet</h2>
+    <p>Two of <strong>TRELLIS’s output options</strong> are a mesh and 3D Gaussians. The cabinet illustrations below show what those representations look like and help explain when each is useful. They are rendered from the book’s scripted cabinet; published TRELLIS predictions are available in the <a href="https://microsoft.github.io/TRELLIS/">authors’ gallery</a>.</p>
+    <div class="trellis-comparison">
+      <figure><img src="assets/examples/cabinet-representations/reference.png" width="528" height="700" alt="Front view rendered from the scripted cabinet: a blue drawer, gold door, and teal body"><figcaption><h3>One cabinet picture</h3><p>A front view is a flat image. It does not show the cabinet’s hidden sides.</p></figcaption></figure>
+      <figure><img src="assets/examples/cabinet-representations/mesh.png" width="528" height="700" alt="Side view of the same cabinet as colored triangle surfaces with visible mesh edges"><figcaption><h3>Mesh representation</h3><p>Connected surfaces describe the shape. Lines reveal the triangular faces.</p></figcaption></figure>
+      <figure><img src="assets/examples/cabinet-representations/gaussians.png" width="528" height="700" alt="The same side camera renders a Gaussian cabinet with matching colors and box layout"><figcaption><h3>Gaussian representation</h3><p>Projecting and blending the 3D blobs makes this picture.</p></figcaption></figure>
+    </div>
+    <p><strong>Both representations can show color.</strong> The mesh and Gaussian views here share a camera and color scheme. The triangle lines help us inspect the mesh; a renderer can hide those lines and use textures and materials to show its appearance.</p>
+    <h3 class="representation-question">Prepare the mesh for interaction</h3>
+    <p>Suppose we want to use the generated cabinet in a robot-grasping experiment. Choosing TRELLIS’s mesh output gives us surface patches to inspect and edit. We can check the handle’s shape and the gap behind it, then prepare shapes for contact. We can also organize its geometry into parts before adding joints and physical properties.</p>
+
+</section>
+
+<section class="representation-lesson" id="hunyuan3d" data-title="Hunyuan3D: first shape, then texture">
+  <h2><span class="section-number">2.2.6</span> Hunyuan3D: first shape, then texture</h2>
+  <p><strong>Hunyuan3D 2.0</strong> separates asset creation into two stages: generate the surface shape, then generate its appearance. Its image-based pipeline takes a reference picture and produces a textured mesh. <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2#architecture">Official architecture overview.</a></p>
+  <div class="trellis-comparison generation-stages">
+    <figure>
+      <img src="assets/generation-methods/input.png" width="600" height="600" loading="lazy" alt="Front view of the shared cabinet, illustrating a reference picture with a blue drawer, gold door, and teal body">
+      <figcaption><h3>Input: a cabinet picture</h3><p>The picture guides the proposed shape and colors.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/generation-methods/shape.png" width="600" height="600" loading="lazy" alt="The same cabinet in a three-quarter view with gray surfaces, showing its depth and raised handles before adding appearance">
+      <figcaption><h3>Stage 1: bare mesh</h3><p>Surfaces define the cabinet’s depth, panels, and raised handles.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/generation-methods/appearance.png" width="600" height="600" loading="lazy" alt="Identical cabinet geometry and camera to the gray view, now with a teal body, blue drawer, gold door, and light drawer handle">
+      <figcaption><h3>Stage 2: add appearance</h3><p>The mesh receives color and surface patterns through a texture map.</p></figcaption>
+    </figure>
+  </div>
+  <p class="media-note">Scripted illustrations of the stages, using the book’s shared cabinet. The gray and colored views have identical geometry; authored surface colors illustrate the appearance stage. Published model results are available in the <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2#performance">Hunyuan3D gallery</a>.</p>
+  <h3>Shape generation: where are the surfaces?</h3>
+  <p>The shape model, <strong>Hunyuan3D-DiT</strong>, uses the cabinet picture to create a mesh. Its surfaces describe the depth of the body, the front of the drawer, and the handle sticking out. At this stage, we can inspect the cabinet’s shape before adding its colors. <a href="https://arxiv.org/html/2501.12202v1#S3">Shape-generation method.</a></p>
+  <h3>Texture generation: how do those surfaces look?</h3>
+  <p><strong>Hunyuan3D-Paint</strong> receives that mesh together with the reference picture and generates its texture. For the cabinet, this supplies colors such as the blue drawer front and gold door, along with surface patterns shown in the picture. The texture is saved as an image whose regions are placed on the corresponding mesh surfaces. <a href="https://arxiv.org/html/2501.12202v1#S4">Texture-generation method.</a></p>
+  <p>For the cabinet, the texture supplies the blue paint or wood grain; the mesh supplies the handle’s shape. Paint can also texture a mesh prepared in <a href="3d-software.html#what-is-blender">Blender</a>, so an existing model can enter directly at the appearance stage. The <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/docs/source/started/code.md">official code example</a> shows the mesh and image passed into the texture pipeline.</p>
+  <h3>Use the saved asset</h3>
+  <p>The mesh and its texture can be opened in compatible 3D software. Place a virtual camera in the scene to render a front or side view, as in <a href="meshes.html#gaussians-and-nerf">Section 2.2.2</a>. Preparing this asset for drawer-opening experiments then involves organizing the movable parts and their joints, introduced in <a href="visual-to-simulation.html">Section 3.2</a>.</p>
+</section>
+
+<section class="representation-lesson" id="trellis-and-hunyuan" data-title="Compare the workflows and outputs">
+  <h2><span class="section-number">2.2.7</span> Compare the workflows and outputs</h2>
+  <p>Suppose we give each system the same picture of a cabinet with a blue drawer and a gold door. Both use knowledge learned during training to propose a 3D cabinet. We can compare <strong>the steps that create it</strong> and <strong>the kind of 3D data we receive</strong>.</p>
+  <h3>Hunyuan3D: build the shape, then add a texture</h3>
+  <p>The first stage creates the cabinet’s mesh: surfaces describe its panels, depth, and raised handles. The second stage uses this mesh and the input picture to generate colors and surface patterns. The result is a <strong>mesh with a texture</strong>, ready to open in compatible 3D software and render from a chosen camera.</p>
+  <h3>TRELLIS: build a shared description, then choose an output</h3>
+  <p>TRELLIS first proposes where to place information about the cabinet’s surfaces in 3D space. It then generates a numerical description of the shape and appearance around those locations—for example, the shape of the drawer front and its blue color. This description is an intermediate result used inside the system.</p>
+  <p>TRELLIS can convert that shared description into several <strong>output representations</strong>: a mesh with connected surfaces, 3D Gaussians made of colored blobs, or a radiance field that supplies color and density. These are the forms introduced in <a href="3d-generation.html#what-is-a-representation">the overview</a>. For example, choose a mesh to edit the handle’s surface in a mesh editor, or Gaussians to view the cabinet with a Gaussian renderer. <a href="https://microsoft.github.io/TRELLIS/">TRELLIS outputs.</a></p>
+  <figure class="book-diagram" id="diagram-generation-routes" data-diagram="generation-routes" aria-labelledby="diagram-generation-routes-title"><div class="diagram-panel"><div class="diagram-heading"><h3 id="diagram-generation-routes-title">From a cabinet picture</h3><p>Compare what each stage creates and what can be saved.</p></div><div class="diagram-shared"><div class="diagram-card"><strong class="diagram-card-title">Input: a cabinet picture</strong><span class="diagram-card-text">The same kind of reference is used for both examples.</span></div><svg class="diagram-arrow diagram-arrow--fork" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M500 0V14M250 36V14H750V36m-506-6 6 6 6-6m488 0 6 6 6-6"/></svg></div><div class="diagram-lanes"><span class="diagram-lane-spacer" aria-hidden="true"></span><strong class="diagram-lane-name">Hunyuan3D 2.0</strong><strong class="diagram-lane-name">Original TRELLIS</strong><div class="diagram-role"><span>01</span><strong>First stage</strong></div><div class="diagram-card"><span class="diagram-card-label diagram-card-route">Hunyuan3D 2.0</span><strong class="diagram-card-title">Create the shape</strong><span class="diagram-card-text">Generate a bare mesh of the cabinet panels and handles.</span></div><div class="diagram-card"><span class="diagram-card-label diagram-card-route">Original TRELLIS</span><strong class="diagram-card-title">Choose 3D locations</strong><span class="diagram-card-text">Choose active locations near the cabinet’s surfaces.</span></div><span class="diagram-lane-spacer" aria-hidden="true"></span><div class="diagram-lane-arrow"><svg class="diagram-arrow diagram-arrow--down" viewBox="0 0 16 24" aria-hidden="true" focusable="false"><path d="M8 1V23m-5-5 5 5 5-5"/></svg></div><div class="diagram-lane-arrow"><svg class="diagram-arrow diagram-arrow--down" viewBox="0 0 16 24" aria-hidden="true" focusable="false"><path d="M8 1V23m-5-5 5 5 5-5"/></svg></div><div class="diagram-role"><span>02</span><strong>Second stage</strong></div><div class="diagram-card"><span class="diagram-card-label diagram-card-route">Hunyuan3D 2.0</span><strong class="diagram-card-title">Add a texture</strong><span class="diagram-card-text">Generate colors and patterns guided by the image.</span></div><div class="diagram-card"><span class="diagram-card-label diagram-card-route">Original TRELLIS</span><strong class="diagram-card-title">Describe shape and appearance</strong><span class="diagram-card-text">Generate local codes around the chosen locations.</span></div><span class="diagram-lane-spacer" aria-hidden="true"></span><div class="diagram-lane-arrow"><svg class="diagram-arrow diagram-arrow--down" viewBox="0 0 16 24" aria-hidden="true" focusable="false"><path d="M8 1V23m-5-5 5 5 5-5"/></svg></div><div class="diagram-lane-arrow"><svg class="diagram-arrow diagram-arrow--down" viewBox="0 0 16 24" aria-hidden="true" focusable="false"><path d="M8 1V23m-5-5 5 5 5-5"/></svg></div><div class="diagram-role"><span>03</span><strong>Output</strong></div><div class="diagram-card diagram-card--accent"><span class="diagram-card-label diagram-card-route">Hunyuan3D 2.0</span><strong class="diagram-card-title">Textured mesh</strong><span class="diagram-card-text">A surface shape with its appearance.</span></div><div class="diagram-card diagram-card--accent"><span class="diagram-card-label diagram-card-route">Original TRELLIS</span><strong class="diagram-card-title">Choose a representation</strong><span class="diagram-card-text">Decode the description into a mesh, Gaussians, or a radiance field.</span></div></div></div></figure>
+  <table class="learning-table generation-comparison">
+    <caption>The workflows shown here: original TRELLIS and Hunyuan3D 2.0</caption>
+    <thead><tr><th scope="col">What to compare</th><th scope="col">Hunyuan3D 2.0</th><th scope="col">TRELLIS</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">How the cabinet is created</th><td>Create the surface mesh, then generate its texture.</td><td>Choose locations in 3D, describe shape and appearance there, then convert that description into an output.</td></tr>
+      <tr><th scope="row">What we receive</th><td>A mesh with a texture.</td><td>A mesh, 3D Gaussians, or a radiance field.</td></tr>
+    </tbody>
+  </table>
+  <details class="generation-reading" id="generation-further-reading">
+    <summary>Further reading: internal codes and texture generation</summary>
+    <p><strong>TRELLIS terminology.</strong> The selected locations are cells in a <strong>sparse 3D grid</strong>. The numbers generated at each location are <strong>feature codes</strong>. Locations and codes together form the <strong>structured latent representation (SLAT)</strong>. A <strong>decoder</strong> is the learned component that converts this internal description into a particular output representation. The <a href="https://arxiv.org/html/2412.01506v1#S3.SS3">TRELLIS paper</a> explains the two generation stages.</p>
+    <p><strong>Hunyuan3D shape and texture.</strong> The shape model generates a compact numerical description that is decoded into a mesh. For texture generation, the pipeline renders geometric information from several viewpoints; Paint uses it with the reference image to generate colored views. Transferring those colors onto a texture map is called <strong>texture baking</strong>. See the paper’s <a href="https://arxiv.org/html/2501.12202v1#S3">shape method</a> and <a href="https://arxiv.org/html/2501.12202v1#S4">texture method</a>.</p>
+    <p><strong>Exporting a textured mesh from TRELLIS.</strong> Its GLB export can transfer appearance from the generated Gaussians onto the generated mesh. The <a href="https://microsoft.github.io/TRELLIS/">official export notes</a> describe this step. For Hunyuan3D, the <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/docs/source/started/code.md">code examples</a> show how to use the shape and Paint models.</p>
+  </details>
 </section>
 </article>
-      <nav class="chapter-pagination" aria-label="Chapter navigation"><a class="page-previous" rel="prev" href="3d-generation.html">← Overview: 3D representations</a><a class="page-next" rel="next" href="cad.html">CAD: functions, surfaces, and meshes →</a></nav>
+      <nav class="chapter-pagination" aria-label="Chapter navigation"><a class="page-previous" rel="prev" href="3d-generation.html">← What is a 3D representation?</a><a class="page-next" rel="next" href="point-clouds.html">Point cloud →</a></nav>
       <footer class="page-footer"><a href="#chapter-start">Back to top ↑</a></footer>
     </main>
   </div>

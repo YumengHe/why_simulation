@@ -1,28 +1,53 @@
-<header class="chapter-header draft-addition" id="chapter-start">
-  <h1><span class="chapter-number">2.8</span> Reconstruction: cameras, points, and meshes</h1>
-  <p class="chapter-purpose draft-addition"><strong>C. Reconstruction and generation</strong> · COLMAP, DUSt3R, and VGGT</p>
-  <p class="lead"><strong>Reconstruction estimates a 3D description from photographs.</strong> Given overlapping views of the same cabinet, estimate its shape and where the cameras were when the photographs were taken.</p>
-  {{diagram:cameras-and-geometry-flow-1}}
-  <p>Each complete workflow can provide <strong>camera estimates and 3D surface positions</strong>. The methods differ in how they obtain these estimates and whether the geometry is represented by sparse points, dense pointmaps, or depth maps.</p>
-  <p><a href="rendering.html#chapter-start">Section 2.5</a> supplies a scene and camera to make a picture. Here, the pictures are the evidence used to estimate those unknowns. A photograph does not uniquely determine the hidden surfaces, so reconstruction gives an estimate rather than an exact reversal.</p>
-  <p><strong>Inverse rendering</strong> describes inferring scene properties from images, often including shape, materials, and lighting. <a href="https://nvlabs.github.io/nvdiffrec/">One example recovers all three together.</a>{{cite:Munkberg_2022_CVPR}} This section focuses on <strong>camera and geometry reconstruction</strong>. COLMAP{{cite:schoenberger2016sfm}} finds the same details in different photographs, then uses their image positions to estimate cameras and 3D points. DUSt3R{{cite:wang2024dust3rgeometric3dvision}} predicts 3D points from image pairs and aligns the pair results. VGGT{{cite:wang2025vggtvisualgeometrygrounded}} jointly processes images to predict cameras and geometry. These are <strong>three alternative methods</strong> for estimating the photographed scene.</p>
-</header>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Point cloud · Why Simulation?</title>
+  <meta name="description" content="A point cloud records positions on the cabinet. We examine the stored samples, then compare how COLMAP, DUSt3R, and VGGT reconstruct them from photographs and how Point-E generates a proposed cloud.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/book.css?v=b30ce9be6527">
+  <script src="assets/book.js?v=b30ce9be6527" defer></script>
+  <script src="assets/articulation.js?v=b30ce9be6527" defer></script>
+  <script src="assets/frames.js?v=b30ce9be6527" defer></script>
 
-<section class="representation-lesson draft-addition" id="rendering-to-reconstruction" data-title="Reconstruction and generation: the workflow">
-  <h2><span class="section-number">2.8.1</span> Reconstruction and generation: the workflow</h2>
-<div id="reconstruction-workflow">
-<h3>Where the methods fit</h3>
-<p><strong>Reconstruction</strong> uses observations to estimate the scene that was photographed. <strong>Generation</strong> uses a pretrained model to propose an asset from an image or prompt. Both can produce data in the representations introduced earlier; which output is available depends on the method.</p>
-{{diagram:reconstruction-map}}
-<p>COLMAP, DUSt3R, and VGGT offer different routes to camera and geometry estimates. Those geometry estimates are already reconstruction results. With appropriate preparation, they can support surface reconstruction, Gaussian fitting, or NeRF training. The downstream method determines which data and file formats we need. TRELLIS illustrates a pretrained generation route in <a href="generating-3d-assets.html">Section 2.11</a>.</p>
-</div>
-<h3>Use rendering to check an estimate</h3><p>In 3DGS and NeRF, rendering checks how well the current 3D description explains the photographs.</p>
-{{diagram:cameras-and-geometry-flow-2}}
-<p>If the rendered handle appears in the wrong place, the 3D estimate may need to change. The original 3DGS and NeRF methods repeat this comparison across several camera views. Adjusting a representation to match the observed images is called <strong>fitting</strong>.</p>
-<p>The photographs are the evidence; the 3D representation is what we adjust. Rendering is the check that connects them: it lets us compare a picture made from the estimate with an actual input picture.</p>
+</head>
+<body data-review-additions="false">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside id="sidebar" class="sidebar" aria-label="Book contents">
+    <a class="book-name" href="overview.html">Why Simulation?</a>
+    <span class="book-version" aria-label="Book version">v0.1.0</span>
+    <nav aria-label="Chapters"><ol class="chapter-list"><li><a class="chapter-link" href="overview.html#chapter-start">Overview</a></li><li><a class="chapter-link draft-addition" href="llm-vlm-vla.html#chapter-start"><span class="nav-number">1.</span>LLM, VLM and VLA</a></li><li class="chapter-group"><a class="chapter-group-title" href="3d-generation.html#chapter-start"><span class="nav-number">2.</span>3D representations</a><ol class="chapter-children"><li><a class="chapter-link" href="3d-generation.html#chapter-start"><span class="nav-number">2.1</span>What is a 3D representation?</a></li><li><a class="chapter-link" href="meshes.html#chapter-start"><span class="nav-number">2.2</span>Mesh</a></li><li><a class="chapter-link" href="#chapter-start"><span class="nav-number">2.3</span>Point cloud</a></li><li><a class="chapter-link" href="cad.html#chapter-start"><span class="nav-number">2.4</span>CAD</a></li><li><a class="chapter-link" href="nerf.html#chapter-start"><span class="nav-number">2.5</span>NeRF and radiance fields</a></li><li><a class="chapter-link" href="gaussian-splatting.html#chapter-start"><span class="nav-number">2.6</span>3DGS / 4DGS</a></li><li><a class="chapter-link" href="representation-conversion.html#chapter-start"><span class="nav-number">2.7</span>Representation conversion</a></li><li><a class="chapter-link" href="3d-software.html#chapter-start"><span class="nav-number">2.8</span>Software</a></li></ol></li><li class="chapter-group"><a class="chapter-group-title" href="articulated-objects.html#chapter-start"><span class="nav-number">3.</span>Articulated objects</a><ol class="chapter-children"><li><a class="chapter-link" href="articulated-objects.html#chapter-start"><span class="nav-number">3.1</span>Parts, joints, and motion</a></li><li><a class="chapter-link" href="visual-to-simulation.html#chapter-start"><span class="nav-number">3.2</span>From 3D shape to a movable object</a></li><li><a class="chapter-link" href="frames-and-urdf.html#chapter-start"><span class="nav-number">3.3</span>Frames, orientation &amp; URDF</a></li><li><a class="chapter-link" href="reading-urdf.html#chapter-start"><span class="nav-number">3.4</span>Reading a URDF file</a></li><li><a class="chapter-link" href="changing-urdf.html#chapter-start"><span class="nav-number">3.5</span>Changing a URDF</a></li><li><a class="chapter-link" href="automatic-articulation.html#chapter-start"><span class="nav-number">3.6</span>Automatically build articulated models</a></li></ol></li><li class="chapter-group"><a class="chapter-group-title" href="animation-and-simulation.html#chapter-start"><span class="nav-number">4.</span>Simulation</a><ol class="chapter-children"><li><a class="chapter-link" href="animation-and-simulation.html#chapter-start"><span class="nav-number">4.1</span>From animation to simulation</a></li><li><a class="chapter-link" href="preparing-simulation.html#chapter-start"><span class="nav-number">4.2</span>Preparing a simulation model</a></li><li><a class="chapter-link" href="mujoco-experiments.html#chapter-start"><span class="nav-number">4.3</span>MuJoCo experiments</a></li><li><a class="chapter-link" href="robot-interaction.html#chapter-start"><span class="nav-number">4.4</span>Robot interaction and control</a></li><li><a class="chapter-link" href="simulation-platforms.html#chapter-start"><span class="nav-number">4.5</span>From physics engines to robot learning tasks</a></li></ol></li></ol></nav>
+    <div class="sidebar-links">
+      <a href="https://heyumeng.com/ArticulateArena-web/">ArticulateArena ↗</a>
+      <a href="https://github.com/YumengHe/why_simulation">Code ↗</a>
+    </div>
+  </aside>
+  <div class="book-body">
+    <header class="toolbar">
+      <div class="toolbar-left">
+        <button id="menu-toggle" class="icon-button" type="button" aria-label="Toggle contents" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button id="search-toggle" class="icon-button" type="button" aria-label="Search the book" aria-controls="book-search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      </div>
+      <a href="overview.html" class="toolbar-title">Why Simulation?</a>
+      <button id="print" class="icon-button" type="button" aria-label="Print this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6Z"/><path d="M17 11h1"/></svg></button>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="book-search" class="search-panel" hidden>
+        <label for="search-input">Search the book</label>
+        <div class="search-input-row"><input id="search-input" type="search" placeholder="Try “joint” or “drawer”" autocomplete="off"><button id="search-close" class="text-button" type="button">Close</button></div>
+        <p id="search-status" role="status"></p>
+        <ul id="search-results"></ul>
+      </div>
+      <article><header class="chapter-header" id="chapter-start"><h1><span class="chapter-number">2.3</span> Point cloud</h1><p class="lead">A point cloud records positions on the cabinet. We examine the stored samples, then compare how COLMAP, DUSt3R, and VGGT reconstruct them from photographs and how Point-E generates a proposed cloud.</p><nav class="representation-index" aria-label="On this page"><a href="point-clouds.html#point-cloud-data">What a point cloud stores</a><a href="point-clouds.html#camera-and-geometry-inputs">What information do we need?</a><a href="point-clouds.html#colmap-cabinet">COLMAP: match details across views</a><a href="point-clouds.html#dust3r-cabinet">DUSt3R: from image pixels to 3D points</a><a href="point-clouds.html#vggt-cabinet">VGGT: predict cameras and geometry</a><a href="point-clouds.html#point-cloud-generation">Generate a point cloud with Point-E</a><a href="point-clouds.html#inputs-to-3dgs-and-nerf">Use the reconstructed points</a></nav></header>
+
+<section id="point-cloud-data" data-title="What a point cloud stores">
+<h2><span class="section-number">2.3.1</span> What a point cloud stores</h2>
+<p>A <strong>point cloud</strong> is a collection of 3D positions. Each point can also carry color, a confidence value, or a surface direction. Samples on the cabinet front locate the panel and handle; their spacing tells us where we have dense or sparse evidence.</p><figure class="point-cloud-figure"><img src="assets/diagrams/cabinet-representation-points.png" width="340" height="320" loading="lazy" alt="Surface samples on the shared teal cabinet with a blue drawer and gold door."><figcaption>A point cloud of the teaching cabinet. Each dot has a 3D position; faces connecting the dots would be additional data.</figcaption></figure><p>A viewer projects these points through a chosen camera and draws marks at their image positions. We can rotate the cloud, inspect gaps, measure distances, and register overlapping scans. To obtain continuous surface faces, use <a href="representation-conversion.html#points-to-mesh-conversion">surface reconstruction</a>.</p><p>A depth camera supplies another route: depth and camera calibration let us place each valid pixel’s surface sample in 3D. The following methods estimate geometry from ordinary photographs.</p>
 </section>
+
 <section class="representation-lesson draft-addition" id="camera-and-geometry-inputs" data-title="What information do we need?">
-  <h2><span class="section-number">2.8.2</span> What information do we need?</h2>
+  <h2><span class="section-number">2.3.2</span> What information do we need?</h2>
 <p>Keep the cabinet, door, and drawer still while photographing from different positions. The images are the observations we want the reconstruction to explain.</p>
 <dl class="nerf-answers">
   <div><dt>Camera parameters</dt><dd>Where was the camera, which way did it point, and what were its lens settings for each image? These determine the line of sight for each pixel.</dd></div>
@@ -33,7 +58,7 @@
 </section>
 
 <section class="representation-lesson" id="colmap-cabinet" data-title="COLMAP: match details across views">
-  <h2 class="draft-addition"><span class="section-number">2.8.3</span> COLMAP: match details across views</h2>
+  <h2 class="draft-addition"><span class="section-number">2.3.3</span> COLMAP: match details across views</h2>
 <p class="draft-addition"><strong>COLMAP computes a reconstruction from matching details in the current photographs.</strong> For the cabinet, it finds corners and handle details that appear in several views. Their positions in the images provide geometric relationships that COLMAP uses to calculate where the cameras were and where those details lie in 3D. It carries out this calculation for each new set of photographs. Follow the drawer corner marked A:</p>
 
     <div class="gs-grid gs-three gs-photos">
@@ -56,11 +81,11 @@
     <p>COLMAP projects each estimated 3D point back into its photographs. The projected A should land on the observed A. It refines the camera and point estimates to reduce these image-position differences. As more photographs are added, the reconstruction grows and is refined again.</p>
     <p>This camera-and-point reconstruction is called <strong>Structure from Motion (SfM)</strong>. The result is <strong>camera parameters plus a sparse point cloud</strong>: sampled locations on recognizable details. Textured areas often supply more matches than plain panels. <a href="https://colmap.github.io/tutorial.html#structure-from-motion">COLMAP’s illustrated workflow.</a></p>
 
-<p>Keep the photographs together with these camera and point estimates. They can be prepared for 3DGS or NeRF, as described in <a href="#inputs-to-3dgs-and-nerf">Section 2.8.6</a>. COLMAP’s dense reconstruction tools can instead continue toward depth maps and denser surfaces, as described in <a href="#points-to-surfaces">Section 2.8.7</a>.</p>
+<p>Keep the photographs together with these camera and point estimates. They can be prepared for 3DGS or NeRF, as described in <a href="point-clouds.html#inputs-to-3dgs-and-nerf">Section 2.3.7</a>. COLMAP’s dense reconstruction tools can instead continue toward depth maps and denser surfaces, as described in <a href="meshes.html#points-to-surfaces">Section 2.2.3</a>.</p>
 </section>
 
 <section class="representation-lesson" id="dust3r-cabinet" data-title="DUSt3R: from image pixels to 3D points">
-  <h2><span class="section-number">2.8.4</span> DUSt3R: from image pixels to 3D points</h2>
+  <h2><span class="section-number">2.3.4</span> DUSt3R: from image pixels to 3D points</h2>
   <p><strong>DUSt3R</strong> is a pretrained model that predicts where photographed surfaces lie in 3D. Its starting inputs are RGB images with overlapping views. For this cabinet, we use left, front, and right views while the drawer and door remain still. The model predicts geometry from image pairs; camera information can then be recovered from those predictions. <a href="https://arxiv.org/abs/2312.14132">DUSt3R paper.</a></p>
   <div class="gs-grid gs-three dust3r-figures">
     <figure><img src="assets/dust3r/view-left.png" width="600" height="680" loading="lazy" alt="Scripted left view of the shared cabinet, showing its teal body, blue drawer, gold door, and fixed handles"><figcaption>Left view</figcaption></figure>
@@ -97,14 +122,14 @@
     <figure><a href="assets/dust3r/alignment-after.png" data-enlarge aria-label="Enlarge the aligned cabinet points"><img src="assets/dust3r/alignment-after.png" width="600" height="680" loading="lazy" alt="The same blue and gold point sets share a coordinate frame and trace one cabinet after alignment"></a><figcaption><strong>After alignment.</strong> Overlapping surfaces agree; the two pairs also contribute views of different sides.</figcaption></figure>
   </div>
   <p class="media-note">Blue and gold identify the two image pairs. The script deliberately offsets one point set and aligns it using known shared points. This illustrates the purpose of alignment; actual DUSt3R estimates can retain errors.</p>
-  {{diagram:cameras-and-geometry-flow-3}}
+  <figure class="book-diagram" id="diagram-cameras-and-geometry-flow-3" data-diagram="cameras-and-geometry-flow-3" aria-labelledby="diagram-cameras-and-geometry-flow-3-title"><div class="diagram-panel"><div class="diagram-heading"><h3 id="diagram-cameras-and-geometry-flow-3-title">DUSt3R: predict, then align</h3></div><ol class="diagram-flow"><li><div class="diagram-card"><span class="diagram-card-label">01</span><strong class="diagram-card-title">Overlapping photos</strong><div class="diagram-card-text">Form image pairs</div></div><svg class="diagram-arrow diagram-arrow--down" viewBox="0 0 16 24" aria-hidden="true" focusable="false"><path d="M8 1V23m-5-5 5 5 5-5"/></svg></li><li><div class="diagram-card"><span class="diagram-card-label">02</span><strong class="diagram-card-title">DUSt3R predictions</strong><div class="diagram-card-text">Two pointmaps per pair</div></div><svg class="diagram-arrow diagram-arrow--down" viewBox="0 0 16 24" aria-hidden="true" focusable="false"><path d="M8 1V23m-5-5 5 5 5-5"/></svg></li><li><div class="diagram-card"><span class="diagram-card-label">03</span><strong class="diagram-card-title">Align pair results</strong><div class="diagram-card-text">One shared reconstruction</div></div></li></ol></div></figure>
   <h3>Keep the reconstruction</h3>
-  <p>The aligned positions give a point-cloud reconstruction to inspect. The DUSt3R workflow can also recover camera poses, focal lengths, and depth maps. Keep the original images with these estimates. Building connected surfaces is a further step, described in <a href="#points-to-surfaces">Section 2.8.7</a>; Gaussian or NeRF fitting requires the data preparation described in <a href="#inputs-to-3dgs-and-nerf">Section 2.8.6</a>. The <a href="https://github.com/naver/dust3r#usage">official example</a> shows how to retrieve the cameras and points.</p>
+  <p>The aligned positions give a point-cloud reconstruction to inspect. The DUSt3R workflow can also recover camera poses, focal lengths, and depth maps. Keep the original images with these estimates. Building connected surfaces is a further step, described in <a href="meshes.html#points-to-surfaces">Section 2.2.3</a>; Gaussian or NeRF fitting requires the data preparation described in <a href="point-clouds.html#inputs-to-3dgs-and-nerf">Section 2.3.7</a>. The <a href="https://github.com/naver/dust3r#usage">official example</a> shows how to retrieve the cameras and points.</p>
   <p>For more on confidence, alignment, and scale, see the <a href="https://arxiv.org/abs/2312.14132">DUSt3R paper</a> and <a href="https://github.com/naver/dust3r#usage">official implementation</a>.</p>
 </section>
 
 <section class="representation-lesson draft-addition" id="vggt-cabinet" data-title="VGGT: predict cameras and geometry">
-  <h2><span class="section-number">2.8.5</span> VGGT: predict cameras and geometry</h2>
+  <h2><span class="section-number">2.3.5</span> VGGT: predict cameras and geometry</h2>
 <p><strong>VGGT</strong> (Visual Geometry Grounded Transformer) uses a <strong>pretrained neural network to predict cameras and geometry directly from images</strong>. During pretraining, the network learned from many scenes how image information relates to camera viewpoints and 3D surfaces. Its design and training give it specific outputs: camera parameters, depth maps, pointmaps, and tracks for selected image points. <a href="https://vgg-t.github.io/">VGGT project.</a></p>
 <p>For this cabinet, we load the trained model and provide the left, front, and right photographs together. The model uses its learned settings to predict the camera information and visible surface geometry for <em>this</em> cabinet. Those settings stay fixed while it makes the predictions; the same trained model can then process photographs of another object. This use of a trained model is called <strong>inference</strong>. VGGT accepts one or multiple images; this example uses three overlapping views. <a href="https://github.com/facebookresearch/vggt#quick-start">Official inference example.</a></p>
 <div class="gs-grid gs-three vggt-figures">
@@ -114,8 +139,8 @@
 </div>
 <p>These three images show the same stationary cabinet. <strong>A marks the same drawer corner in each view.</strong> VGGT can also track a selected image point: give it A’s pixel location in one image, and it predicts where that detail appears in the other views.</p>
 <p class="media-note">The cabinet images and output diagrams below are script-generated teaching illustrations. They explain the quantities VGGT predicts. See the <a href="https://vgg-t.github.io/">VGGT project</a> for results produced by the trained model.</p>
-<p>VGGT jointly processes the supplied views and directly predicts cameras and geometry. Its pointmaps use the same pixel-to-3D organization introduced in the <a href="#pointmap-and-cloud">DUSt3R example</a>. DUSt3R’s workflow builds the multi-view result from pair predictions and alignment; VGGT provides a joint prediction from the image set, with optional later refinement.</p>
-{{diagram:cameras-and-geometry-flow-4}}
+<p>VGGT jointly processes the supplied views and directly predicts cameras and geometry. Its pointmaps use the same pixel-to-3D organization introduced in the <a href="point-clouds.html#pointmap-and-cloud">DUSt3R example</a>. DUSt3R’s workflow builds the multi-view result from pair predictions and alignment; VGGT provides a joint prediction from the image set, with optional later refinement.</p>
+<figure class="book-diagram" id="diagram-cameras-and-geometry-flow-4" data-diagram="cameras-and-geometry-flow-4" aria-labelledby="diagram-cameras-and-geometry-flow-4-title"><div class="diagram-panel"><div class="diagram-heading"><h3 id="diagram-cameras-and-geometry-flow-4-title">VGGT: predict cameras and geometry</h3></div><ol class="diagram-flow"><li><div class="diagram-card"><span class="diagram-card-label">01</span><strong class="diagram-card-title">Input</strong><div class="diagram-card-text">Cabinet images</div></div><svg class="diagram-arrow diagram-arrow--down" viewBox="0 0 16 24" aria-hidden="true" focusable="false"><path d="M8 1V23m-5-5 5 5 5-5"/></svg></li><li><div class="diagram-card"><span class="diagram-card-label">02</span><strong class="diagram-card-title">VGGT</strong><div class="diagram-card-text">A pretrained geometry model</div></div><svg class="diagram-arrow diagram-arrow--down" viewBox="0 0 16 24" aria-hidden="true" focusable="false"><path d="M8 1V23m-5-5 5 5 5-5"/></svg></li><li><div class="diagram-card"><span class="diagram-card-label">03</span><strong class="diagram-card-title">Outputs</strong><div class="diagram-card-text">Cameras + depth / 3D points</div></div></li></ol></div></figure>
 <div class="gs-grid gs-three vggt-figures">
   <figure><a href="assets/vggt/camera-views.png" data-enlarge aria-label="Enlarge the cabinet and estimated camera viewpoints"><img src="assets/vggt/camera-views.png" width="600" height="680" loading="lazy" alt="Top view of the cabinet and three cameras corresponding to the left, front, and right input images"></a><figcaption><strong>Camera parameters.</strong> Where each image was taken, which way the camera faced, and its lens settings. These let us place virtual cameras at the estimated viewpoints.</figcaption></figure>
   <figure><a href="assets/vggt/depth-map.png" data-enlarge aria-label="Enlarge the cabinet depth map"><img src="assets/vggt/depth-map.png" width="600" height="680" loading="lazy" alt="Depth map in the left image’s pixel layout: warm colors indicate nearer surfaces and blue indicates farther surfaces"></a><figcaption><strong>A depth map for each image.</strong> Each pixel holds how far its surface lies along the camera’s viewing direction. The colors here show depth. Combining depth with camera information locates the surface in 3D.</figcaption></figure>
@@ -123,7 +148,7 @@
 </div>
 <p><strong>The depth and point predictions already describe geometry.</strong> Displaying the predicted surface points in a 3D viewer gives a point-cloud reconstruction of the cabinet. The <a href="https://github.com/facebookresearch/vggt#interactive-3d-visualization">official VGGT viewer</a> provides examples of inspecting these results.</p>
 <p>For the next stages in this book, we keep the photographs and export the estimated cameras and 3D points. VGGT’s <a href="https://github.com/facebookresearch/vggt#exporting-to-colmap-format">export tool</a> writes them in COLMAP’s file format, which reconstruction software can read.</p>
-<p><strong>To obtain a Gaussian scene, continue with a Gaussian training method.</strong> The <a href="https://github.com/facebookresearch/vggt#integration-with-gaussian-splatting">official VGGT integration</a> passes the images, estimated cameras, and points to gsplat{{cite:ye2025gsplat}}, a Gaussian rendering and training library. Training then adjusts the Gaussians to match the cabinet photographs.</p>
+<p><strong>To obtain a Gaussian scene, continue with a Gaussian training method.</strong> The <a href="https://github.com/facebookresearch/vggt#integration-with-gaussian-splatting">official VGGT integration</a> passes the images, estimated cameras, and points to gsplat, a Gaussian rendering and training library. Training then adjusts the Gaussians to match the cabinet photographs.</p>
 <h3 id="compare-reconstruction-methods">Three methods for the same reconstruction task</h3>
 <p><strong>All three workflows can recover cameras and 3D geometry from photographs.</strong> Given the same cabinet views, COLMAP calculates these estimates from matches within the supplied photographs. VGGT applies what its network learned during pretraining to predict them. DUSt3R also uses a pretrained network, with image-pair prediction followed by alignment and camera recovery. Their steps and outputs are:</p>
 <table class="learning-table">
@@ -134,33 +159,23 @@
     <tr><th scope="row"><a href="https://vgg-t.github.io/">VGGT</a></th><td><strong>Predict with a pretrained model.</strong> Process the cabinet images together using the trained network and directly predict cameras and geometry. Optional refinement can follow.</td><td>Camera parameters, depth, pointmaps, and tracks for selected image points.</td></tr>
   </tbody>
 </table>
-<p>Choose one of these reconstruction routes, then prepare its outputs for the next task. The following sections explain how different downstream methods use the cameras and geometry.</p>
+<p>Choose one of these reconstruction routes, then prepare its outputs for the next task. The mesh, NeRF, and Gaussian sections explain how their methods use the cameras and geometry.</p>
 </section>
 
-<section class="representation-lesson draft-addition" id="inputs-to-3dgs-and-nerf" data-title="Where do these outputs go next?">
-  <h2><span class="section-number">2.8.6</span> Where do these outputs go next?</h2>
-<p><strong>Section 2.8 prepares photographs, camera parameters, and initial geometry estimates.</strong> Sections <a href="gaussian-splatting.html">2.9</a> and <a href="nerf.html">2.10</a> use that preparation in two alternative reconstruction methods: fitting 3D Gaussians or training a NeRF network. Each method builds a 3D representation whose rendered views match the cabinet photographs.</p>
-<p>Both methods repeatedly use <strong>3D → 2D rendering</strong>, introduced in <a href="rendering.html">Section 2.5</a>: render the current representation, compare it with a photograph from the same camera, and use the differences to improve the representation.</p>
-<div class="method-branches">
-  <div><h3>Continue with 3DGS</h3><p><strong>Inputs:</strong> photographs, camera parameters, and estimated 3D points.</p><ol><li>Use estimated 3D points as starting locations for Gaussians.</li><li>Use each camera to render the current Gaussians from its photograph’s viewpoint.</li><li>Compare with that photograph and adjust the Gaussians.</li></ol><p><strong>Saved result:</strong> the fitted Gaussian parameters.</p><a href="gaussian-splatting.html#gaussian-learning">Follow the cabinet in Section 2.9</a></div>
-  <div><h3>Continue with NeRF</h3><p><strong>Inputs:</strong> photographs and camera parameters.</p><ol><li>Use each camera to construct rays through image pixels.</li><li>Sample positions along those rays and query a network for color and density.</li><li>Render pixels, compare with the photographs, and adjust the network.</li></ol><p><strong>Saved result:</strong> a trained network that describes the cabinet.</p><a href="nerf.html#nerf-cameras">Follow the cabinet in Section 2.10</a></div>
-</div>
-<p><strong>The 3D points play different roles.</strong> In the 3DGS route, estimated surface points provide starting locations for blobs. In the original NeRF route, the renderer chooses query locations along camera rays, including in empty space. Each query position and viewing direction is sent to the NeRF network; the samples span the ray rather than just the estimated surfaces.</p>
-<p>The 3DGS and NeRF worked examples use COLMAP-style camera preparation. The VGGT export offers another way to supply camera and point estimates; the later rendering and fitting stages still need to be carried out.</p>
-<p>DUSt3R estimates can serve a similar preparation role when converted for the chosen implementation. This involves checking camera conventions, image sizes, scene scale, and file format. The pointmap or point cloud is a geometry result; fitting a Gaussian scene or NeRF is a separate stage.</p>
-<p>A mesh is another possible reconstruction output. A workflow can estimate denser geometry and build connected surfaces from it; <a href="https://colmap.github.io/tutorial.html#multi-view-stereo">COLMAP’s dense reconstruction tools</a>{{cite:schoenberger2016mvs}} support that route.</p>
-<p>Further details: <a href="https://github.com/graphdeco-inria/gaussian-splatting">original 3DGS inputs</a>{{cite:kerbl20233dgaussiansplattingrealtime}} and <a href="https://github.com/bmild/nerf#generating-poses-for-your-own-scenes">original NeRF camera preparation</a>{{cite:mildenhall2020nerfrepresentingscenesneural}}.</p>
+<section id="point-cloud-generation" data-title="Generate a point cloud with Point-E">
+<h2><span class="section-number">2.3.6</span> Generate a point cloud with Point-E</h2>
+<p><strong>Input:</strong> a reference image, such as a cabinet picture, for Point-E’s image-conditioned example.</p><p><strong>Steps:</strong> pretrained diffusion models propose a colored point cloud and increase its point count through an upsampling stage.</p><p><strong>Output:</strong> sampled 3D positions and colors describing a proposed object. The result is useful for viewing or as input to another method. A separate surface-reconstruction step can produce a mesh.</p><p>With reconstruction, the photographs supply evidence about a particular real cabinet. Here the learned model proposes a shape consistent with its input and training. Point-E also includes text-conditioned examples and a separate point-cloud-to-mesh model. <a href="https://github.com/openai/point-e">Point-E: official examples and paper</a>.</p>
 </section>
-<section class="representation-lesson" id="points-to-surfaces" data-title="Reconstruct a mesh from cabinet photographs">
-<h2><span class="section-number">2.8.7</span> From points to a mesh</h2>
-<nav class="representation-trail" aria-label="Mesh reading route"><strong>Mesh:</strong> <a href="meshes.html">Representation · 2.2</a><span> · </span><a href="rendering.html">Rendering · 2.5</a><span> · </span><a href="cameras-and-geometry.html#points-to-surfaces">Reconstruction · 2.8.7</a></nav>
-<p>To obtain a <strong>mesh of the photographed cabinet</strong>, we need surface faces as well as 3D positions. This route builds on the cameras and geometry estimated earlier:</p>
-<ol class="representation-steps">
-  <li><strong>Prepare dense surface points.</strong> Starting from sparse COLMAP output, estimate depth across the photographs and combine the results into a dense point cloud. With DUSt3R or VGGT, collect reliable positions from the predicted pointmaps in a shared coordinate frame. These routes supply samples on the cabinet’s panels and handle.</li>
-  <li><strong>Estimate a surface from those points.</strong> A surface-reconstruction algorithm uses the samples to decide where a continuous surface should lie. It may also use estimates of which way the surface faces. It creates connected faces that follow that surface.</li>
-  <li><strong>Save and inspect the mesh.</strong> The result contains vertices and faces, as introduced in <a href="meshes.html">Section 2.2</a>. Check that the panel shapes, handle, and spaces around moving parts have been captured.</li>
-</ol>
-<p>For example, the dense points may mark many locations on the drawer front. The mesh adds surface patches covering the panel between those locations. Around the handle, the reconstructed surface should follow the grip and preserve the opening behind it.</p>
-<p><strong>COLMAP’s dense route: photographs + cameras → depth estimates → dense 3D points → a surface mesh.</strong> Predicted pointmaps offer another source of dense points for surface reconstruction. The Gaussian and NeRF routes in Sections <a href="gaussian-splatting.html">2.9</a> and <a href="nerf.html">2.10</a> fit blobs or a network to the photographs.</p>
-<p>Photo coverage and the surface-reconstruction method affect which details can be recovered. <a href="https://colmap.github.io/tutorial.html#multi-view-stereo">COLMAP’s dense reconstruction tools</a> and <a href="https://www.open3d.org/docs/release/tutorial/geometry/surface_reconstruction.html">Open3D’s surface-reconstruction examples</a>{{cite:Zhou2018}} show implementations of this route.</p>
+
+<section id="inputs-to-3dgs-and-nerf" data-title="Use the reconstructed points">
+<h2><span class="section-number">2.3.7</span> Use the reconstructed points</h2>
+<p>Once the photographs have supplied cameras and points, choose the next step for your task. <a href="meshes.html#points-to-surfaces">Build surface faces</a> for mesh editing, use the points to initialize <a href="gaussian-splatting.html#gaussian-example">3DGS</a>, or use the camera estimates and images to <a href="nerf.html#nerf-cameras">fit a NeRF</a>. Check the camera conventions, scene scale, and data format expected by the chosen implementation.</p><p>Our <a href="representation-conversion.html">conversion map</a> explains what additional information each route needs.</p>
 </section>
+</article>
+      <nav class="chapter-pagination" aria-label="Chapter navigation"><a class="page-previous" rel="prev" href="meshes.html">← Mesh</a><a class="page-next" rel="next" href="cad.html">CAD →</a></nav>
+      <footer class="page-footer"><a href="#chapter-start">Back to top ↑</a></footer>
+    </main>
+  </div>
+  <button class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Close contents" type="button" hidden></button>
+</body>
+</html>

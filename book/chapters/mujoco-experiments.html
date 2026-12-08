@@ -1,6 +1,6 @@
 <header class="chapter-header" id="chapter-start">
   <h1><span class="chapter-number">4.3</span> MuJoCo experiments</h1>
-  <p class="lead">The model from Section 4.2 describes the cabinet. A test script loads it, applies a chosen force, and asks MuJoCo{{cite:todorov2012mujoco}} to calculate the motion. Those calculated positions can then be rendered as a video.</p>
+  <p class="lead">The model from Section 4.2 describes the cabinet. A test script loads it, applies a chosen force, and asks MuJoCo to calculate the motion. Those calculated positions can then be rendered as a video.</p>
 </header>
 
 <span id="what-is-mujoco" aria-hidden="true"></span>
@@ -30,12 +30,12 @@
 <p>At each step, we can record the time, the drawer’s opening distance <strong>q</strong>, and its speed. Together, these records describe its <strong>motion over time</strong>: how far it opened during the pull and what happened after release. <a href="animation-and-simulation.html#pull-the-drawer">Section 4.1 shows calculated drawer examples.</a></p>
   <p>The <strong>allowed range</strong>, such as 0–50 cm, is an input specified by the joint. The <strong>actual opening at each moment</strong> is a result of the simulation. A 50 cm limit does not mean this pull will open the drawer by 50 cm.</p>
 
-    <p class="section-connection">These calculated positions are the input to <a href="#simulation-render">Section 4.3.4</a>: the renderer draws the cabinet at each saved position to make the frames of a video.</p>
+    <p class="section-connection">These calculated positions are the input to <a href="mujoco-experiments.html#simulation-render">Section 4.3.4</a>: the renderer draws the cabinet at each saved position to make the frames of a video.</p>
 </section>
 
 <section class="simulation-lesson" id="simulation-render" data-title="Turn the calculated positions into images">
   <h2><span class="section-number">4.3.4</span> Turn the calculated positions into images</h2>
-<p><a href="#drawer-motion-output">Section 4.3.3</a> gives opening distances over time. To make a video frame, place the visible drawer at the position calculated for that frame’s time. A <strong>renderer</strong> uses those shapes, their appearance, lighting, and a camera to make a 2D frame. Save a sequence of frames to make a video. MuJoCo has its own renderer, so a separate rendering application is not required. <a href="https://mujoco.readthedocs.io/en/stable/programming/rendering.html">MuJoCo rendering.</a></p>
+<p><a href="mujoco-experiments.html#drawer-motion-output">Section 4.3.3</a> gives opening distances over time. To make a video frame, place the visible drawer at the position calculated for that frame’s time. A <strong>renderer</strong> uses those shapes, their appearance, lighting, and a camera to make a 2D frame. Save a sequence of frames to make a video. MuJoCo has its own renderer, so a separate rendering application is not required. <a href="https://mujoco.readthedocs.io/en/stable/programming/rendering.html">MuJoCo rendering.</a></p>
   {{diagram:mujoco-experiments-flow-2}}
   <p>Changing only the camera makes a different picture of the same state. Changing the pull, mass, or friction can change the movement itself. This is why rendering and physics occupy different places in the workflow.</p>
   <h3>Where all the names fit</h3>

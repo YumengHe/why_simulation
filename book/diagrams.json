@@ -380,7 +380,6 @@
   },
   "representation-map": {
     "kind": "groups",
-    "kicker": "Representation map",
     "title": "Ways to describe the same 3D cabinet",
     "intro": "Representation is the information kept about the object.",
     "groups": [
@@ -551,7 +550,7 @@
     "input": {
       "title": "Prepare shared inputs",
       "text": "Cabinet photographs, camera parameters, and sparse 3D points.",
-      "href": "cameras-and-geometry.html#colmap-cabinet"
+      "href": "point-clouds.html#colmap-cabinet"
     },
     "intro": "Each route fits its own representation. The steps line up for comparison.",
     "repeat": "<strong>Fitting loop:</strong> repeat rendering, comparison, and adjustment across the input camera views before saving.",
@@ -719,7 +718,6 @@
         ]
       }
     ],
-    "kicker": "Joint estimation",
     "intro": "Articulate AnyMesh",
     "caption": "The labels distinguish model predictions from geometry calculations. The plane and candidate points are authored guides on the shared cabinet."
   },
@@ -781,13 +779,11 @@
         ]
       }
     ],
-    "kicker": "Joint estimation",
     "intro": "URDFormer",
     "caption": "The labels distinguish network predictions from preset assembly rules. The shared cabinet illustrates the axes of the chosen part arrangements."
   },
   "articulated-structure": {
     "kind": "tree",
-    "kicker": "Movement structure",
     "title": "Inspect the cabinet’s connections",
     "image": "assets/diagram-panels/cabinet-structure.png",
     "alt": "Teaching cabinet with its drawer extended and door open.",
@@ -838,7 +834,6 @@
   },
   "cabinet-tasks": {
     "kind": "task",
-    "kicker": "Task examples",
     "title": "From one skill to a kitchen activity",
     "image": "assets/diagram-panels/task-open.png",
     "alt": "Cabinet with the drawer nearly fully open.",
@@ -902,7 +897,6 @@
   },
   "vla-components": {
     "title": "Process an image and an instruction",
-    "kicker": "Inside a VLA",
     "nodes": [
       {
         "title": "Image encoder + adapter",
@@ -920,7 +914,6 @@
   },
   "cad-conversion": {
     "kind": "flow",
-    "kicker": "From design inputs to mesh",
     "title": "One design, different mesh resolutions",
     "nodes": [
       {
@@ -941,5 +934,221 @@
       }
     ],
     "caption": "The same CAD surfaces can produce meshes at different resolutions. Keep the CAD source to edit the design dimensions later."
+  },
+  "conversion-cad-mesh": {
+    "title": "Make triangles from the curved handle",
+    "nodes": [
+      {
+        "title": "CAD surface",
+        "image": "assets/conversion-steps/cad.svg",
+        "alt": "Smooth handle with radius and length dimensions",
+        "text": "The grip is described by its radius, length, and curved surface."
+      },
+      {
+        "title": "Place and connect",
+        "image": "assets/conversion-steps/triangulate.svg",
+        "alt": "Sample positions connected into triangles on the handle",
+        "text": "Place vertices on the surface; connect them into triangles."
+      },
+      {
+        "title": "Mesh",
+        "image": "assets/conversion-steps/mesh.svg",
+        "alt": "Handle shown with visible triangle faces",
+        "text": "Save the vertex positions and the faces that connect them."
+      }
+    ],
+    "caption": "The design stays fixed. The triangles approximate its curved surfaces."
+  },
+  "conversion-mesh-cad": {
+    "title": "Recover a design from surface evidence",
+    "nodes": [
+      {
+        "title": "Mesh",
+        "image": "assets/conversion-steps/mesh.svg",
+        "alt": "Handle described by triangular mesh faces",
+        "text": "Start with the handle’s triangle faces."
+      },
+      {
+        "title": "Infer surfaces",
+        "image": "assets/conversion-steps/fit-cad.svg",
+        "alt": "Point samples and an authored fitted cylinder axis",
+        "text": "Use geometry samples to estimate cylinders, axes, and dimensions."
+      },
+      {
+        "title": "CAD description",
+        "image": "assets/conversion-steps/cad.svg",
+        "alt": "Smooth CAD handle with recovered design dimensions",
+        "text": "Build bounded surfaces, optionally through a predicted CAD program."
+      }
+    ],
+    "caption": "This is an inferred description. Different constructions can explain similar surface evidence."
+  },
+  "conversion-mesh-points": {
+    "title": "Sample the handle’s surface",
+    "nodes": [
+      {
+        "title": "Mesh faces",
+        "image": "assets/conversion-steps/mesh.svg",
+        "alt": "Mesh of the shared handle",
+        "text": "The handle already has connected surfaces."
+      },
+      {
+        "title": "Choose positions",
+        "image": "assets/conversion-steps/sample.svg",
+        "alt": "Green samples selected on the handle mesh",
+        "text": "Select positions across the faces."
+      },
+      {
+        "title": "Point cloud",
+        "image": "assets/conversion-steps/points.svg",
+        "alt": "Unconnected point samples in the handle shape",
+        "text": "Keep the sampled positions and optional attributes."
+      }
+    ],
+    "caption": "The point cloud retains samples. The original mesh retains their surface connections."
+  },
+  "conversion-points-mesh": {
+    "title": "Build surfaces supported by the points",
+    "nodes": [
+      {
+        "title": "Point cloud",
+        "image": "assets/conversion-steps/points.svg",
+        "alt": "Samples of the handle with spaces between them",
+        "text": "Samples locate parts of the grip and supports."
+      },
+      {
+        "title": "Fit surface patches",
+        "image": "assets/conversion-steps/fit-surface.svg",
+        "alt": "Authored surface patches over the point samples",
+        "text": "Estimate where a continuous surface should pass."
+      },
+      {
+        "title": "Mesh",
+        "image": "assets/conversion-steps/mesh.svg",
+        "alt": "Handle with connected triangle faces",
+        "text": "Connect faces into the recovered handle surface."
+      }
+    ],
+    "caption": "The fitting stage must preserve real openings, such as the space behind the grip."
+  },
+  "conversion-mesh-field": {
+    "title": "Turn the shape into answers at positions",
+    "nodes": [
+      {
+        "title": "Surface geometry",
+        "image": "assets/conversion-steps/mesh.svg",
+        "alt": "Mesh of the handle",
+        "text": "Start with a closed shape and a defined interior."
+      },
+      {
+        "title": "Query a position",
+        "image": "assets/conversion-steps/query.svg",
+        "alt": "Circular grip cross-section with inside and outside query positions",
+        "text": "Measure distance to the surface and determine inside or outside."
+      },
+      {
+        "title": "Field samples",
+        "image": "assets/conversion-steps/field.svg",
+        "alt": "Signed-distance grid slice through the grip",
+        "text": "Store the answers on a grid of query positions."
+      }
+    ],
+    "caption": "The middle and right pictures show a 2D slice through the grip. The full field extends through 3D space."
+  },
+  "conversion-field-mesh": {
+    "title": "Trace a boundary from field values",
+    "nodes": [
+      {
+        "title": "Field samples",
+        "image": "assets/conversion-steps/field.svg",
+        "alt": "Field values on a grid slice through the grip",
+        "text": "Values locate the inside and outside of the shape."
+      },
+      {
+        "title": "Find crossings",
+        "image": "assets/conversion-steps/crossings.svg",
+        "alt": "Green zero crossings joined around the grip cross-section",
+        "text": "Find where the chosen surface value crosses grid cells."
+      },
+      {
+        "title": "Triangle surface",
+        "image": "assets/conversion-steps/extracted-mesh.svg",
+        "alt": "Illustrative mesh of the handle extracted from a 3D field",
+        "text": "In 3D, marching cubes connects crossings into mesh faces."
+      }
+    ],
+    "caption": "The first two pictures illustrate the boundary in a 2D slice. Marching cubes performs the corresponding surface extraction in 3D cells."
+  },
+  "conversion-mesh-gaussians": {
+    "title": "Fit an appearance model around the surface",
+    "nodes": [
+      {
+        "title": "Mesh + appearance",
+        "image": "assets/conversion-steps/mesh.svg",
+        "alt": "Handle mesh as geometric input to Gaussian fitting",
+        "text": "Use geometry and photographs or textured reference renders."
+      },
+      {
+        "title": "Place and adjust",
+        "image": "assets/conversion-steps/fit-splats.svg",
+        "alt": "Soft Gaussian guides arranged on the mesh",
+        "text": "Initialize blobs; render, compare, and adjust them."
+      },
+      {
+        "title": "Gaussian model",
+        "image": "assets/conversion-steps/gaussians.svg",
+        "alt": "Overlapping soft Gaussian elements shaped like the handle",
+        "text": "Store blob positions, shapes, opacity, and appearance."
+      }
+    ],
+    "caption": "The mesh supplies surface locations. Reference views guide the appearance fit; blue marks distinguish the illustrated blobs."
+  },
+  "conversion-gaussians-mesh": {
+    "title": "Recover connected surfaces from the blobs",
+    "nodes": [
+      {
+        "title": "Fitted Gaussians",
+        "image": "assets/conversion-steps/gaussians.svg",
+        "alt": "Gaussian elements arranged around the handle",
+        "text": "Start with an appearance reconstruction."
+      },
+      {
+        "title": "Recover surface evidence",
+        "image": "assets/conversion-steps/recover-surface.svg",
+        "alt": "Green surface samples over soft Gaussian elements",
+        "text": "Encourage surface alignment and estimate surface samples."
+      },
+      {
+        "title": "Build a mesh",
+        "image": "assets/conversion-steps/mesh.svg",
+        "alt": "Connected mesh faces describing the handle",
+        "text": "Construct faces from the recovered surface evidence."
+      }
+    ],
+    "caption": "This sequence illustrates a SuGaR-style route. A method must recover surface geometry before it can create mesh faces."
+  },
+  "conversion-field-intro": {
+    "title": "Ask about the grip’s shape",
+    "nodes": [
+      {
+        "title": "Choose a shape",
+        "image": "assets/conversion-steps/cad.svg",
+        "alt": "CAD grip and its defining dimensions",
+        "text": "The round grip gives us a surface to query."
+      },
+      {
+        "title": "Choose a position",
+        "image": "assets/conversion-steps/query.svg",
+        "alt": "A cross-section with inside and outside query positions",
+        "text": "Select a location inside the material or in the surrounding air."
+      },
+      {
+        "title": "Read field values",
+        "image": "assets/conversion-steps/field.svg",
+        "alt": "Grid samples illustrating signed distance inside and outside the grip",
+        "text": "SDF gives signed distance; occupancy gives inside or outside."
+      }
+    ],
+    "caption": "The diagrams use a slice through the grip to make inside, outside, and the boundary visible."
   }
 }

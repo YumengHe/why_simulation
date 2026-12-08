@@ -808,7 +808,7 @@ sup.citation a{text-decoration:none}
 /* Shared reading scale: one body size and one heading size across chapters.
    These rules intentionally override earlier component/mobile text sizes.
    SVG coordinates and text baked into images retain their own drawing scale. */
-:root{--body-size:16px;--heading-size:18px;--reading-line-height:1.5}
+:root{--body-size:16px;--heading-size:18px;--reading-line-height:1.4}
 body{font-size:var(--body-size);line-height:var(--reading-line-height);background:#fff}
 .sidebar,.toolbar,.book-body,main{background:#fff}
 .sidebar{padding-top:24px}
@@ -826,11 +826,11 @@ article{font-size:var(--body-size);line-height:var(--reading-line-height)}
 article :is(p,li,dt,dd,td,th,figcaption,summary,label){font-size:var(--body-size)!important;line-height:var(--reading-line-height)!important}
 article :is(h1,h2,h3,h4,h5,h6){font-family:var(--sans)!important;font-size:var(--heading-size)!important;line-height:1.35!important;font-weight:600;letter-spacing:normal!important}
 article h1{margin-bottom:16px}
-article :is(h2,h3,h4){margin-bottom:12px}
+article :is(h2,h3,h4){margin-bottom:8px}
 article :is(.chapter-number,.section-number){font-size:inherit!important}
 article p{margin-bottom:12px}
 article :is(ul,ol):not([class])>li+li{margin-top:5px}
-article section{margin-top:28px;padding-top:20px}
+article section{margin-top:24px;padding-top:14px}
 article .overview-section{margin-top:24px;padding-top:0}
 article .lead{max-width:none}
 article :is(.diagram-card-text,.diagram-lane-name,.diagram-role strong,.chapter-roadmap,.chapter-roadmap span,.cabinet-key strong,.definitions dt,.orientation-examples strong,.tree-selection,.urdf-terms,.cabinet-camera-legend){font-size:var(--body-size);line-height:var(--reading-line-height)}
@@ -851,3 +851,17 @@ article .coauthor-list li+li{margin-top:4px}
 article #references h2{font-size:16px!important}
 article .reference-list,article .reference-list li{font-size:14px!important;line-height:1.5!important}
 article .reference-list{gap:6px}
+
+/* 2D-to-3D teaching figures: aligned drawings and readable labels. */
+.bridge-figure{margin:22px 0;overflow-x:auto}
+.bridge-figure img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.bridge-figure figcaption{margin-top:10px;color:var(--muted)}
+@media(max-width:600px){.bridge-figure img{min-width:620px}}
+
+/* Chapter reading routes remain compact as representation lessons grow. */
+.representation-index { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:18px; padding-top:12px; border-top:1px solid var(--border, #dce4df); font-size:14px; line-height:1.4; }
+.representation-index a { text-decoration:none; }
+.representation-index a:hover { text-decoration:underline; }
+.conversion-map-figure { max-width:880px; margin-inline:auto; }
+
+.point-cloud-figure { max-width:360px; margin:20px auto; }

@@ -82,17 +82,30 @@ def build():
         for chapter in chapters
     }
     for legacy_page, routes in config.get('legacy_fragment_redirects', {}).items():
-        if legacy_page not in output_fragments:
+        if legacy_page not in output_fragments and legacy_page not in config.get('legacy_page_redirects', {}):
             continue
         for fragment, target in routes.items():
             if target not in output_fragments:
                 continue
-            if target == legacy_page or fragment == 'chapter-start':
+            if target == legacy_page or fragment in output_fragments.get(legacy_page, set()):
+                continue
+            if fragment == 'chapter-start':
                 raise ValueError(f'Invalid fragment redirect: {legacy_page}#{fragment}')
             if fragment not in output_fragments[target]:
                 raise ValueError(f'Missing redirect target: {target}#{fragment}')
             legacy_routes.setdefault(legacy_page, {})[fragment] = target
     OUTPUT.mkdir(exist_ok=True)
+    # Removed chapter URLs remain useful for bookmarks and external references.
+    for old_page, target in config.get('legacy_page_redirects', {}).items():
+        if target not in output_fragments or old_page in output_fragments:
+            raise ValueError(f'Invalid page redirect: {old_page} -> {target}')
+        routes = json.dumps(legacy_routes.get(old_page, {}))
+        redirect = '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        redirect += '<title>Moved · '+escape(config['title'])+'</title>'
+        redirect += '<script>const routes='+routes+'; const target=routes[location.hash.slice(1)] || '+json.dumps(target)+'; location.replace(target+location.search+location.hash);</script>'
+        redirect += '<noscript><meta http-equiv="refresh" content="0;url='+escape(target)+'"></noscript></head>'
+        redirect += '<body><p>This lesson has moved. <a href="'+escape(target)+'">Open the chapter</a>.</p></body></html>\n'
+        (OUTPUT / old_page).write_text(redirect)
     shutil.copytree(SOURCE / 'assets', OUTPUT / 'assets', dirs_exist_ok=True)
     shutil.copyfile(SOURCE / 'citation.bib', OUTPUT / 'citation.bib')
     navigation = '<ol class="chapter-list">'
@@ -140,7 +153,7 @@ def build():
     for i, chapter in enumerate(chapters):
         redirect_script = ''
         if chapter['output'] in legacy_routes:
-            routes = json.dumps(legacy_routes[chapter['output']], ensure_ascii=False)
+            routes = json.dumps({fragment: target for fragment, target in legacy_routes[chapter['output']].items() if fragment not in output_fragments[chapter['output']]}, ensure_ascii=False)
             redirect_script = '<script>(() => { const routes = '+routes+'; function redirect() { const hash = location.hash.slice(1); if (routes[hash]) location.replace(routes[hash]+location.hash); } redirect(); addEventListener("hashchange", redirect); })();</script>\n'
         pagination = ''
         if i > 0:
