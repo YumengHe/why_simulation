@@ -12,7 +12,7 @@
 {{diagram:conversion-field-intro}}
 <p>A <strong>signed distance field (SDF)</strong> answers “how far is this position from the surface, and on which side?” We use zero on the surface, negative inside the solid material, and positive outside. For our cabinet, the air in the drawer cavity is outside the wood.</p>
 <p>An <strong>occupancy field</strong> answers “is this position inside the material?” A binary field gives an inside/outside value; a learned field may give a probability. A <strong>voxel grid</strong> can store sampled values of either field in small 3D cells.</p>
-<p>These describe shape. A <a href="nerf.html#spatial-fields">radiance field</a> supplies color and density for making pictures. Research examples of learned shape fields include <a href="https://github.com/facebookresearch/DeepSDF">DeepSDF</a> and <a href="https://github.com/autonomousvision/occupancy_networks">Occupancy Networks</a>.</p>
+<p>These describe shape. A <a href="nerf.html#spatial-fields">radiance field</a> supplies color and density for making pictures. Research examples of learned shape fields include <a href="https://github.com/facebookresearch/DeepSDF">DeepSDF</a> and{{cite:Park_2019_CVPR}} <a href="https://github.com/autonomousvision/occupancy_networks">Occupancy Networks</a>{{cite:mescheder2019occupancy}}.</p>
 </section>
 
 <section id="cad-to-mesh-conversion" data-title="01 · CAD to mesh: tessellation">
@@ -21,7 +21,7 @@
 <div id="conversion-and-editability">
 <p><strong>To tessellate means to build a surface from many small faces, usually triangles.</strong> For our round handle, CAD describes a curved cylinder using its radius and length. The exporter places vertices on that surface and joins them into flat triangles. Together, those triangles form a mesh that approximates the curve. More, smaller triangles can follow it more closely.</p>
 
-<p><strong>CAD handle → approximate the curved surfaces with triangles → save the mesh → arrange and render it in Blender.</strong> A <strong>tolerance</strong> sets the allowed gap between the CAD surface and its mesh approximation. Keep the CAD project to edit the radius or construction later. The mesh stores the resulting vertices and faces. <a href="cad.html#cad-to-mesh">Worked handle example</a> · <a href="https://cadquery.readthedocs.io/en/latest/importexport.html">Learn more: CadQuery export and tessellation settings</a>.</p></div>
+<p><strong>CAD handle → approximate the curved surfaces with triangles → save the mesh → arrange and render it in Blender.</strong> A <strong>tolerance</strong> sets the allowed gap between the CAD surface and its mesh approximation. Keep the CAD project to edit the radius or construction later. The mesh stores the resulting vertices and faces. <a href="cad.html#cad-to-mesh">Worked handle example</a> · <a href="https://cadquery.readthedocs.io/en/latest/importexport.html">Learn more: CadQuery export and tessellation settings</a>{{cite:cadquery_docs}}.</p></div>
 </section>
 
 <section id="mesh-to-cad-conversion" data-title="02 · Mesh to CAD: reverse engineering">
@@ -29,7 +29,7 @@
 {{diagram:conversion-mesh-cad}}
 
 <p>For the handle, a reconstruction might identify a cylindrical grip, estimate its axis and radius, and recover two supports. Several designs can produce similar surfaces. Recovering useful dimensions and a construction history requires additional choices.</p>
-<p>One learned route samples points from the mesh and feeds them to <strong>CAD-Recode</strong>, which predicts executable CadQuery code. This is a multi-step route through point samples, with a learned estimate of the design. <a href="cad.html#cad-recode">Handle example</a> · <a href="https://github.com/filaPro/cad-recode">Learn more: CAD-Recode</a>.</p>
+<p>One learned route samples points from the mesh and feeds them to <strong>CAD-Recode</strong>, which predicts executable CadQuery code. This is a multi-step route through point samples, with a learned estimate of the design. <a href="cad.html#cad-recode">Handle example</a> · <a href="https://github.com/filaPro/cad-recode">Learn more: CAD-Recode</a>{{cite:rukhovich2025cad}}.</p>
 </section>
 
 <section id="mesh-to-points-conversion" data-title="03 · Mesh to point cloud: sampling">
@@ -37,7 +37,7 @@
 {{diagram:conversion-mesh-points}}
 
 <p>On the cabinet, samples lie on the panels and handle. Area-weighted sampling allocates more samples to larger surface areas; more samples can help capture the thin grip. The sampled cloud retains positions, while the original mesh retains the face connections.</p>
-<p><a href="https://www.open3d.org/docs/release/tutorial/geometry/mesh.html#sampling">Learn more: Open3D uniform and Poisson-disk sampling</a>.</p>
+<p><a href="https://www.open3d.org/docs/release/tutorial/geometry/mesh.html#sampling">Learn more: Open3D uniform and Poisson-disk sampling</a>{{cite:Zhou2018}}.</p>
 </section>
 
 <section id="points-to-mesh-conversion" data-title="04 · Point cloud to mesh: surface reconstruction">
@@ -45,7 +45,7 @@
 {{diagram:conversion-points-mesh}}
 
 <p>Points on the drawer front suggest a panel; points around the grip suggest a curved handle. The reconstruction must decide which gaps belong to the object and which come from missing observations.</p>
-<p>Poisson reconstruction fits a surface using oriented points. Ball pivoting builds triangles among nearby samples. The method and settings affect whether the gap behind the handle stays open. <a href="meshes.html#points-to-surfaces">Photographs-to-mesh workflow</a> · <a href="https://www.open3d.org/docs/release/tutorial/geometry/surface_reconstruction.html">Learn more: Open3D surface reconstruction</a>.</p>
+<p>Poisson reconstruction{{cite:kazhdan2006poisson}} fits a surface using oriented points. Ball pivoting{{cite:bernardini1999ball}} builds triangles among nearby samples. The method and settings affect whether the gap behind the handle stays open. <a href="meshes.html#points-to-surfaces">Photographs-to-mesh workflow</a> · <a href="https://www.open3d.org/docs/release/tutorial/geometry/surface_reconstruction.html">Learn more: Open3D surface reconstruction</a>.</p>
 </section>
 
 <section id="mesh-to-field-conversion" data-title="05 · Mesh to SDF or occupancy: query the shape">
@@ -61,7 +61,7 @@
 {{diagram:conversion-field-mesh}}
 
 <p>For an SDF, extract the zero level, where the surface lies. For occupancy values, choose an inside/outside threshold. This traces the cabinet’s surface from values around it. Grid spacing and the chosen threshold influence recovered detail; a coarse grid can miss a thin handle or close a small gap.</p>
-<p><a href="https://scikit-image.org/docs/stable/auto_examples/edges/plot_marching_cubes.html">Learn more: scikit-image marching-cubes explanation and example</a>.</p>
+<p><a href="https://scikit-image.org/docs/stable/auto_examples/edges/plot_marching_cubes.html">Learn more: scikit-image marching-cubes explanation and example</a>{{cite:lorensen1987marchingcubes,vanderwalt2014scikitimage}}.</p>
 </section>
 
 <section id="mesh-to-gaussians-conversion" data-title="07 · Mesh to Gaussians: initialize and fit splats">
@@ -69,7 +69,7 @@
 {{diagram:conversion-mesh-gaussians}}
 
 <p>For the blue drawer, the mesh tells us where the panel lies. Reference images supply how it looks. The fit adjusts blob size, orientation, opacity, and appearance so their blended pictures reproduce the panel.</p>
-<p>This arrow represents a family of fitting workflows. A geometry-only mesh needs additional appearance choices. <strong>SuGaR</strong> includes a related mesh-bound Gaussian refinement stage, jointly adjusting the mesh and attached Gaussians against images. <a href="https://github.com/Anttwo/SuGaR">Learn more: SuGaR hybrid representation and refinement</a>.</p>
+<p>This arrow represents a family of fitting workflows. A geometry-only mesh needs additional appearance choices. <strong>SuGaR</strong> includes a related mesh-bound Gaussian refinement stage, jointly adjusting the mesh and attached Gaussians against images. <a href="https://github.com/Anttwo/SuGaR">Learn more: SuGaR hybrid representation and refinement</a>{{cite:guedon2023sugar}}.</p>
 </section>
 
 <section id="gaussians-to-mesh-conversion" data-title="08 · Gaussians to mesh: recover a surface">
@@ -77,12 +77,12 @@
 {{diagram:conversion-gaussians-mesh}}
 
 <p><strong>SuGaR</strong> encourages Gaussians to align with surfaces, samples surface points, and uses Poisson reconstruction to create a mesh. For the cabinet, the aim is to obtain connected panels and a handle from the appearance model.</p>
-<p><strong>2DGS</strong> offers a related route using its surface-oriented Gaussian disks: render depth views, combine their geometric evidence, and extract a mesh. <a href="gaussian-splatting.html#surface-gaussians">The 2DGS chapter</a> explains the element and fitting differences. Learn more: <a href="https://github.com/Anttwo/SuGaR">SuGaR</a> · <a href="https://surfsplatting.github.io/">2D Gaussian Splatting</a>.</p>
+<p><strong>2DGS</strong> offers a related route using its surface-oriented Gaussian disks: render depth views, combine their geometric evidence, and extract a mesh. <a href="gaussian-splatting.html#surface-gaussians">The 2DGS chapter</a> explains the element and fitting differences. Learn more: <a href="https://github.com/Anttwo/SuGaR">SuGaR</a> · <a href="https://surfsplatting.github.io/">2D Gaussian Splatting</a>{{cite:Huang_2024}}.</p>
 </section>
 
 <section id="conversion-for-simulation" data-title="Choose the conversion for the task">
 <h2><span class="section-number">2.7.11</span> Choose the conversion for the task</h2>
 <p>To design a replacement handle, keep editable CAD. To inspect measured geometry, keep the point cloud. To prepare explicit surfaces for editing or collision-shape construction, obtain a mesh. To display an object from new viewpoints, retain a compatible appearance representation and renderer.</p>
-<p>A radiance field can also be a source for mesh extraction. For example, <a href="https://dreamfusion3d.github.io/">DreamFusion</a> exports meshes using marching cubes. The implementation must choose what field or density level to extract; radiance density has a different meaning from signed distance.</p>
+<p>A radiance field can also be a source for mesh extraction. For example, <a href="https://dreamfusion3d.github.io/">DreamFusion</a> exports meshes{{cite:poole2022dreamfusion}} using marching cubes. The implementation must choose what field or density level to extract; radiance density has a different meaning from signed distance.</p>
 <p>Before using a converted cabinet in simulation, check its units, surfaces, openings, and part separation. Then add <a href="articulated-objects.html">joints</a> and <a href="preparing-simulation.html">physical properties and suitable collision geometry</a>. The converted geometry supplies one part of that preparation.</p>
 </section>

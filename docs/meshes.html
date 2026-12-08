@@ -59,7 +59,7 @@
       <figure><img src="assets/diagrams/cabinet-representation-triangles.png" width="340" height="320" alt="The same cabinet surface patches divided diagonally into triangular faces"><figcaption><h3>Triangle faces</h3><p>Each four-sided patch here is divided into two triangles. The cabinet’s shape stays the same.</p></figcaption></figure>
     </div>
     <h3>Why use triangles or quads?</h3>
-    <p><strong>Quads are useful for editing:</strong> rows of four-sided faces make it easier to select a strip of the cabinet surface and reshape it. <strong>Triangles are useful for rendering:</strong> three corners define a flat patch that software can project and draw. A common workflow is to edit with quads and let the software divide them into triangles for rendering. <a href="https://docs.blender.org/manual/en/4.5/modeling/modifiers/generate/triangulate.html">Blender’s triangulation tool.</a></p>
+    <p><strong>Quads are useful for editing:</strong> rows of four-sided faces make it easier to select a strip of the cabinet surface and reshape it. <strong>Triangles are useful for rendering:</strong> three corners define a flat patch that software can project and draw. A common workflow is to edit with quads and let the software divide them into triangles for rendering. <a href="https://docs.blender.org/manual/en/4.5/modeling/modifiers/generate/triangulate.html">Blender’s triangulation tool.</a><sup class="citation">[<a href="#ref-blender_manual">1</a>]</sup></p>
     <p><strong>Face type and amount of detail are two separate choices.</strong> A mesh can have a few large triangles or many small triangles; the same applies to quads. More, well-placed corners can follow a curved handle more closely, while more faces generally require more storage and processing. In the two cabinets above, splitting each flat quad into two triangles leaves the surface in exactly the same place.</p>
   </div>
   <p>Measured points can be turned into a mesh by estimating a connected surface. <a href="meshes.html#points-to-surfaces">Section 2.2.3</a> explains where this surface-reconstruction step fits.</p>
@@ -144,12 +144,12 @@
 </ol>
 <p>For example, the dense points may mark many locations on the drawer front. The mesh adds surface patches covering the panel between those locations. Around the handle, the reconstructed surface should follow the grip and preserve the opening behind it.</p>
 <p><strong>COLMAP’s dense route: photographs + cameras → depth estimates → dense 3D points → a surface mesh.</strong> Predicted pointmaps offer another source of dense points for surface reconstruction. The Gaussian and NeRF routes in Sections <a href="gaussian-splatting.html">2.6</a> and <a href="nerf.html">2.5</a> fit blobs or a network to the photographs.</p>
-<p>Photo coverage and the surface-reconstruction method affect which details can be recovered. <a href="https://colmap.github.io/tutorial.html#multi-view-stereo">COLMAP’s dense reconstruction tools</a> and <a href="https://www.open3d.org/docs/release/tutorial/geometry/surface_reconstruction.html">Open3D’s surface-reconstruction examples</a> show implementations of this route.</p>
+<p>Photo coverage and the surface-reconstruction method affect which details can be recovered. <a href="https://colmap.github.io/tutorial.html#multi-view-stereo">COLMAP’s dense reconstruction tools</a><sup class="citation">[<a href="#ref-schoenberger2016mvs">2</a>]</sup> and <a href="https://www.open3d.org/docs/release/tutorial/geometry/surface_reconstruction.html">Open3D’s surface-reconstruction examples</a><sup class="citation">[<a href="#ref-Zhou2018">3</a>]</sup> show implementations of this route.</p>
 </section>
 
 <section id="creating-an-object" data-title="Generate a mesh with TRELLIS">
 <h2><span class="section-number">2.2.4</span> Generate a mesh with TRELLIS</h2>
-<span id="image-to-3d-to-image"></span><span id="building-and-storing"></span><p><strong>Input:</strong> a cabinet picture. Suppose it shows the front and little of the back or interior. TRELLIS uses patterns learned during training to propose the unseen shape.</p><p><strong>Steps:</strong> the original TRELLIS first selects locations in a sparse 3D grid, then generates local descriptions of shape and appearance. A learned decoder converts that shared description into the chosen output. Here we select a mesh.</p><p><strong>Output:</strong> vertices and connected faces describing a proposed cabinet. For textured GLB export, its pipeline can transfer appearance from generated Gaussians onto the mesh. Inspect the handle and hidden surfaces before preparing a particular real cabinet for simulation.</p><p>TRELLIS also supports <a href="gaussian-splatting.html#gaussian-generation">Gaussian output</a> and <a href="nerf.html#radiance-field-output">radiance-field output</a>, described with those representations. These examples refer to <strong>original TRELLIS</strong>. <a href="https://microsoft.github.io/TRELLIS/">Project and output examples</a>.</p>
+<span id="image-to-3d-to-image"></span><span id="building-and-storing"></span><p><strong>Input:</strong> a cabinet picture. Suppose it shows the front and little of the back or interior. TRELLIS uses patterns learned during training to propose the unseen shape.</p><p><strong>Steps:</strong> the original TRELLIS first selects locations in a sparse 3D grid, then generates local descriptions of shape and appearance. A learned decoder converts that shared description into the chosen output. Here we select a mesh.</p><p><strong>Output:</strong> vertices and connected faces describing a proposed cabinet. For textured GLB export, its pipeline can transfer appearance from generated Gaussians onto the mesh. Inspect the handle and hidden surfaces before preparing a particular real cabinet for simulation.</p><p>TRELLIS also supports <a href="gaussian-splatting.html#gaussian-generation">Gaussian output</a> and <a href="nerf.html#radiance-field-output">radiance-field output</a>, described with those representations. These examples refer to <strong>original TRELLIS</strong>. <a href="https://microsoft.github.io/TRELLIS/">Project and output examples</a><sup class="citation">[<a href="#ref-xiang2025structured3dlatentsscalable">4</a>]</sup>.</p>
 </section>
 
 <section class="representation-lesson" id="one-image-two-outputs" data-title="TRELLIS: choosing an output for the cabinet">
@@ -168,7 +168,7 @@
 
 <section class="representation-lesson" id="hunyuan3d" data-title="Hunyuan3D: first shape, then texture">
   <h2><span class="section-number">2.2.6</span> Hunyuan3D: first shape, then texture</h2>
-  <p><strong>Hunyuan3D 2.0</strong> separates asset creation into two stages: generate the surface shape, then generate its appearance. Its image-based pipeline takes a reference picture and produces a textured mesh. <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2#architecture">Official architecture overview.</a></p>
+  <p><strong>Hunyuan3D 2.0</strong> separates asset creation into two stages: generate the surface shape, then generate its appearance. Its image-based pipeline takes a reference picture and produces a textured mesh. <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2#architecture">Official architecture overview.</a><sup class="citation">[<a href="#ref-zhao2026hunyuan3d20scalingdiffusion">5</a>]</sup></p>
   <div class="trellis-comparison generation-stages">
     <figure>
       <img src="assets/generation-methods/input.png" width="600" height="600" loading="lazy" alt="Front view of the shared cabinet, illustrating a reference picture with a blue drawer, gold door, and teal body">
@@ -216,6 +216,18 @@
     <p><strong>Hunyuan3D shape and texture.</strong> The shape model generates a compact numerical description that is decoded into a mesh. For texture generation, the pipeline renders geometric information from several viewpoints; Paint uses it with the reference image to generate colored views. Transferring those colors onto a texture map is called <strong>texture baking</strong>. See the paper’s <a href="https://arxiv.org/html/2501.12202v1#S3">shape method</a> and <a href="https://arxiv.org/html/2501.12202v1#S4">texture method</a>.</p>
     <p><strong>Exporting a textured mesh from TRELLIS.</strong> Its GLB export can transfer appearance from the generated Gaussians onto the generated mesh. The <a href="https://microsoft.github.io/TRELLIS/">official export notes</a> describe this step. For Hunyuan3D, the <a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/docs/source/started/code.md">code examples</a> show how to use the shape and Paint models.</p>
   </details>
+</section>
+
+
+<section id="references" data-title="References">
+<h2>References</h2>
+<ol class="reference-list">
+  <li id="ref-blender_manual">Blender Foundation. <em>Blender Reference Manual</em>. Online documentation, 2026. Accessed 25 November 2026. <a href="https://docs.blender.org/manual/">link</a></li>
+  <li id="ref-schoenberger2016mvs">Johannes Lutz Schönberger, Enliang Zheng, Marc Pollefeys, Jan-Michael Frahm. <em>Pixelwise View Selection for Unstructured Multi-View Stereo</em>. European Conference on Computer Vision (ECCV), 2016.</li>
+  <li id="ref-Zhou2018">Qian-Yi Zhou, Jaesik Park, Vladlen Koltun. <em>Open3D: A Modern Library for 3D Data Processing</em>. arXiv:1801.09847, 2018. <a href="https://arxiv.org/abs/1801.09847">arXiv</a></li>
+  <li id="ref-xiang2025structured3dlatentsscalable">Jianfeng Xiang, Zelong Lv, Sicheng Xu et al. <em>Structured 3D Latents for Scalable and Versatile 3D Generation</em>. arXiv preprint arXiv:2412.01506, 2025. <a href="https://arxiv.org/abs/2412.01506">arXiv</a></li>
+  <li id="ref-zhao2026hunyuan3d20scalingdiffusion">Zibo Zhao, Zeqiang Lai, Qingxiang Lin et al. <em>Hunyuan3D 2.0: Scaling Diffusion Models for High Resolution Textured 3D Assets Generation</em>. arXiv preprint arXiv:2501.12202, 2026. <a href="https://arxiv.org/abs/2501.12202">arXiv</a></li>
+</ol>
 </section>
 </article>
       <nav class="chapter-pagination" aria-label="Chapter navigation"><a class="page-previous" rel="prev" href="3d-generation.html">← What is a 3D representation?</a><a class="page-next" rel="next" href="point-clouds.html">Point cloud →</a></nav>

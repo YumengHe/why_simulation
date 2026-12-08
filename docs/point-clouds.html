@@ -79,14 +79,14 @@
     </div>
     <h3>4. Check the estimates against the photographs</h3>
     <p>COLMAP projects each estimated 3D point back into its photographs. The projected A should land on the observed A. It refines the camera and point estimates to reduce these image-position differences. As more photographs are added, the reconstruction grows and is refined again.</p>
-    <p>This camera-and-point reconstruction is called <strong>Structure from Motion (SfM)</strong>. The result is <strong>camera parameters plus a sparse point cloud</strong>: sampled locations on recognizable details. Textured areas often supply more matches than plain panels. <a href="https://colmap.github.io/tutorial.html#structure-from-motion">COLMAP’s illustrated workflow.</a></p>
+    <p>This camera-and-point reconstruction is called <strong>Structure from Motion (SfM)</strong>. The result is <strong>camera parameters plus a sparse point cloud</strong>: sampled locations on recognizable details. Textured areas often supply more matches than plain panels. <a href="https://colmap.github.io/tutorial.html#structure-from-motion">COLMAP’s illustrated workflow.</a><sup class="citation">[<a href="#ref-schoenberger2016sfm">1</a>]</sup></p>
 
 <p>Keep the photographs together with these camera and point estimates. They can be prepared for 3DGS or NeRF, as described in <a href="point-clouds.html#inputs-to-3dgs-and-nerf">Section 2.3.7</a>. COLMAP’s dense reconstruction tools can instead continue toward depth maps and denser surfaces, as described in <a href="meshes.html#points-to-surfaces">Section 2.2.3</a>.</p>
 </section>
 
 <section class="representation-lesson" id="dust3r-cabinet" data-title="DUSt3R: from image pixels to 3D points">
   <h2><span class="section-number">2.3.4</span> DUSt3R: from image pixels to 3D points</h2>
-  <p><strong>DUSt3R</strong> is a pretrained model that predicts where photographed surfaces lie in 3D. Its starting inputs are RGB images with overlapping views. For this cabinet, we use left, front, and right views while the drawer and door remain still. The model predicts geometry from image pairs; camera information can then be recovered from those predictions. <a href="https://arxiv.org/abs/2312.14132">DUSt3R paper.</a></p>
+  <p><strong>DUSt3R</strong> is a pretrained model that predicts where photographed surfaces lie in 3D. Its starting inputs are RGB images with overlapping views. For this cabinet, we use left, front, and right views while the drawer and door remain still. The model predicts geometry from image pairs; camera information can then be recovered from those predictions. <a href="https://arxiv.org/abs/2312.14132">DUSt3R paper.</a><sup class="citation">[<a href="#ref-wang2024dust3rgeometric3dvision">2</a>]</sup></p>
   <div class="gs-grid gs-three dust3r-figures">
     <figure><img src="assets/dust3r/view-left.png" width="600" height="680" loading="lazy" alt="Scripted left view of the shared cabinet, showing its teal body, blue drawer, gold door, and fixed handles"><figcaption>Left view</figcaption></figure>
     <figure><img src="assets/dust3r/view-front.png" width="600" height="680" loading="lazy" alt="Front view of the same stationary cabinet"><figcaption>Front view</figcaption></figure>
@@ -130,7 +130,7 @@
 
 <section class="representation-lesson draft-addition" id="vggt-cabinet" data-title="VGGT: predict cameras and geometry">
   <h2><span class="section-number">2.3.5</span> VGGT: predict cameras and geometry</h2>
-<p><strong>VGGT</strong> (Visual Geometry Grounded Transformer) uses a <strong>pretrained neural network to predict cameras and geometry directly from images</strong>. During pretraining, the network learned from many scenes how image information relates to camera viewpoints and 3D surfaces. Its design and training give it specific outputs: camera parameters, depth maps, pointmaps, and tracks for selected image points. <a href="https://vgg-t.github.io/">VGGT project.</a></p>
+<p><strong>VGGT</strong> (Visual Geometry Grounded Transformer) uses a <strong>pretrained neural network to predict cameras and geometry directly from images</strong>. During pretraining, the network learned from many scenes how image information relates to camera viewpoints and 3D surfaces. Its design and training give it specific outputs: camera parameters, depth maps, pointmaps, and tracks for selected image points. <a href="https://vgg-t.github.io/">VGGT project.</a><sup class="citation">[<a href="#ref-wang2025vggtvisualgeometrygrounded">3</a>]</sup></p>
 <p>For this cabinet, we load the trained model and provide the left, front, and right photographs together. The model uses its learned settings to predict the camera information and visible surface geometry for <em>this</em> cabinet. Those settings stay fixed while it makes the predictions; the same trained model can then process photographs of another object. This use of a trained model is called <strong>inference</strong>. VGGT accepts one or multiple images; this example uses three overlapping views. <a href="https://github.com/facebookresearch/vggt#quick-start">Official inference example.</a></p>
 <div class="gs-grid gs-three vggt-figures">
   <figure><a href="assets/vggt/input-left.png" data-enlarge aria-label="Enlarge the left cabinet input view"><img src="assets/vggt/input-left.png" width="600" height="680" loading="lazy" alt="Left view of the shared cabinet with drawer corner A marked"></a></figure>
@@ -164,12 +164,23 @@
 
 <section id="point-cloud-generation" data-title="Generate a point cloud with Point-E">
 <h2><span class="section-number">2.3.6</span> Generate a point cloud with Point-E</h2>
-<p><strong>Input:</strong> a reference image, such as a cabinet picture, for Point-E’s image-conditioned example.</p><p><strong>Steps:</strong> pretrained diffusion models propose a colored point cloud and increase its point count through an upsampling stage.</p><p><strong>Output:</strong> sampled 3D positions and colors describing a proposed object. The result is useful for viewing or as input to another method. A separate surface-reconstruction step can produce a mesh.</p><p>With reconstruction, the photographs supply evidence about a particular real cabinet. Here the learned model proposes a shape consistent with its input and training. Point-E also includes text-conditioned examples and a separate point-cloud-to-mesh model. <a href="https://github.com/openai/point-e">Point-E: official examples and paper</a>.</p>
+<p><strong>Input:</strong> a reference image, such as a cabinet picture, for Point-E’s image-conditioned example.</p><p><strong>Steps:</strong> pretrained diffusion models propose a colored point cloud and increase its point count through an upsampling stage.</p><p><strong>Output:</strong> sampled 3D positions and colors describing a proposed object. The result is useful for viewing or as input to another method. A separate surface-reconstruction step can produce a mesh.</p><p>With reconstruction, the photographs supply evidence about a particular real cabinet. Here the learned model proposes a shape consistent with its input and training. Point-E also includes text-conditioned examples and a separate point-cloud-to-mesh model. <a href="https://github.com/openai/point-e">Point-E: official examples and paper</a><sup class="citation">[<a href="#ref-nichol2022pointegenerating3dpoint">4</a>]</sup>.</p>
 </section>
 
 <section id="inputs-to-3dgs-and-nerf" data-title="Use the reconstructed points">
 <h2><span class="section-number">2.3.7</span> Use the reconstructed points</h2>
 <p>Once the photographs have supplied cameras and points, choose the next step for your task. <a href="meshes.html#points-to-surfaces">Build surface faces</a> for mesh editing, use the points to initialize <a href="gaussian-splatting.html#gaussian-example">3DGS</a>, or use the camera estimates and images to <a href="nerf.html#nerf-cameras">fit a NeRF</a>. Check the camera conventions, scene scale, and data format expected by the chosen implementation.</p><p>Our <a href="representation-conversion.html">conversion map</a> explains what additional information each route needs.</p>
+</section>
+
+
+<section id="references" data-title="References">
+<h2>References</h2>
+<ol class="reference-list">
+  <li id="ref-schoenberger2016sfm">Johannes Lutz Schönberger, Jan-Michael Frahm. <em>Structure-from-Motion Revisited</em>. Conference on Computer Vision and Pattern Recognition (CVPR), 2016.</li>
+  <li id="ref-wang2024dust3rgeometric3dvision">Shuzhe Wang, Vincent Leroy, Yohann Cabon et al. <em>DUSt3R: Geometric 3D Vision Made Easy</em>. arXiv preprint arXiv:2312.14132, 2024. <a href="https://arxiv.org/abs/2312.14132">arXiv</a></li>
+  <li id="ref-wang2025vggtvisualgeometrygrounded">Jianyuan Wang, Minghao Chen, Nikita Karaev et al. <em>VGGT: Visual Geometry Grounded Transformer</em>. arXiv preprint arXiv:2503.11651, 2025. <a href="https://arxiv.org/abs/2503.11651">arXiv</a></li>
+  <li id="ref-nichol2022pointegenerating3dpoint">Alex Nichol, Heewoo Jun, Prafulla Dhariwal et al. <em>Point-E: A System for Generating 3D Point Clouds from Complex Prompts</em>. arXiv preprint arXiv:2212.08751, 2022. <a href="https://arxiv.org/abs/2212.08751">arXiv</a></li>
+</ol>
 </section>
 </article>
       <nav class="chapter-pagination" aria-label="Chapter navigation"><a class="page-previous" rel="prev" href="meshes.html">← Mesh</a><a class="page-next" rel="next" href="cad.html">CAD →</a></nav>
