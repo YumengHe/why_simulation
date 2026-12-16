@@ -49,6 +49,33 @@
       "group": "3d-generation"
     },
     {
+      "number": "2.4.A",
+      "title": "Shape equations in CAD",
+      "source": "chapters/cad-equations.html",
+      "output": "cad-equations.html",
+      "description": "The equations behind common curves and surfaces, and how CAD stores them as faces, edges, and STEP lines.",
+      "group": "3d-generation",
+      "parent": "cad.html"
+    },
+    {
+      "number": "2.4.B",
+      "title": "Papers",
+      "source": "chapters/cad-papers.html",
+      "output": "cad-papers.html",
+      "description": "Notes on the CAD papers we read, one paper at a time.",
+      "group": "3d-generation",
+      "parent": "cad.html"
+    },
+    {
+      "number": "2.4.C",
+      "title": "Task results",
+      "source": "chapters/cad-task-results.html",
+      "output": "cad-task-results.html",
+      "description": "Results from running the papers' code, one task at a time.",
+      "group": "3d-generation",
+      "parent": "cad.html"
+    },
+    {
       "number": "2.5",
       "title": "NeRF and radiance fields",
       "source": "chapters/nerf.html",

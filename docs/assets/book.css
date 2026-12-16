@@ -865,3 +865,6 @@ article .reference-list{gap:6px}
 .conversion-map-figure { max-width:880px; margin-inline:auto; }
 
 .point-cloud-figure { max-width:360px; margin:20px auto; }
+.chapter-nested{margin:0 0 4px 14px;border-left:1px solid var(--line)}
+.chapter-children .chapter-nested a{font-size:13px;padding-top:6px;padding-bottom:6px}
+.equation-figure{margin:24px 0 28px;max-width:600px}

@@ -1,0 +1,207 @@
+<header class="chapter-header" id="chapter-start">
+  <h1><span class="chapter-number">2.4.A</span> Shape equations in CAD</h1>
+  <p class="lead">The CAD chapter showed one formula, for the side of the handle grip. This page collects the rest: the equations behind common curves and surfaces, how a CAD system cuts them into finite faces, and how the same grip looks as a recipe, as a boundary model, and as lines in a STEP file.</p>
+</header>
+
+<section id="test-and-walk" data-title="Two ways to write a shape">
+  <h2>Two ways to write a shape</h2>
+  <p>Take the round cross-section of the handle grip: a circle with radius <strong>r = 50 mm</strong>. There are two ways to write it down.</p>
+  <ul>
+    <li><strong>A test.</strong> You give a point, and the equation answers yes or no: is this point on the shape? This is called an <em>implicit</em> equation.</li>
+    <li><strong>A walk.</strong> You turn one knob, and the formula returns a point on the shape. Turn the knob through its whole range and you have visited every point. This is called a <em>parametric</em> equation.</li>
+  </ul>
+  <div class="cad-equation" aria-label="Implicit circle: x squared plus y squared equals r squared"><strong>x² + y² = r²</strong><span>test: give (x, y) → on the circle, or not</span></div>
+  <div class="cad-equation" aria-label="Parametric circle: C of t equals r cosine t, r sine t"><strong>C(t) = (r cos t, r sin t)</strong><span>walk: give an angle t → one point on the circle</span></div>
+  <figure class="equation-figure">
+    <img src="assets/cad-equations/test-and-walk.svg" alt="Left: a circle of radius 50 with a point at angle 55 degrees, at x 28.7 and y 41.0. Right: the same circle with three test points, one inside, one on the circle, and one outside." width="600" height="378">
+    <figcaption>The same circle, written two ways. Left: the walk turns the angle t = 55° into the point (28.7, 41.0) mm. Right: the test puts a point into x² + y² and compares the result with r² = 2500.</figcaption>
+  </figure>
+  <p><strong>CAD stores the walk.</strong> A program that has to draw a shape, cut it, or make triangles from it needs points on it, and the walk gives points directly. The test is still useful for asking whether a point is inside or outside. The cylinder formula in <a href="cad.html">the CAD chapter</a> is a walk with two knobs.</p>
+</section>
+
+<section id="curves" data-title="Curves use one input">
+  <h2>Curves use one input</h2>
+  <p>A curve is a path, so <strong>one number is enough to say where you are on it</strong>. We call that number <em>t</em>.</p>
+  <figure class="equation-figure">
+    <img src="assets/cad-equations/curves.svg" alt="Four panels: a line piece from A to B with points at t equals 0, 0.25, 0.5, 0.75 and 1; a circle with points at 0, 90, 180 and 270 degrees; an arc from 20 to 140 degrees on a dashed circle; and an ellipse with half-widths a and b." width="600" height="466">
+    <figcaption>Four curves. Each one turns a single input t into a point.</figcaption>
+  </figure>
+  <table class="learning-table">
+    <thead><tr><th>Curve</th><th>The walk</th><th>What the numbers mean</th></tr></thead>
+    <tbody>
+      <tr><th>Line piece</th><td>P(t) = A + t · (B − A)</td><td>A and B are the two ends. t goes from 0 to 1.</td></tr>
+      <tr><th>Circle</th><td>(r cos t, r sin t)</td><td>r is the radius. t is the angle, all the way around.</td></tr>
+      <tr><th>Arc</th><td>(r cos t, r sin t)</td><td>The same formula as the circle. t only goes from a start angle to an end angle.</td></tr>
+      <tr><th>Ellipse</th><td>(a cos t, b sin t)</td><td>a is the half-width and b is the half-height. With a = b it becomes a circle.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>An arc and a circle share one formula.</strong> The only difference is where t starts and stops. This idea comes back below: a CAD system stores the formula, and separately stores where the shape ends.</p>
+
+  <h3>A rectangle is four line pieces</h3>
+  <p>No single smooth formula has sharp corners. So a shape with corners is stored as <strong>several pieces joined at their ends</strong>. The outline of the drawer front panel is 860 mm wide and 290 mm tall. It is stored as four line pieces and four corner points.</p>
+  <figure class="equation-figure">
+    <img src="assets/cad-equations/rectangle.svg" alt="A rectangle with corners A at minus 430, minus 145; B at 430, minus 145; C at 430, 145; and D at minus 430, 145. Its four sides are labeled line 1 to line 4." width="600" height="284">
+    <figcaption>The panel outline: four line pieces that meet at four corners. Coordinates are in mm, measured from the center of the panel.</figcaption>
+  </figure>
+</section>
+
+<section id="surfaces" data-title="Surfaces use two inputs">
+  <h2>Surfaces use two inputs</h2>
+  <p>A surface is a sheet, so you need <strong>two numbers to say where you are on it</strong>. We call them <em>u</em> and <em>v</em>. Hold v still and change u, and you walk along one line on the sheet. Hold u still and change v, and you walk along a crossing line.</p>
+  <figure class="equation-figure">
+    <img src="assets/cad-equations/surfaces.svg" alt="Wireframes of a plane, a cylinder, a sphere, a cone, and a torus. Gold lines show u changing and blue lines show v changing." width="600" height="540">
+    <figcaption>Five surfaces, drawn by sampling the formulas in the table below. On the gold lines u changes; on the blue lines v changes.</figcaption>
+  </figure>
+  <table class="learning-table">
+    <thead><tr><th>Surface</th><th>The walk S(u, v)</th><th>What u and v mean</th></tr></thead>
+    <tbody>
+      <tr><th>Plane</th><td>P₀ + u · U + v · V</td><td>Start at the point P₀. Take u steps along direction U and v steps along direction V.</td></tr>
+      <tr><th>Cylinder</th><td>(r cos u, r sin u, v)</td><td>u is the angle around. v is the distance along the axis.</td></tr>
+      <tr><th>Sphere</th><td>(r cos v cos u, r cos v sin u, r sin v)</td><td>u is the angle around, like longitude. v is the angle up or down, like latitude.</td></tr>
+      <tr><th>Cone</th><td>(k v cos u, k v sin u, v)</td><td>Like a cylinder, but the radius is k · v, so it grows as you move along the axis.</td></tr>
+      <tr><th>Torus</th><td>((R + r cos v) cos u, (R + r cos v) sin u, r sin v)</td><td>u goes around the big ring of radius R. v goes around the small tube of radius r.</td></tr>
+    </tbody>
+  </table>
+  <p>In this table the axis of each round surface points along z. The CAD chapter wrote the grip as S(u, v) = (v, r cos u, r sin u). That is the same cylinder with its axis along x, because the grip lies sideways on the drawer.</p>
+  <p><strong>The formulas build on each other.</strong> Every one contains the circle (cos u, sin u). Keep the radius fixed and slide the circle along a line: a cylinder. Let the radius grow while it slides: a cone. Swing the circle around a center point: a sphere. Carry a small circle around a big circle: a torus.</p>
+  <p>The figure uses the grip radius, 50 mm, for the cylinder. The sphere (radius 20 mm), the cone (radius 30 mm at height 60 mm, so k = 0.5), and the torus (R = 40 mm, r = 12 mm) are teaching shapes. The shared cabinet does not contain them.</p>
+</section>
+
+<section id="box-planes" data-title="A box is six planes">
+  <h2>A box is six planes</h2>
+  <p>The rectangle needed four line pieces. In the same way, <strong>a box needs six flat faces</strong>. The drawer front panel is 860 × 60 × 290 mm. Measured from its own center, each face lies on a very short plane equation.</p>
+  <figure class="equation-figure">
+    <img src="assets/cad-equations/panel-planes.svg" alt="The drawer front panel drawn as a thin box. Its top face is labeled z equals 145, its front face y equals minus 30, and its right face x equals 430. One edge and one corner are highlighted." width="600" height="376">
+    <figcaption>The drawer front panel. Three of its six plane equations are shown, with one edge and one corner.</figcaption>
+  </figure>
+  <table class="learning-table">
+    <thead><tr><th>Face</th><th>Plane equation</th><th>Opposite face</th><th>Plane equation</th></tr></thead>
+    <tbody>
+      <tr><th>Right</th><td>x = 430</td><th>Left</th><td>x = −430</td></tr>
+      <tr><th>Back</th><td>y = 30</td><th>Front</th><td>y = −30</td></tr>
+      <tr><th>Top</th><td>z = 145</td><th>Bottom</th><td>z = −145</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>An edge is where two faces meet.</strong> The top and right faces meet on the line where z = 145 and x = 430. Only y is still free, from −30 to 30.</li>
+    <li><strong>A corner is where three faces meet.</strong> Top, right, and front meet at the single point (430, −30, 145).</li>
+  </ul>
+  <p>Three pairs of faces give six faces. Each face has four edges and each edge is shared by two faces, so there are 6 × 4 ÷ 2 = 12 edges. Each corner picks one face from each pair, so there are 2 × 2 × 2 = 8 corners.</p>
+</section>
+
+<section id="trimming" data-title="An equation, and where it stops">
+  <h2>An equation, and where it stops</h2>
+  <p>The plane z = 145 goes on forever. The top of the panel does not. The cylinder formula also goes on forever along its axis. The grip is only 500 mm long. So an equation alone is not a face. <strong>A face is a surface equation plus the edges that cut it off.</strong> Cutting a surface down to a finite face is called <em>trimming</em>.</p>
+  <figure class="equation-figure">
+    <img src="assets/cad-equations/trimming.svg" alt="Left: a large dashed sheet with a smaller solid four-sided face inside it. Right: two dashed lines continuing past both ends of a cylinder that is cut off at v equals 0 and v equals 500." width="600" height="232">
+    <figcaption>Left: an endless plane, cut down to one face by four edges. Right: an endless cylinder, cut down to the grip side by two circles at v = 0 and v = 500 mm.</figcaption>
+  </figure>
+  <p>The same pattern repeats one level down. An edge lies on a curve, and its two end points say where the curve stops.</p>
+  <table class="learning-table">
+    <thead><tr><th>Piece</th><th>Its equation says</th><th>What cuts it off</th></tr></thead>
+    <tbody>
+      <tr><th>Face</th><td>Which surface it lies on, such as a plane or a cylinder.</td><td>A closed loop of edges.</td></tr>
+      <tr><th>Edge</th><td>Which curve it lies on, such as a line or a circle.</td><td>Its two end points. A full circle has none.</td></tr>
+      <tr><th>Corner</th><td>One point (x, y, z).</td><td>Nothing. A point has no size.</td></tr>
+    </tbody>
+  </table>
+  <p>This is the boundary representation from <a href="cad.html">the CAD chapter</a>, now with its equations written out.</p>
+</section>
+
+<section id="counting" data-title="Counting faces, edges, and corners">
+  <h2>Counting faces, edges, and corners</h2>
+  <p>Count every piece on the outside of the solid, including the ones you cannot see from where you stand.</p>
+  <figure class="equation-figure">
+    <img src="assets/cad-equations/counting.svg" alt="Left: a box with eight corner dots, three dashed hidden edges, and one hollow hidden corner. Right: a cylinder with two circular edges and a dotted line along its side joining two hollow points." width="600" height="342">
+    <figcaption>Left: the panel has 6 faces, 12 edges, and 8 corners. Its depth is drawn 2.2 times too thick so that the hidden edges are visible. Right: the grip has 3 faces and 2 circular edges. The dotted line is a seam, explained below.</figcaption>
+  </figure>
+  <p><strong>A geometry kernel stores a little more than the eye counts.</strong> A round surface wraps around and meets itself. The kernel records the line where it meets itself as an extra edge, called a <em>seam</em>, and stores a point at each end of the seam. A seam is not a real corner or a real crease. You cannot feel it on the part.</p>
+  <figure class="equation-figure">
+    <img src="assets/cad-equations/seen-and-stored.svg" alt="Four rows: a cylinder, a ball, a cone, and a ring. Each is drawn twice. The left drawing marks only real edges and corners. The right drawing adds dashed seam lines and hollow stored points." width="600" height="816">
+    <figcaption>Left: the edges and corners a person counts. Right: what the kernel stores for the same solid. Gold lines are real edges. Dashed teal lines are seams. Hollow circles are the points the kernel stores.</figcaption>
+  </figure>
+  <p>Read the figure one row at a time.</p>
+  <ul>
+    <li><strong>Handle grip.</strong> You see two circles. The side wraps around and closes on itself along one straight line. The kernel stores that line as a third edge, with a point at each end.</li>
+    <li><strong>Ball.</strong> You see no edge at all. The kernel stores half a circle running from the top pole to the bottom pole, and the two poles as points.</li>
+    <li><strong>Cone.</strong> You see one circle and one corner, the tip. The kernel adds a seam line from the tip to the circle. It stores two points: the tip, which is a real corner, and the place where the seam meets the circle, which is not.</li>
+    <li><strong>Ring.</strong> You see no edge. A ring closes in two directions, around the ring and around the tube, so the kernel stores two seam circles. They cross at one point.</li>
+  </ul>
+  <p>The drawer panel is not in the figure because nothing changes: a box has no round face, so it has no seams. The figure and the table below were produced by building each solid in CadQuery and asking the kernel what it stored. A kernel from another vendor may place its seams differently.</p>
+  <table class="learning-table">
+    <thead><tr><th>Solid</th><th>Faces</th><th>Edges you see</th><th>Corners you see</th><th>Edges stored</th><th>Points stored</th></tr></thead>
+    <tbody>
+      <tr><th>Drawer panel (box)</th><td>6</td><td>12</td><td>8</td><td>12</td><td>8</td></tr>
+      <tr><th>Handle grip (cylinder)</th><td>3</td><td>2</td><td>0</td><td>3 = 2 circles + 1 seam</td><td>2</td></tr>
+      <tr><th>Ball</th><td>1</td><td>0</td><td>0</td><td>1 seam</td><td>2 (the two poles)</td></tr>
+      <tr><th>Cone</th><td>2</td><td>1</td><td>1 (the tip)</td><td>2 = 1 circle + 1 seam</td><td>2</td></tr>
+      <tr><th>Ring (torus)</th><td>1</td><td>0</td><td>0</td><td>2 seams</td><td>1</td></tr>
+    </tbody>
+  </table>
+  <p>This matters when you read a CAD paper. A model that generates boundary representations has to output the pieces the kernel stores, so a plain cylinder is three faces, three edges, and two points to that model.</p>
+</section>
+
+<section id="three-levels" data-title="The same grip at three levels">
+  <h2>The same grip at three levels</h2>
+  <p>The handle grip can be written down at three levels. Each level holds the same solid with more detail spelled out.</p>
+
+  <h3>Level 1: the recipe</h3>
+  <p>A recipe lists the steps that build the part. Here it is in CadQuery, a Python library for writing CAD recipes.</p>
+<pre class="urdf-code"><code>import cadquery as cq
+
+grip = cq.Workplane("YZ").circle(50).extrude(500)</code></pre>
+  <p>Read it left to right: pick the YZ plane to draw on, draw a circle with radius 50 mm, and push that circle 500 mm along x. One line, two numbers. This is what a person edits.</p>
+
+  <h3>Level 2: the boundary model</h3>
+  <p>When the recipe runs, the kernel works out every face, edge, and point. This listing is what the kernel reported for the line above.</p>
+<pre class="urdf-code"><code>Face 1   CYLINDER   radius 50, axis through (0, 0, 0) along (-1, 0, 0)
+Face 2   PLANE      through (0, 0, 0),   facing (-1, 0, 0)
+Face 3   PLANE      through (500, 0, 0), facing ( 1, 0, 0)
+
+Edge 1   LINE       from (500, 50, 0) to (0, 50, 0), length 500    [seam]
+Edge 2   CIRCLE     center (0, 0, 0),   radius 50
+Edge 3   CIRCLE     center (500, 0, 0), radius 50
+
+Point 1  (0, 50, 0)
+Point 2  (500, 50, 0)</code></pre>
+  <p>The recipe never mentioned two flat end faces. The kernel created them because a solid has to be closed. The axis points along −x instead of +x. That is the kernel’s own bookkeeping, and it describes the same line in space.</p>
+
+  <h3>Level 3: the STEP file</h3>
+  <p>To send the part to another program, the boundary model is written to a file. STEP is the common exchange format. The grip becomes <strong>118 numbered lines</strong>. These five are copied from that file, and they hold the cylinder surface:</p>
+<pre class="urdf-code"><code>#32 = CYLINDRICAL_SURFACE('',#33,50.);
+#33 = AXIS2_PLACEMENT_3D('',#34,#35,#36);
+#34 = CARTESIAN_POINT('',(0.,0.,0.));
+#35 = DIRECTION('',(-1.,-0.,-0.));
+#36 = DIRECTION('',(0.,1.,0.));</code></pre>
+  <p>Read one line at a time:</p>
+  <ul>
+    <li><strong>#32</strong> is a cylinder surface. Its radius is 50. Its position is described by line #33.</li>
+    <li><strong>#33</strong> is a position in space, made from three other lines: a point (#34), an axis direction (#35), and a second direction (#36).</li>
+    <li><strong>#34</strong> is the point (0, 0, 0). The axis passes through it.</li>
+    <li><strong>#35</strong> is the axis direction, (−1, 0, 0).</li>
+    <li><strong>#36</strong> is the direction where the angle u starts, (0, 1, 0). This is why the seam sits at y = 50.</li>
+  </ul>
+  <p>Each line has a number, and lines point to each other by number. The empty quotes <code>''</code> are a name field that nobody filled in. You can open <a href="assets/cad-equations/grip.step">the whole file</a> in a text editor.</p>
+  <table class="learning-table">
+    <thead><tr><th>Level</th><th>What is written</th><th>Size for the grip</th><th>Who uses it</th></tr></thead>
+    <tbody>
+      <tr><th>1. Recipe</th><td>The steps that build the part.</td><td>1 line</td><td>A designer, or a model that writes CAD code.</td></tr>
+      <tr><th>2. Boundary model</th><td>Every face, edge, and point, with its equation.</td><td>3 faces, 3 edges, 2 points</td><td>The kernel, and models that read or generate faces.</td></tr>
+      <tr><th>3. STEP file</th><td>The boundary model as numbered text lines.</td><td>118 lines</td><td>Other CAD programs.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Going down is automatic. Going up is not.</strong> The kernel turns a recipe into a boundary model every time. A STEP file does not record which steps made the part, so recovering a recipe from it is a research problem.</p>
+</section>
+
+<section id="free-form" data-title="Free-form surfaces">
+  <h2>Free-form surfaces</h2>
+  <p>A car hood or a curved chair seat is not a plane, cylinder, sphere, cone, or torus. For these shapes CAD uses a surface that is <strong>steered by a grid of control points</strong>.</p>
+  <figure class="equation-figure">
+    <img src="assets/cad-equations/spline-patch.svg" alt="A dashed four by four net of sixteen control points, with a smooth curved surface below it drawn in gold and blue lines." width="600" height="374">
+    <figcaption>Sixteen control points in a four by four grid, and the smooth surface they produce. The surface touches the four corner points and is only pulled toward the others.</figcaption>
+  </figure>
+  <div class="cad-equation" aria-label="S of u and v equals the sum over i and j of B i of u times B j of v times P i j"><strong>S(u, v) = Σ Bᵢ(u) · Bⱼ(v) · Pᵢⱼ</strong><span>a weighted average of the control points Pᵢⱼ</span></div>
+  <p>In simple words: to find the surface point at (u, v), take all the control points and average them. The <em>B</em> terms are the weights. They say how much each control point counts at this particular u and v. Points near (u, v) on the grid count a lot. Points far away count little.</p>
+  <p>Move one control point and the surface bends near it. So a free-form face is stored as its list of control points. It is still a walk with two inputs, and it is trimmed by edges like every other face.</p>
+  <p>The figure uses the simplest version, where every point has the same importance. Industrial CAD uses NURBS, which adds two more settings. A <em>weight</em> on each control point says how hard it pulls. A <em>knot</em> list says which stretch of u or v each control point acts on. NURBS can also copy a circle or a cylinder exactly, so one format covers both free and regular shapes.</p>
+</section>

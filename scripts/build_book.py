@@ -112,6 +112,8 @@ def build():
     current_group = None
     current_subgroup = None
     for chapter in chapters:
+        if chapter.get('parent'):
+            continue  # drawn under its parent page below
         group = chapter.get('group')
         if group != current_group:
             if current_subgroup:
@@ -142,6 +144,13 @@ def build():
                     continue
                 label = section.get('heading', section['title'])
                 navigation += f'<li><a class="section-link" href="{escape(chapter["output"])}#{escape(section["id"])}">{escape(label)}</a></li>'
+            navigation += '</ol>'
+        subpages = [page for page in chapters if page.get('parent') == chapter['output']]
+        if subpages:
+            navigation += '<ol class="chapter-subpages chapter-nested">'
+            for page in subpages:
+                page_number = f'<span class="nav-number">{escape(page["number"])}</span>' if page.get('number') else ''
+                navigation += f'<li><a class="chapter-link" href="{escape(page["output"])}#chapter-start">{page_number}{escape(page["title"])}</a></li>'
             navigation += '</ol>'
         navigation += '</li>'
     if current_subgroup:

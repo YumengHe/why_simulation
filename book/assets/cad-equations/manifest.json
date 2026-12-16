@@ -1,0 +1,164 @@
+{
+  "generator": "scripts/draw_cad_equations.py",
+  "note": "Analytic teaching diagrams sampled from the formulas on the page. Grip and panel dimensions come from scripts/shared_cabinet.py; the knob, foot, and ring are teaching solids that the shared cabinet does not contain.",
+  "grip": {
+    "radius_mm": 50.0,
+    "length_mm": 500.0
+  },
+  "panel_mm": [
+    860.0,
+    60.0,
+    290.00000000000006
+  ],
+  "figures": [
+    {
+      "file": "test-and-walk.svg",
+      "title": "The same circle written as a walk and as a test",
+      "width": 600,
+      "height": 378
+    },
+    {
+      "file": "curves.svg",
+      "title": "Four curves that each use one input t: a line piece, a circle, an arc, and an ellipse",
+      "width": 600,
+      "height": 466
+    },
+    {
+      "file": "rectangle.svg",
+      "title": "A rectangle stored as four line pieces that meet at four corners",
+      "width": 600,
+      "height": 284
+    },
+    {
+      "file": "surfaces.svg",
+      "title": "Five surfaces drawn from their two-input formulas: plane, cylinder, sphere, cone, and torus",
+      "width": 600,
+      "height": 540
+    },
+    {
+      "file": "panel-planes.svg",
+      "title": "The drawer front panel as six planes, with one edge and one corner marked",
+      "width": 600,
+      "height": 376
+    },
+    {
+      "file": "trimming.svg",
+      "title": "An endless plane and an endless cylinder, each trimmed by edges into one finite face",
+      "width": 600,
+      "height": 232
+    },
+    {
+      "file": "counting.svg",
+      "title": "Counting faces, edges, and corners on the drawer panel and the handle grip, including hidden ones",
+      "width": 600,
+      "height": 342
+    },
+    {
+      "file": "seen-and-stored.svg",
+      "title": "Four round solids drawn twice: the edges a person counts and the edges a CAD kernel stores",
+      "width": 600,
+      "height": 816
+    },
+    {
+      "file": "spline-patch.svg",
+      "title": "A bicubic surface patch pulled toward a four by four net of control points",
+      "width": 600,
+      "height": 374
+    }
+  ],
+  "parameters": {
+    "test-and-walk.svg": {
+      "radius_mm": 50.0,
+      "walk_example_deg": 55.0,
+      "walk_point_mm": [
+        28.679,
+        40.958
+      ]
+    },
+    "curves.svg": {},
+    "rectangle.svg": {
+      "panel_width_mm": 860.0,
+      "panel_height_mm": 290.00000000000006
+    },
+    "surfaces.svg": {
+      "cylinder_radius_mm": 50.0,
+      "sphere_radius_mm": 20.0,
+      "cone_base_radius_mm": 30.0,
+      "cone_height_mm": 60.0,
+      "cone_k": 0.5,
+      "torus_ring_radius_mm": 40.0,
+      "torus_tube_radius_mm": 12.0
+    },
+    "panel-planes.svg": {
+      "half_sizes_mm": [
+        430.0,
+        30.0,
+        145.00000000000003
+      ]
+    },
+    "trimming.svg": {
+      "grip_length_mm": 500.0
+    },
+    "counting.svg": {
+      "box_depth_exaggeration": 2.2
+    },
+    "seen-and-stored.svg": {
+      "source": "examples.json stored_geometry",
+      "counts": {
+        "grip": {
+          "seen_edges": 2,
+          "seen_corners": 0,
+          "stored_edges": 3,
+          "stored_points": 2
+        },
+        "knob": {
+          "seen_edges": 0,
+          "seen_corners": 0,
+          "stored_edges": 1,
+          "stored_points": 2
+        },
+        "foot": {
+          "seen_edges": 1,
+          "seen_corners": 1,
+          "stored_edges": 2,
+          "stored_points": 2
+        },
+        "ring": {
+          "seen_edges": 0,
+          "seen_corners": 0,
+          "stored_edges": 2,
+          "stored_points": 1
+        }
+      }
+    },
+    "spline-patch.svg": {
+      "control_heights_mm": [
+        [
+          0.0,
+          6.0,
+          0.0,
+          -8.0
+        ],
+        [
+          10.0,
+          46.0,
+          40.0,
+          0.0
+        ],
+        [
+          0.0,
+          38.0,
+          52.0,
+          14.0
+        ],
+        [
+          -10.0,
+          0.0,
+          10.0,
+          0.0
+        ]
+      ],
+      "grid_spacing_mm": 40
+    }
+  }
+}
