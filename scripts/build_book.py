@@ -108,6 +108,17 @@ def build():
         (OUTPUT / old_page).write_text(redirect)
     shutil.copytree(SOURCE / 'assets', OUTPUT / 'assets', dirs_exist_ok=True)
     shutil.copyfile(SOURCE / 'citation.bib', OUTPUT / 'citation.bib')
+    def nested_pages(parent_output):
+        """Pages that name this page as their parent, drawn as a nested list. A sub-page can have sub-pages of its own."""
+        children = [page for page in chapters if page.get('parent') == parent_output]
+        if not children:
+            return ''
+        html = '<ol class="chapter-subpages chapter-nested">'
+        for page in children:
+            page_number = f'<span class="nav-number">{escape(page["number"])}</span>' if page.get('number') else ''
+            html += f'<li><a class="chapter-link" href="{escape(page["output"])}#chapter-start">{page_number}{escape(page["title"])}</a>{nested_pages(page["output"])}</li>'
+        return html + '</ol>'
+
     navigation = '<ol class="chapter-list">'
     current_group = None
     current_subgroup = None
@@ -145,13 +156,7 @@ def build():
                 label = section.get('heading', section['title'])
                 navigation += f'<li><a class="section-link" href="{escape(chapter["output"])}#{escape(section["id"])}">{escape(label)}</a></li>'
             navigation += '</ol>'
-        subpages = [page for page in chapters if page.get('parent') == chapter['output']]
-        if subpages:
-            navigation += '<ol class="chapter-subpages chapter-nested">'
-            for page in subpages:
-                page_number = f'<span class="nav-number">{escape(page["number"])}</span>' if page.get('number') else ''
-                navigation += f'<li><a class="chapter-link" href="{escape(page["output"])}#chapter-start">{page_number}{escape(page["title"])}</a></li>'
-            navigation += '</ol>'
+        navigation += nested_pages(chapter['output'])
         navigation += '</li>'
     if current_subgroup:
         navigation += '</ol></li>'

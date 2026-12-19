@@ -1,1 +1,156 @@
-<header class="chapter-header" id="chapter-start"><h1><span class="chapter-number">2.4.B</span> Papers</h1><p class="lead">Notes on the CAD papers we read. Entries are added one paper at a time.</p></header>
+<header class="chapter-header" id="chapter-start">
+  <h1><span class="chapter-number">2.4.B</span> Papers</h1>
+  <p class="lead">Thirteen papers from 2024 to 2026 that generate, edit, or rebuild CAD parts, explained in simple words. This page is the overview: the two forms a CAD part can be written in, a map of the papers, and a timeline. The papers themselves are in the three parts that follow.</p>
+</header>
+
+<nav class="representation-index" aria-label="In these notes">
+  <a href="#two-forms">Read this first</a> <a href="#map">The map</a> <a href="#timeline">Timeline</a>
+  <span class="index-break"></span><a href="cad-papers-recipe.html#chapter-start"><strong>Part 1: recipe</strong></a> <a href="cad-papers-recipe.html#flexcad">FlexCAD</a> <a href="cad-papers-recipe.html#cadfusion">CADFusion</a> <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a> <a href="cad-papers-recipe.html#cadrille">cadrille</a> <a href="cad-papers-recipe.html#futurecad">FutureCAD</a> <a href="cad-papers-recipe.html#cadena">CADENA</a>
+  <span class="index-break"></span><a href="cad-papers-brep.html#chapter-start"><strong>Part 2: B-rep</strong></a> <a href="cad-papers-brep.html#brepgen">BrepGen</a> <a href="cad-papers-brep.html#caddreamer">CADDreamer</a> <a href="cad-papers-brep.html#b-repler">B-repLer</a> <a href="cad-papers-brep.html#nurbgen">NURBGen</a> <a href="cad-papers-brep.html#autobrep">AutoBrep</a> <a href="cad-papers-brep.html#brepgaussian">BrepGaussian</a> <a href="cad-papers-brep.html#hidigen">HiDiGen</a>
+  <span class="index-break"></span><a href="cad-papers-moving.html#chapter-start"><strong>Part 3: moving between the two</strong></a>
+</nav>
+
+<section id="two-forms" data-title="Read this first: two ways to write a CAD part">
+  <h2>Read this first: two ways to write a CAD part</h2>
+  <p>Every paper in these notes outputs a CAD part. The papers differ in <strong>which form</strong> they write. There are two forms, and they are easy to confuse.</p>
+  <ul>
+    <li><strong>A recipe</strong> is the list of steps that build the part: draw this outline, pull it up, cut this hole. CAD software runs the steps. Papers also call a recipe a construction history, a CAD sequence, a CAD program, or CAD code. All of these names mean the same thing. It is level 1 in <a href="cad-equations.html#three-levels">section 2.4.A</a>.</li>
+    <li><strong>A B-rep</strong> (boundary representation) is the finished solid: its faces, edges, and corners, each with its equation. It is level 2 in section 2.4.A. Saved to disk, a B-rep is usually a <a href="#step-file">STEP file</a>, shown below.</li>
+  </ul>
+  <figure class="equation-figure">
+    <img src="assets/cad-papers/forms.svg" alt="The same plate with a hole written as a recipe and as a B-rep, with an arrow each way between them" width="600" height="272">
+    <figcaption>The same plate with a hole, written two ways. The recipe has four steps. The B-rep, drawn from what a CAD kernel built from that recipe, has 7 faces, 14 edges, and 8 corners.</figcaption>
+  </figure>
+  <p><strong>These are not two kinds of part. They are two ways to write the same part.</strong> Every recipe becomes a B-rep the moment CAD software runs it. So a model that writes a recipe also ends with a B-rep. It just lets the CAD kernel build it. A model that writes a B-rep directly has to get every face, edge, and corner to fit together by itself.</p>
+  <table class="learning-table">
+    <thead><tr><th></th><th>The model writes a recipe</th><th>The model writes a B-rep</th></tr></thead>
+    <tbody>
+      <tr><th>What is written</th><td>Steps with numbers.</td><td>Faces, edges, and corners.</td></tr>
+      <tr><th>Who builds the solid</th><td>The CAD kernel, exactly.</td><td>The model. The pieces must meet by themselves.</td></tr>
+      <tr><th>The typical failure</th><td>The recipe does not run.</td><td>The solid leaks: some faces do not close.</td></tr>
+      <tr><th>Which shapes</th><td>Only what its moves can build.</td><td>Any face, including free curved ones.</td></tr>
+      <tr><th>Changing it later</th><td>Change one number and run it again.</td><td>There is no number to change. You edit the faces, or recover a recipe first.</td></tr>
+      <tr><th>Training data</th><td>Parts that come with their recipe. The big public set, <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a>, has only sketch and extrude.</td><td>Finished solids are enough. The ABC collection has about a million real parts, with curved surfaces and no recipes.</td></tr>
+    </tbody>
+  </table>
+  <h3>A recipe is a small program</h3>
+  <p>The plate in the figure, written as a friendly recipe and as real code for the CadQuery library:</p>
+<pre class="urdf-code"><code>sketch:  rectangle 60 × 40
+extrude: up 10
+sketch:  circle, radius 8, at the center of the top
+extrude: cut through
+
+import cadquery as cq
+r = cq.Workplane("XY").rect(60, 40).extrude(10)
+r = r.faces("&gt;Z").workplane().circle(8).cutThruAll()</code></pre>
+  <p>The four friendly lines and the two lines of code say the same thing. <strong>Both are the recipe.</strong> Code is simply the form that CAD software can run, so "CadQuery code" and "CadQuery program" in the paper sections always mean a recipe.</p>
+  <figure class="equation-figure">
+    <img src="assets/cad-papers/recipe-steps.svg" alt="The plate recipe in four pictures: a rectangle is sketched, pulled up into a plate, a circle is sketched on top, and the circle is cut through" width="600" height="236">
+    <figcaption>The recipe, one step at a time. Gold marks a sketch. The face counts were read from a CAD kernel after each step.</figcaption>
+  </figure>
+  <p>A sketch only draws a flat outline. It adds no solid. An extrude turns the outline into solid material, or cuts it out of what is already there.</p>
+  <p><code>rect</code>, <code>circle</code>, and <code>extrude</code> are <strong>building functions</strong>: each one means "do this action", and the numbers are what you pass in. They are not the surface functions S(u, v) of section 2.4.A. A model that writes a recipe never writes a surface equation. It writes <code>circle</code> and then a cut, and the kernel works out that this makes a true cylinder face. The exactness comes out of the kernel.</p>
+  <h3 id="step-file">A B-rep is saved as a STEP file</h3>
+  <p>A B-rep lives inside CAD software. To save it, or to send it to another program, it is written to a file. The most common format is <strong>STEP</strong>, with file names that end in <code>.step</code> or <code>.stp</code>. A STEP file is plain text that you can open in any text editor. It lists every face, edge, and corner of the solid as a numbered line. The plate with a hole becomes 438 numbered lines.</p>
+  <p><strong>How to read one line.</strong> This is the line for the wall of the hole:</p>
+<pre class="urdf-code"><code>#237 = CYLINDRICAL_SURFACE('',#238,8.);</code></pre>
+  <ul>
+    <li><code>#237</code> at the start is the line's own number. Think of it as the line's name.</li>
+    <li><code>CYLINDRICAL_SURFACE</code> says what the line describes: a cylinder surface.</li>
+    <li>The brackets hold its details, separated by commas. <code>''</code> is a name that was left empty. <code>8.</code> is a plain value: the radius is 8.</li>
+    <li><code>#238</code> inside the brackets is not a value. It is a pointer. It means "for this detail, read line #238". So line #237 does not say where the cylinder sits. It only names the line that does.</li>
+  </ul>
+  <figure class="equation-figure">
+    <img src="assets/cad-papers/step-file.svg" alt="How to read a STEP file. Top: one line split into its pieces. Bottom: four lines that point to each other, next to the plate whose hole they describe" width="600" height="450">
+    <figcaption>Top: one line of the STEP file, split into its pieces. Bottom: the four lines that describe the wall of the hole, and the same things marked on the plate. All lines are copied from the file a CAD kernel wrote.</figcaption>
+  </figure>
+  <p><strong>Follow the pointers.</strong> Line #237 sends you to line #238. Line #238 is a position, and it sends you on to two more lines: #239, a point, and #240, a direction. Read together, the four lines say: a cylinder with radius 8, whose axis passes through the point (0, 0, −50) and runs straight down. That is the wall of the hole. The point lies below the plate, which is fine: it only has to be somewhere on the axis.</p>
+  <p>The lines of a file can come in any order. Only the numbers connect them. You can open <a href="assets/cad-papers/plate.step">the whole file</a> and follow other pointers yourself.</p>
+  <p><strong>The name is misleading.</strong> A STEP file contains no steps. STEP is short for "Standard for the Exchange of Product model data". The file stores the finished solid and not the recipe that built it. So when a part arrives as a STEP file, its recipe is gone. This is what papers mean by a part "with no history". <a href="cad-equations.html#three-levels">Section 2.4.A</a> reads more STEP lines.</p>
+  <h3>What "sketch-and-extrude only" means</h3>
+  <p>Many recipe papers know only two moves: draw a flat outline (sketch), and pull it straight (extrude). That limits which faces can ever appear in the solid.</p>
+  <ul>
+    <li>Extrude a straight line and you get a flat face.</li>
+    <li>Extrude a circle or an arc and you get a cylinder face.</li>
+    <li>That is about all. No ball, which needs <em>revolve</em>. No rounded edge, which needs <em>fillet</em>. No bent pipe, which needs <em>sweep</em>. No free curved surface.</li>
+  </ul>
+  <figure class="equation-figure">
+    <img src="assets/cad-papers/moves.svg" alt="Seven small solids. Three can be built with sketch and extrude only: a plate with a hole, an L-shaped bracket, and a block with a round post. Four cannot: a ball, a block with rounded edges, a bent pipe, and a free curved skin" width="600" height="500">
+    <figcaption>Top: three solids that need only sketch and extrude. Bottom: four solids that need another move.</figcaption>
+  </figure>
+  <p>Look at the face lists in the top row: every face is flat or a cylinder. Each solid in the bottom row has a kind of face that the two moves cannot make. The move that does make it is named under the picture.</p>
+  <p>This is not a limit of CAD. CAD software has all those moves. It is a limit of two practical things. The first is the data: <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a> contains only sketch and extrude, and a model can only learn what its data shows. The second is the pointing problem: "round this edge" has to name an edge that only exists after the earlier steps are run. Part 1 ends with two papers that go beyond the two moves.</p>
+  <h3>"No recipe" does not mean "cannot be edited"</h3>
+  <p>When these notes say a B-rep has "no recipe" or "no editable steps", they mean one thing only: there is no list of steps with numbers you can change. It does not mean the solid is frozen. Its faces can be edited directly, and a recipe can be recovered from it, as a guess. <a href="cad-papers-moving.html#chapter-start">Part 3</a> explains both, after the papers.</p>
+</section>
+
+<section id="map" data-title="The map">
+  <h2>The map</h2>
+  <p>The papers also differ in the task. There are three.</p>
+  <table class="learning-table">
+    <thead><tr><th>Task</th><th>Starts from</th><th>Ends with</th></tr></thead>
+    <tbody>
+      <tr><th>Generate</th><td>A sentence, or nothing.</td><td>A new CAD part.</td></tr>
+      <tr><th>Edit</th><td>A CAD part you already have.</td><td>A changed CAD part.</td></tr>
+      <tr><th>Convert</th><td>Something that is not CAD: a photo, a scan, or a mesh.</td><td>CAD of that same object.</td></tr>
+    </tbody>
+  </table>
+  <figure class="equation-figure">
+    <img src="assets/cad-papers/map.svg" alt="A grid that sorts the thirteen papers by what they write, a recipe or a B-rep, and by task: generate, edit, or convert. A last strip shows that a recipe becomes a B-rep automatically, while going back must be guessed" width="600" height="450">
+    <figcaption>The thirteen papers, sorted by what the model writes and by the task. The date is the first arXiv posting. The last strip shows the two ways to switch form.</figcaption>
+  </figure>
+  <p>The notes follow the two columns of the map. <a href="cad-papers-recipe.html#chapter-start">Part 1</a> has the papers that write a recipe. <a href="cad-papers-brep.html#chapter-start">Part 2</a> has the papers that write a B-rep. Inside each part the papers are in the order they first appeared.</p>
+  <p>The last strip of the map is about switching form. A recipe becomes a B-rep automatically: CAD software runs it, and that always works. Going from a B-rep back to a recipe is different. The solid does not record its steps, so they have to be guessed. <a href="cad-papers-moving.html#chapter-start">Part 3</a> is about that.</p>
+  <table class="learning-table">
+    <thead><tr><th>Paper</th><th>First posted</th><th>Task</th><th>Writes</th><th>How it learns or works</th></tr></thead>
+    <tbody>
+      <tr><th><a href="cad-papers-recipe.html#flexcad">FlexCAD</a></th><td><a href="https://arxiv.org/abs/2411.05823">Nov 2024</a></td><td>Edit</td><td>Recipe</td><td>Fill in a blank cut out of a recipe</td></tr>
+      <tr><th><a href="cad-papers-recipe.html#cadfusion">CADFusion</a></th><td><a href="https://arxiv.org/abs/2501.19054">Jan 2025</a></td><td>Generate</td><td>Recipe</td><td>Copy, plus a judge&#x27;s opinion of the picture</td></tr>
+      <tr><th><a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a></th><td><a href="https://arxiv.org/abs/2502.03997">Feb 2025</a></td><td>Edit</td><td>Recipe</td><td>Copy, in two steps: find, then fill</td></tr>
+      <tr><th><a href="cad-papers-recipe.html#cadrille">cadrille</a></th><td><a href="https://arxiv.org/abs/2505.22914">May 2025</a></td><td>Convert</td><td>Recipe</td><td>Copy, then try and measure overlap</td></tr>
+      <tr><th><a href="cad-papers-recipe.html#futurecad">FutureCAD</a></th><td><a href="https://arxiv.org/abs/2603.11831">Mar 2026</a></td><td>Generate</td><td>Recipe</td><td>Copy, then try and measure; a second network finds the edges</td></tr>
+      <tr><th><a href="cad-papers-recipe.html#cadena">CADENA</a></th><td><a href="https://arxiv.org/abs/2608.00799">Aug 2026</a></td><td>Convert</td><td>Recipe</td><td>Copy, then try, one move at a time</td></tr>
+      <tr><th><a href="cad-papers-brep.html#brepgen">BrepGen</a></th><td><a href="https://arxiv.org/abs/2401.15563">Jan 2024</a></td><td>Generate</td><td>B-rep</td><td>Diffusion: guess the noise, four models in a row</td></tr>
+      <tr><th><a href="cad-papers-brep.html#caddreamer">CADDreamer</a></th><td><a href="https://arxiv.org/abs/2502.20732">Feb 2025</a></td><td>Convert</td><td>B-rep</td><td>Diffusion imagines six views, then geometry fits exact surfaces</td></tr>
+      <tr><th><a href="cad-papers-brep.html#b-repler">B-repLer</a></th><td><a href="https://arxiv.org/abs/2508.10201">Aug 2025</a></td><td>Edit</td><td>B-rep</td><td>Rewrite the list of face codes, guided by a sentence</td></tr>
+      <tr><th><a href="cad-papers-brep.html#nurbgen">NURBGen</a></th><td><a href="https://arxiv.org/abs/2511.06194">Nov 2025</a></td><td>Generate</td><td>B-rep</td><td>Copy: caption in, control points out</td></tr>
+      <tr><th><a href="cad-papers-brep.html#autobrep">AutoBrep</a></th><td><a href="https://arxiv.org/abs/2512.03018">Dec 2025</a></td><td>Generate</td><td>B-rep</td><td>Next-token prediction over one stream of tokens</td></tr>
+      <tr><th><a href="cad-papers-brep.html#brepgaussian">BrepGaussian</a></th><td><a href="https://arxiv.org/abs/2602.21105">Feb 2026</a></td><td>Convert</td><td>B-rep</td><td>No training set: fit each object from its photos</td></tr>
+      <tr><th><a href="cad-papers-brep.html#hidigen">HiDiGen</a></th><td><a href="https://arxiv.org/abs/2604.02847">Apr 2026</a></td><td>Generate</td><td>B-rep</td><td>Plans and diffusion steps take turns</td></tr>
+    </tbody>
+  </table>
+  <p>Every paper is explained the same way: the problem, the idea in one line, how it works, the equations, details that are easy to miss, and what is good and what is limited.</p>
+</section>
+
+<section id="timeline" data-title="Timeline">
+  <h2>Timeline</h2>
+  <figure class="equation-figure">
+    <img src="assets/cad-papers/timeline.svg" alt="Timeline from 2024 to 2026 with two lanes: papers that write a recipe and papers that write a B-rep" width="600" height="418">
+    <figcaption>When each paper first appeared. The upper lane has the papers that write a recipe and the lower lane the papers that write a B-rep. The shape of a marker shows the task.</figcaption>
+  </figure>
+  <p>Read along each lane to see how the work moved.</p>
+  <ul>
+    <li><strong>2024.</strong> <a href="cad-papers-brep.html#brepgen">BrepGen</a> shows that a model can write a B-rep directly, with free curved faces. About one in three of its solids leaks.</li>
+    <li><strong>Late 2024 to early 2025.</strong> Language models take over recipe writing. <a href="cad-papers-recipe.html#flexcad">FlexCAD</a> fills in a blank, <a href="cad-papers-recipe.html#cadfusion">CADFusion</a> writes from text, and <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a> edits by a sentence. All three stay inside sketch-and-extrude.</li>
+    <li><strong>2025.</strong> "Try it and get a score" arrives with <a href="cad-papers-recipe.html#cadrille">cadrille</a>: the model runs its own code and is rewarded for overlap with the real object. On the B-rep side, <a href="cad-papers-brep.html#caddreamer">CADDreamer</a> rebuilds a solid from one photo, <a href="cad-papers-brep.html#b-repler">B-repLer</a> edits a finished solid by a sentence, <a href="cad-papers-brep.html#nurbgen">NURBGen</a> writes free curved faces from text, and <a href="cad-papers-brep.html#autobrep">AutoBrep</a> writes a whole solid as one row of tokens.</li>
+    <li><strong>2026.</strong> Recipes grow beyond two moves: <a href="cad-papers-recipe.html#futurecad">FutureCAD</a> has six and learns to point at edges, and <a href="cad-papers-recipe.html#cadena">CADENA</a> has ten and builds one move at a time. On the B-rep side, <a href="cad-papers-brep.html#brepgaussian">BrepGaussian</a> rebuilds a solid from many photos and <a href="cad-papers-brep.html#hidigen">HiDiGen</a> plans the connections before drawing.</li>
+  </ul>
+  <p><strong>Three ideas keep coming back.</strong> Knowing them makes every paper easier to read.</p>
+  <ol>
+    <li><strong>Copy first, then try and get a score.</strong> Copying a correct answer teaches the language. Running the model's own output and scoring the result teaches the shape. The score is an opinion in <a href="cad-papers-recipe.html#cadfusion">CADFusion</a> and a measurement in <a href="cad-papers-recipe.html#cadrille">cadrille</a>, <a href="cad-papers-recipe.html#futurecad">FutureCAD</a>, and <a href="cad-papers-recipe.html#cadena">CADENA</a>.</li>
+    <li><strong>Make the answer first and the question afterwards.</strong> Training pairs are built backwards. <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a> and <a href="cad-papers-brep.html#b-repler">B-repLer</a> make a difference between two parts and then ask a big model to describe it. <a href="cad-papers-recipe.html#flexcad">FlexCAD</a> cuts a piece out of a recipe and asks for it back. <a href="cad-papers-recipe.html#cadrille">cadrille</a> writes a random recipe and then photographs what it builds.</li>
+    <li><strong>Never make an edge twice.</strong> Two faces share one edge. If each face brings its own copy, the copies can disagree and the solid leaks. Every paper in Part 2 has its own answer to this.</li>
+  </ol>
+</section>
+
+<section id="next" data-title="Where to read next">
+  <h2>Where to read next</h2>
+  <table class="learning-table">
+    <thead><tr><th>Part</th><th>What is in it</th></tr></thead>
+    <tbody>
+      <tr><th><a href="cad-papers-recipe.html#chapter-start">Part 1: papers that write a recipe</a></th><td>Six papers: <a href="cad-papers-recipe.html#flexcad">FlexCAD</a>, <a href="cad-papers-recipe.html#cadfusion">CADFusion</a>, <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a>, <a href="cad-papers-recipe.html#cadrille">cadrille</a>, <a href="cad-papers-recipe.html#futurecad">FutureCAD</a>, <a href="cad-papers-recipe.html#cadena">CADENA</a>.</td></tr>
+      <tr><th><a href="cad-papers-brep.html#chapter-start">Part 2: papers that write a B-rep</a></th><td>Seven papers: <a href="cad-papers-brep.html#brepgen">BrepGen</a>, <a href="cad-papers-brep.html#caddreamer">CADDreamer</a>, <a href="cad-papers-brep.html#b-repler">B-repLer</a>, <a href="cad-papers-brep.html#nurbgen">NURBGen</a>, <a href="cad-papers-brep.html#autobrep">AutoBrep</a>, <a href="cad-papers-brep.html#brepgaussian">BrepGaussian</a>, <a href="cad-papers-brep.html#hidigen">HiDiGen</a>.</td></tr>
+      <tr><th><a href="cad-papers-moving.html#chapter-start">Part 3: moving between a recipe and a B-rep</a></th><td>Can a B-rep be edited? Can it be turned back into a recipe? What is still open?</td></tr>
+    </tbody>
+  </table>
+</section>

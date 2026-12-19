@@ -1,0 +1,553 @@
+{
+  "generator": "scripts/draw_cad_papers.py",
+  "note": "Teaching diagrams for the CAD papers page. Pipelines, map and timeline are drawn from scripts/cad_papers.json. Worked examples are computed in the script; kernel facts come from examples.json.",
+  "figures": [
+    {
+      "file": "forms.svg",
+      "title": "The same plate with a hole written as a recipe and as a B-rep, with an arrow each way between them",
+      "width": 600,
+      "height": 272
+    },
+    {
+      "file": "recipe-steps.svg",
+      "title": "The plate recipe in four pictures: a rectangle is sketched, pulled up into a plate, a circle is sketched on top, and the circle is cut through",
+      "width": 600,
+      "height": 236
+    },
+    {
+      "file": "step-file.svg",
+      "title": "How to read a STEP file. Top: one line split into its pieces. Bottom: four lines that point to each other, next to the plate whose hole they describe",
+      "width": 600,
+      "height": 450
+    },
+    {
+      "file": "moves.svg",
+      "title": "Seven small solids. Three can be built with sketch and extrude only: a plate with a hole, an L-shaped bracket, and a block with a round post. Four cannot: a ball, a block with rounded edges, a bent pipe, and a free curved skin",
+      "width": 600,
+      "height": 500
+    },
+    {
+      "file": "moves-named.svg",
+      "title": "Seven moves by name, each with a small solid built with it: extrude, revolve, fillet, chamfer, shell, loft, and sweep. A tag under each move says which of the six recipe papers know it",
+      "width": 600,
+      "height": 410
+    },
+    {
+      "file": "recipe-dense.svg",
+      "title": "The plate with a hole written as dense text. Top: the whole text, two sketches and two extrudes. Middle: the numbers of each sketch drawn on a grid from 0 to 63. Bottom: one extrude line split into its pieces",
+      "width": 600,
+      "height": 763
+    },
+    {
+      "file": "recipe-code.svg",
+      "title": "The plate with a hole written as CadQuery code in three ways. A: plain code, two lines. B: code where a sentence about holes points at the two rims of the hole, which are then rounded. C: one line per round, with a picture of the build after each line",
+      "width": 600,
+      "height": 759
+    },
+    {
+      "file": "pointer-rims.svg",
+      "title": "How a sentence about holes becomes edges. Three pictures of the plate: before the fillet, with the two rims of the hole marked, and after the rims are rounded. Below, the plate cut through the middle before and after",
+      "width": 600,
+      "height": 420
+    },
+    {
+      "file": "map.svg",
+      "title": "A grid that sorts the thirteen papers by what they write, a recipe or a B-rep, and by task: generate, edit, or convert. A last strip shows that a recipe becomes a B-rep automatically, while going back must be guessed",
+      "width": 600,
+      "height": 450
+    },
+    {
+      "file": "timeline.svg",
+      "title": "Timeline from 2024 to 2026 with two lanes: papers that write a recipe and papers that write a B-rep",
+      "width": 600,
+      "height": 418
+    },
+    {
+      "file": "pipeline-flexcad.svg",
+      "title": "FlexCAD pipeline. Two rows. Training: a real recipe has one piece cut out at a random level, the LLM writes the missing piece, and it is compared with the piece that was cut out. Use: you point at a part, it becomes a blank, the LLM fills it several times, and CAD software runs each finished recipe.",
+      "width": 600,
+      "height": 252
+    },
+    {
+      "file": "pipeline-cadfusion.svg",
+      "title": "CADFusion pipeline. Two rows. Stage A: a text prompt goes to the LLM, which writes a recipe that is compared word by word with the dataset recipe. Stage B: the LLM writes five recipes, CAD software renders a picture of each, a frozen judge scores them, and the best and worst form a pair for a DPO update.",
+      "width": 600,
+      "height": 308
+    },
+    {
+      "file": "pipeline-cad-editor.svg",
+      "title": "CAD-Editor pipeline. Two rows. Making training data: a dataset recipe is varied by Hnc-CAD into before and after versions, a vision-language model writes what changed, giving a triple. Editing: the instruction and old recipe go to Locate, which outputs a masked recipe, then Infill outputs the edited recipe.",
+      "width": 600,
+      "height": 386
+    },
+    {
+      "file": "pipeline-cadrille.svg",
+      "title": "cadrille pipeline. Two rows. Stage 1: points, photos or text go to a vision-language model that writes CadQuery code, compared word by word with the answer key. Stage 2: for one hard input the model writes several recipes, each is run, the overlap with the true mesh gives a reward, and the model is updated toward recipes that beat the group.",
+      "width": 600,
+      "height": 312
+    },
+    {
+      "file": "pipeline-futurecad.svg",
+      "title": "FutureCAD pipeline. Text goes to an LLM that writes a CadQuery recipe with word-pointers. The CAD software runs it line by line. At a pointer it pauses, BRepGround reads the sentence and the solid so far and returns the edges that are meant, and the CAD software applies the move and continues to the final solid.",
+      "width": 600,
+      "height": 226
+    },
+    {
+      "file": "pipeline-cadena.svg",
+      "title": "CADENA pipeline. A loop. The target mesh and the current build are drawn together from eight directions. Plain geometry finds the biggest missing spot and gives a hint point. A vision-language model writes one move, the CAD software runs it, and the loop repeats for at most 20 moves. The recipe up to the best overlap is returned.",
+      "width": 600,
+      "height": 303
+    },
+    {
+      "file": "pipeline-brepgen.svg",
+      "title": "BrepGen pipeline. Noise is cleaned by four diffusion models in order: face boxes, face shapes, edge boxes, then edge curves and corner points. Twin edges are merged and a CAD library builds the solid.",
+      "width": 600,
+      "height": 226
+    },
+    {
+      "file": "pipeline-caddreamer.svg",
+      "title": "CADDreamer pipeline. Two rows. Module 1, learned: a photo becomes a normal map, a multi-view diffusion model imagines six views with a normal map and a surface-type map each, the normal maps are fused into a mesh, and the type maps label its patches. Module 2, no learning: fit one exact surface per patch, tidy up angles and gaps, cross neighbors to get edges, giving a B-rep.",
+      "width": 600,
+      "height": 333
+    },
+    {
+      "file": "pipeline-b-repler.svg",
+      "title": "B-repLer pipeline. Two rows. Data factory: a real part has one face deleted in CAD software, which heals the solid, and a vision-language model describes the change in both directions. Model: the face codes, the sentence and a picture are read by frozen readers, a mixer combines them, a writer outputs new face codes one face at a time, and a decoder builds the edited solid.",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "file": "pipeline-nurbgen.svg",
+      "title": "NURBGen pipeline. Two rows. Training data: each face of an ABC part is written as NURBS numbers in a text file, and a vision model writes a caption. Use: a description goes to the LLM, which writes the list of faces, a script builds each face, the CAD library sews them, and a solid comes out if every border found a partner.",
+      "width": 600,
+      "height": 396
+    },
+    {
+      "file": "pipeline-autobrep.svg",
+      "title": "AutoBrep pipeline. A solid is turned into one row of tokens: ten tokens per face, eight tokens plus a tag per edge, ordered in ripples outward from a first face. One transformer writes the row one token at a time. A frozen compressor decodes the tokens into points, surfaces are fitted, and the pieces are sewn into a solid.",
+      "width": 600,
+      "height": 182
+    },
+    {
+      "file": "pipeline-brepgaussian.svg",
+      "title": "BrepGaussian pipeline. Photos get 2D labels from an edge detector and SAM. Flat Gaussian disks are trained with an edge score, then with a face feature. Disk centers become labeled points, one surface is fitted per group, and the surfaces are cut where they cross and sewn into a B-rep.",
+      "width": 600,
+      "height": 228
+    },
+    {
+      "file": "pipeline-hidigen.svg",
+      "title": "HiDiGen pipeline. Six steps in two rounds. Round 1: plan the table of which faces touch, then draw face boxes, then edge curves. Round 2: plan which edges meet at which corners and their order around each face, then draw the face surfaces, then the corner points.",
+      "width": 600,
+      "height": 277
+    },
+    {
+      "file": "brepgen-tree.svg",
+      "title": "Left: two faces share one edge. Right: BrepGen stores that edge as two copies, one under each face, and merges them afterwards",
+      "width": 600,
+      "height": 262
+    },
+    {
+      "file": "cadrille-advantage.svg",
+      "title": "Four programs for one input with their overlap, reward, and advantage, and how hard each one pushes the model",
+      "width": 600,
+      "height": 332
+    },
+    {
+      "file": "fillet-chamfer.svg",
+      "title": "A block seen from the side three times: with a sharp edge, with a rounded fillet, and with a slanted chamfer",
+      "width": 600,
+      "height": 230
+    },
+    {
+      "file": "loft-sweep.svg",
+      "title": "Left: a loft, a skin stretched from a square outline up to a circle. Right: a sweep, a circle dragged along a bent path to make a pipe",
+      "width": 600,
+      "height": 280
+    },
+    {
+      "file": "nurbs-weights.svg",
+      "title": "A curve defined by three control points, drawn for a weak, a medium, and a strong middle point. The medium one is an exact quarter circle",
+      "width": 600,
+      "height": 308
+    },
+    {
+      "file": "nurbs-local.svg",
+      "title": "A smooth curve with twelve control points. One point is moved, and only the stretch of the curve near it changes",
+      "width": 600,
+      "height": 276
+    },
+    {
+      "file": "autobrep-tokens.svg",
+      "title": "How AutoBrep turns a coordinate into a slot number, a face into ten tokens, and an edge into eight tokens plus a tag",
+      "width": 600,
+      "height": 340
+    },
+    {
+      "file": "caddreamer-maps.svg",
+      "title": "A can standing on a plate, shown as a shaded picture, as a normal map, and as a surface-type map with border lines",
+      "width": 600,
+      "height": 248
+    },
+    {
+      "file": "edge-from-faces.svg",
+      "title": "Noisy points on two walls of a corner. One line is fitted to each wall by voting, and the edge is the point where the two lines cross",
+      "width": 600,
+      "height": 338
+    },
+    {
+      "file": "caddreamer-snap.svg",
+      "title": "Three pairs of walls with raw fitted angles of 88, 91.5 and 60 degrees. The first two are made exactly 90 degrees, the third is left alone",
+      "width": 600,
+      "height": 278
+    },
+    {
+      "file": "hidigen-table.svg",
+      "title": "Two tables of how many edges each pair of faces shares, for a cube and for a can",
+      "width": 600,
+      "height": 408
+    },
+    {
+      "file": "linked-vs-typed.svg",
+      "title": "A plate with two holes built from a linked recipe and from a typed recipe. Today both give the same solid. After hole 1 is changed, only the linked recipe keeps the holes equal",
+      "width": 600,
+      "height": 382
+    }
+  ],
+  "parameters": {
+    "forms.svg": {
+      "faces": 7,
+      "planes": 6,
+      "cylinders": 1,
+      "edges": 14,
+      "corners": 8
+    },
+    "recipe-steps.svg": {
+      "calls": [
+        ".rect(60, 40)",
+        ".extrude(10)",
+        ".circle(8)",
+        ".cutThruAll()"
+      ],
+      "notes": [
+        "a flat drawing, no solid yet",
+        "solid: 6 flat faces",
+        "a flat drawing on the top face",
+        "solid: 6 flat + 1 cylinder faces"
+      ]
+    },
+    "step-file.svg": {
+      "numbered_lines": 438,
+      "surface_line": 237,
+      "placement_line": 238,
+      "point_line": 239,
+      "axis_line": 240,
+      "hole_radius": 8.0,
+      "point": [
+        0.0,
+        0.0,
+        -50.0
+      ],
+      "axis_direction": "straight down"
+    },
+    "moves.svg": {
+      "volumes": {
+        "plate": {
+          "picture_mm3": 21981.5,
+          "kernel_mm3": 21989.381
+        },
+        "bracket": {
+          "picture_mm3": 23750.0,
+          "kernel_mm3": 24000.0
+        },
+        "boss": {
+          "picture_mm3": 43072.0,
+          "kernel_mm3": 42671.459
+        },
+        "ball": {
+          "picture_mm3": 44585.8,
+          "kernel_mm3": 44602.238
+        },
+        "rounded": {
+          "picture_mm3": 40157.4,
+          "kernel_mm3": 40089.982
+        },
+        "pipe": {
+          "picture_mm3": 12644.0,
+          "kernel_mm3": 12633.014
+        },
+        "loft": {
+          "picture_mm3": 47269.7,
+          "kernel_mm3": 48812.558
+        }
+      }
+    },
+    "moves-named.svg": {
+      "calls": {
+        "extrude": ".extrude(30)",
+        "revolve": ".revolve(360, \u2026)",
+        "fillet": ".fillet(6)",
+        "chamfer": ".chamfer(6)",
+        "shell": ".shell(-4)",
+        "loft": ".loft()",
+        "sweep": ".sweep(path)"
+      },
+      "known_by": {
+        "extrude": "all six papers",
+        "revolve": "FutureCAD, CADENA",
+        "fillet": "FutureCAD, CADENA",
+        "chamfer": "FutureCAD, CADENA",
+        "shell": "FutureCAD, CADENA",
+        "loft": "CADENA only",
+        "sweep": "CADENA only"
+      },
+      "volumes": {
+        "bracket": {
+          "picture_mm3": 23750.0,
+          "kernel_mm3": 24000.0
+        },
+        "ball": {
+          "picture_mm3": 44585.8,
+          "kernel_mm3": 44602.238
+        },
+        "rounded": {
+          "picture_mm3": 40157.4,
+          "kernel_mm3": 40089.982
+        },
+        "chamfer": {
+          "picture_mm3": 40387.0,
+          "kernel_mm3": 40392.0
+        },
+        "shell": {
+          "picture_mm3": 19866.7,
+          "kernel_mm3": 19680.0
+        },
+        "loft": {
+          "picture_mm3": 47269.7,
+          "kernel_mm3": 48812.558
+        },
+        "pipe": {
+          "picture_mm3": 12644.0,
+          "kernel_mm3": 12633.014
+        }
+      }
+    },
+    "recipe-dense.svg": {
+      "text": "line,5,14 <curve_end> line,57,14 <curve_end> line,57,48 <curve_end> line,5,48 <curve_end> <loop_end> <face_end> <sketch_end> add,31,42,31,31,31,1,0,0,0,1,0,0,0,1,54,31,31 <extrude_end> circle,31,53,31,9,53,31,9,31 <curve_end> <loop_end> <face_end> <sketch_end> cut,31,42,31,31,31,1,0,0,0,1,0,0,0,1,16,31,31 <extrude_end>",
+      "numbers": 50,
+      "end_markers": 13,
+      "read_back_mm": {
+        "length": 59.4286,
+        "width": 38.8571,
+        "thickness": 10.4762,
+        "hole_radius": 7.4497
+      }
+    },
+    "recipe-code.svg": {
+      "plain": [
+        "r = cq.Workplane(\"XY\").rect(60, 40).extrude(10)",
+        "r = r.faces(\">Z\").workplane().circle(8).cutThruAll()"
+      ],
+      "pointer_lines": [
+        "r = cq.Workplane(\"XY\").rect(60, 40).extrude(10)",
+        "r = r.faces(\">Z\").workplane().circle(8).cutThruAll()",
+        "r = r.filletQ(",
+        "      cq.Query(\"All circular holes on the surface.\"),",
+        "      radius=3)"
+      ],
+      "sentence": "All circular holes on the surface.",
+      "edges_picked": 2,
+      "rounded_volume": {
+        "picture_mm3": 21775.7,
+        "kernel_mm3": 21778.95
+      }
+    },
+    "pointer-rims.svg": {
+      "sentence": "All circular holes on the surface.",
+      "edges_picked": 2,
+      "edges_in_solid": 15,
+      "radius": 3.0
+    },
+    "map.svg": {
+      "recipe/generate": [
+        "CADFusion",
+        "FutureCAD"
+      ],
+      "brep/generate": [
+        "BrepGen",
+        "NURBGen",
+        "AutoBrep",
+        "HiDiGen"
+      ],
+      "recipe/edit": [
+        "FlexCAD",
+        "CAD-Editor"
+      ],
+      "brep/edit": [
+        "B-repLer"
+      ],
+      "recipe/reconstruct": [
+        "cadrille",
+        "CADENA"
+      ],
+      "brep/reconstruct": [
+        "CADDreamer",
+        "BrepGaussian"
+      ]
+    },
+    "timeline.svg": {
+      "FlexCAD": "Nov 2024",
+      "CADFusion": "Jan 2025",
+      "CAD-Editor": "Feb 2025",
+      "cadrille": "May 2025",
+      "FutureCAD": "Mar 2026",
+      "CADENA": "Aug 2026",
+      "BrepGen": "Jan 2024",
+      "CADDreamer": "Feb 2025",
+      "B-repLer": "Aug 2025",
+      "NURBGen": "Nov 2025",
+      "AutoBrep": "Dec 2025",
+      "BrepGaussian": "Feb 2026",
+      "HiDiGen": "Apr 2026"
+    },
+    "pipeline-flexcad.svg": {},
+    "pipeline-cadfusion.svg": {},
+    "pipeline-cad-editor.svg": {},
+    "pipeline-cadrille.svg": {},
+    "pipeline-futurecad.svg": {},
+    "pipeline-cadena.svg": {},
+    "pipeline-brepgen.svg": {},
+    "pipeline-caddreamer.svg": {},
+    "pipeline-b-repler.svg": {},
+    "pipeline-nurbgen.svg": {},
+    "pipeline-autobrep.svg": {},
+    "pipeline-brepgaussian.svg": {},
+    "pipeline-hidigen.svg": {},
+    "brepgen-tree.svg": {},
+    "cadrille-advantage.svg": {
+      "iou": [
+        0.9,
+        0.3,
+        0.6,
+        null
+      ],
+      "reward": [
+        9.0,
+        3.0,
+        6.0,
+        -10.0
+      ],
+      "average": 2.0,
+      "advantage": [
+        7.0,
+        1.0,
+        4.0,
+        -12.0
+      ],
+      "used_for_update": [
+        "Program A",
+        "Program D"
+      ]
+    },
+    "fillet-chamfer.svg": {},
+    "loft-sweep.svg": {},
+    "nurbs-weights.svg": {
+      "circle_weight": 0.7071067811865476,
+      "max_distance_error_from_unit_circle": 2.220446049250313e-16
+    },
+    "nurbs-local.svg": {
+      "degree": 3,
+      "control_points": 12,
+      "changed_from_t": 2.025,
+      "changed_to_t": 5.9750000000000005,
+      "unchanged_points": 202
+    },
+    "autobrep-tokens.svg": {
+      "slots": 1024,
+      "example_x": 0.3172,
+      "example_slot": 674,
+      "slot_width": 0.001953125,
+      "face_tokens": 10,
+      "edge_tokens": 8
+    },
+    "caddreamer-maps.svg": {
+      "pixels": [
+        176,
+        150
+      ],
+      "regions_visible": 5,
+      "plane_pixels": 6511,
+      "cylinder_pixels": 2670
+    },
+    "edge-from-faces.svg": {
+      "votes_a": [
+        70,
+        77
+      ],
+      "votes_b": [
+        60,
+        66
+      ],
+      "raw_angle_deg": 86.73
+    },
+    "caddreamer-snap.svg": {
+      "tolerance_deg": 5.0,
+      "raw_deg": [
+        88.0,
+        91.5,
+        60.0
+      ],
+      "after_deg": [
+        90.0,
+        90.0,
+        60.0
+      ]
+    },
+    "hidigen-table.svg": {
+      "cube": {
+        "ones_above_diagonal": 12,
+        "edges": 12
+      },
+      "can": {
+        "ones_above_diagonal": 2,
+        "edges": 2
+      }
+    },
+    "linked-vs-typed.svg": {
+      "before": {
+        "linked": [
+          4.0,
+          4.0
+        ],
+        "typed": [
+          4.0,
+          4.0
+        ]
+      },
+      "after": {
+        "linked": [
+          6.0,
+          6.0
+        ],
+        "typed": [
+          6.0,
+          4.0
+        ]
+      },
+      "same_solid_before": true
+    }
+  },
+  "triplet_example": [
+    {
+      "d_same": 0.2,
+      "d_other": 0.9,
+      "margin": 0.5,
+      "loss": 0.0
+    },
+    {
+      "d_same": 0.2,
+      "d_other": 0.4,
+      "margin": 0.5,
+      "loss": 0.3
+    }
+  ]
+}

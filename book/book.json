@@ -62,9 +62,36 @@
       "title": "Papers",
       "source": "chapters/cad-papers.html",
       "output": "cad-papers.html",
-      "description": "Notes on the CAD papers we read, one paper at a time.",
+      "description": "An overview of thirteen recent papers that generate, edit, or rebuild CAD parts: the two forms a part can be written in, a map of the papers, and a timeline.",
       "group": "3d-generation",
       "parent": "cad.html"
+    },
+    {
+      "number": "2.4.B.1",
+      "title": "Part 1: recipe papers",
+      "source": "chapters/cad-papers-recipe.html",
+      "output": "cad-papers-recipe.html",
+      "description": "Six papers whose model writes a recipe: FlexCAD, CADFusion, CAD-Editor, cadrille, FutureCAD, and CADENA.",
+      "group": "3d-generation",
+      "parent": "cad-papers.html"
+    },
+    {
+      "number": "2.4.B.2",
+      "title": "Part 2: B-rep papers",
+      "source": "chapters/cad-papers-brep.html",
+      "output": "cad-papers-brep.html",
+      "description": "Seven papers whose model writes the finished solid: BrepGen, CADDreamer, B-repLer, NURBGen, AutoBrep, BrepGaussian, and HiDiGen.",
+      "group": "3d-generation",
+      "parent": "cad-papers.html"
+    },
+    {
+      "number": "2.4.B.3",
+      "title": "Part 3: between the two",
+      "source": "chapters/cad-papers-moving.html",
+      "output": "cad-papers-moving.html",
+      "description": "How a CAD part moves between a recipe and a B-rep, how a B-rep can be edited, and what is still open.",
+      "group": "3d-generation",
+      "parent": "cad-papers.html"
     },
     {
       "number": "2.4.C",

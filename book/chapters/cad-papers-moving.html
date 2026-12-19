@@ -1,0 +1,93 @@
+<header class="chapter-header" id="chapter-start">
+  <h1><span class="chapter-number">2.4.B.3</span> Part 3: moving between a recipe and a B-rep</h1>
+  <p class="lead">Parts 1 and 2 can leave a wrong impression: that a part is either a recipe that can be edited or a B-rep that cannot, and that the two never meet. This part corrects that. It answers three questions. Can a recipe become a B-rep? Can a B-rep become a recipe? Can a B-rep be edited?</p>
+</header>
+
+<section id="recipe-to-brep" data-title="From a recipe to a B-rep: automatic">
+  <h2>From a recipe to a B-rep: automatic</h2>
+  <p>Run the recipe. The CAD kernel builds the faces, edges, and corners, and there is exactly one answer. This is why every paper in Part 1 also ends with a B-rep.</p>
+</section>
+
+<section id="brep-to-recipe" data-title="From a B-rep to a recipe: possible, but a guess">
+  <h2>From a B-rep to a recipe: possible, but a guess</h2>
+  <p>A finished solid does not record which steps made it. <strong>Many different recipes build exactly the same solid</strong>, so going back is a choice among many answers. Models can make that choice: <a href="cad-papers-recipe.html#cadrille">cadrille</a> and <a href="cad-papers-recipe.html#cadena">CADENA</a> start from a shape and write a recipe for it. The catch is in which recipe they pick. Their reward only checks that the result overlaps the target shape.</p>
+  <p>Take the plate with a hole again. One recipe makes a plate and cuts one circle out. Another stacks 40 thin slices, each one a ring shape. Built in a CAD kernel, both have the same volume, 21,989.381 mm³, and they overlap completely. An overlap reward gives both the same score. But "make the hole bigger" means changing one number in the first recipe and 40 numbers in the second. A recovered recipe can match the shape and still be a poor one to edit.</p>
+</section>
+
+<section id="editing-a-brep" data-title="Can a B-rep be edited? Yes, in three ways">
+  <h2>Can a B-rep be edited? Yes, in three ways</h2>
+  <table class="learning-table">
+    <thead><tr><th>Way</th><th>How it works</th><th>Easy or hard</th><th>Needs a recipe?</th></tr></thead>
+    <tbody>
+      <tr><th>1. Edit the recipe</th><td>Change a number in a step ("radius 8 → 12") and rebuild.</td><td>Easy and exact.</td><td>Yes</td></tr>
+      <tr><th>2. Edit the faces directly</th><td>Grab a face and move it, delete it, or add new ones. The neighbors must be re-fitted so that everything still closes.</td><td>Harder. Many faces must change together.</td><td>No</td></tr>
+      <tr><th>3. Recover the adjustable numbers first, then edit</th><td>Look at the finished solid, work out its recipe or its key dimensions, then edit those.</td><td>Depends on how well the recovery works.</td><td>No. It creates one.</td></tr>
+    </tbody>
+  </table>
+  <p>Way 2 is not exotic. Normal CAD software has it: you can push or pull a face, or delete a face and let the CAD software heal the hole. That "delete a face" button is exactly what <a href="cad-papers-brep.html#b-repler">B-repLer</a> used to build its training data.</p>
+  <table class="learning-table">
+    <thead><tr><th>Paper</th><th>Which way</th><th>What you give it</th></tr></thead>
+    <tbody>
+      <tr><th><a href="cad-papers-recipe.html#flexcad">FlexCAD</a></th><td>1, the recipe</td><td>A recipe, and "this part here".</td></tr>
+      <tr><th><a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a></th><td>1, the recipe</td><td>A recipe and a sentence.</td></tr>
+      <tr><th><a href="cad-papers-brep.html#b-repler">B-repLer</a></th><td>2, the faces</td><td>A finished solid and a sentence.</td></tr>
+      <tr><th><a href="cad-papers-brep.html#autobrep">AutoBrep</a></th><td>2, the faces</td><td>Some faces to keep. It generates the rest.</td></tr>
+      <tr><th><a href="cad-papers-recipe.html#cadrille">cadrille</a>, <a href="cad-papers-recipe.html#cadena">CADENA</a></th><td>3, recover a recipe</td><td>A shape. Out comes a recipe you can then edit.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="links" data-title="What a solid cannot show: links between numbers">
+  <h2>What a solid cannot show: links between numbers</h2>
+  <p>There is a second thing a recipe can hold that a solid cannot: <strong>links</strong>. Picture a plate with two holes. A designer wants the holes to stay equal, so the recipe says "hole 2 has the same radius as hole 1". Another recipe simply types the number twice.</p>
+  <figure class="equation-figure">
+    <img src="assets/cad-papers/linked-vs-typed.svg" alt="A plate with two holes built from a linked recipe and from a typed recipe. Today both give the same solid. After hole 1 is changed, only the linked recipe keeps the holes equal" width="600" height="382">
+    <figcaption>Two recipes for one plate, both built in a CAD kernel. Today they give the same solid. After one number changes, they do not.</figcaption>
+  </figure>
+  <p>Today the two recipes build the same solid. Nothing in that solid shows which recipe was used, because the link cannot be seen in the faces. The difference only appears when a number changes. This is what designers call <em>design intent</em>.</p>
+  <p>Links are also how exact edits are guaranteed. A sketch can store rules such as "these two lines are parallel", "these two holes are equal", or "this circle shares its center with that one". When you change a number, a constraint solver moves everything else so that the rules stay true. <strong>The guarantee comes from the solver, not from a model being careful.</strong> A face editor such as <a href="cad-papers-brep.html#b-repler">B-repLer</a> has no solver behind it. On the B-rep side the closest thing in these notes is <a href="cad-papers-brep.html#caddreamer">CADDreamer</a>'s tidy-up step, which nudges surfaces until they are exactly parallel or square.</p>
+</section>
+
+<section id="learning-links" data-title="Can a converter learn the links?">
+  <h2>Can a converter learn the links?</h2>
+  <p>It is not impossible. It is a learned guess, the kind an engineer makes. Show an engineer a plate with two holes of radius 4, placed evenly left and right, and they will say "those are meant to match" at once. The plate does not say so. They have seen thousands of designs, and in almost all of them equal holes placed like that were linked. A model can learn the same habit. It needs two things.</p>
+  <ul>
+    <li><strong>Training recipes that contain the links.</strong> A converter learns to write whatever its training answers look like. If the training recipes are plain numbers, it writes plain numbers. Most public recipe datasets were stripped down to numbers, and the script-made ones, with random boxes and holes, never had a designer's intent in the first place.</li>
+    <li><strong>A reward that checks behavior, not only today's shape.</strong> "How much does your shape overlap the target?" gives the linked and the typed recipe the same score. A better test is to change a number and see whether the result is still a sensible version of the part.</li>
+  </ul>
+  <table class="learning-table">
+    <thead><tr><th>Test</th><th>Linked recipe</th><th>Typed recipe</th></tr></thead>
+    <tbody>
+      <tr><th>Does it match the target shape today?</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th>Change hole 1 to 6. Is the result still a sensible version of this part?</th><td>Yes. Both holes are 6.</td><td>No. The holes no longer match.</td></tr>
+    </tbody>
+  </table>
+  <p>Score the second row and the model finally has a reason to write the link. This has been done for flat sketches. An Autodesk paper from 2025 trains a model to write the rules of a sketch and uses feedback from the constraint solver, and <a href="cad.html#concad">ConCAD</a>, in the CAD chapter, is a constraint-aware image-to-CAD method. For whole 3D parts recovered from a finished solid there are only small first steps.</p>
+  <table class="learning-table">
+    <thead><tr><th>Why it is still hard</th><th>In simple words</th></tr></thead>
+    <tbody>
+      <tr><th>It is always a guess</th><td>Two holes of radius 4 are usually linked, not always. Sometimes they are equal by chance. The model can be good, never certain.</td></tr>
+      <tr><th>Little training data</th><td>Recipes with the designer's rules kept are rare in public, and they mostly cover flat sketches.</td></tr>
+      <tr><th>Hard to grade</th><td>"Is this the right rule?" has no single answer. Two engineers may link things differently.</td></tr>
+      <tr><th>3D links are richer</th><td>In a sketch the rules are simple: parallel, equal, centered. Across a 3D part there are far more kinds: "this hole sits on the middle of that face", "this pocket is as deep as that wall is thick".</td></tr>
+    </tbody>
+  </table>
+  <p>So the answer is never 100% sure, because the solid does not contain it. A person can then confirm or correct the guess.</p>
+</section>
+
+<section id="open" data-title="What is still open">
+  <h2>What is still open</h2>
+  <p>This table is a reading of the papers up to late 2026. "Not found" means not found in what was read for these notes.</p>
+  <table class="learning-table">
+    <thead><tr><th>What you might want</th><th>On a recipe</th><th>On a finished solid with no recipe</th></tr></thead>
+    <tbody>
+      <tr><th>Add or remove a feature by text</th><td>Yes: <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a>.</td><td>Yes: <a href="cad-papers-brep.html#b-repler">B-repLer</a>, also on curved parts.</td></tr>
+      <tr><th>Resize or move a feature by text ("make this hole 2 mm wider")</th><td>Yes, in several 2026 papers that these notes do not cover: <a href="https://arxiv.org/abs/2604.19773">PR-CAD</a>, <a href="https://arxiv.org/abs/2606.20607">LLM4CAD-Editor</a>, and <a href="https://cvpr.thecvf.com/virtual/2026/poster/36796">CAD-Refiner</a>.</td><td>Not found. <a href="cad-papers-brep.html#b-repler">B-repLer</a>'s training data has only add and remove.</td></tr>
+      <tr><th>Edit a curved solid and get a clean recipe back</th><td>Does not apply.</td><td>Not found as one system. The two halves exist separately: <a href="cad-papers-brep.html#b-repler">B-repLer</a> edits the faces, and <a href="cad-papers-recipe.html#cadena">CADENA</a> writes a recipe for a shape.</td></tr>
+      <tr><th>Edits with exact guarantees (stays symmetric, stays square)</th><td>Yes, through constraints and a solver. This is an active area.</td><td>Not found for face editors, which have no solver.</td></tr>
+      <tr><th>Recover the links, not only the shape</th><td>Does not apply.</td><td>Done for flat sketches. Only first steps for whole 3D parts.</td></tr>
+    </tbody>
+  </table>
+  <p>Put together: recipes are the easy form to edit and the hard form to generate richly, and B-reps are the reverse. The papers in these notes close that gap from both sides. <a href="cad-papers-recipe.html#futurecad">FutureCAD</a> and <a href="cad-papers-recipe.html#cadena">CADENA</a> give recipes more moves. <a href="cad-papers-brep.html#b-repler">B-repLer</a> and <a href="cad-papers-brep.html#autobrep">AutoBrep</a> make faces editable. What none of them has yet is a rich, curved part that also comes with a clean recipe and its links.</p>
+</section>
+

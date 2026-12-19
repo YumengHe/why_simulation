@@ -1,0 +1,875 @@
+{
+ "note": "One entry per paper on the CAD papers page: where it sits on the map and timeline, and its pipeline figure. Dates are the first arXiv posting (year-month).",
+ "tasks": {
+  "generate": "Generate",
+  "edit": "Edit",
+  "reconstruct": "Convert"
+ },
+ "forms": {
+  "recipe": "Writes a recipe",
+  "brep": "Writes a B-rep"
+ },
+ "papers": [
+  {
+   "id": "flexcad",
+   "name": "FlexCAD",
+   "tagline": "point at any part, and the model redraws just that part",
+   "form": "recipe",
+   "task": "edit",
+   "input": "a recipe + \"this part here\"",
+   "output": "recipe with that part redrawn",
+   "pipeline": {
+    "alt": "Two rows. Training: a real recipe has one piece cut out at a random level, the LLM writes the missing piece, and it is compared with the piece that was cut out. Use: you point at a part, it becomes a blank, the LLM fills it several times, and CAD software runs each finished recipe.",
+    "caption": "Training cuts a piece out of a recipe and asks the LLM to put it back. In use, you choose the piece.",
+    "rows": [
+     {
+      "title": "Training: fill in the blank",
+      "stages": [
+       {
+        "label": "Real recipe",
+        "sub": "as plain text",
+        "role": "input"
+       },
+       {
+        "label": "Cut out one piece",
+        "sub": "any of 6 levels",
+        "role": "data"
+       },
+       {
+        "label": "LLM",
+        "sub": "Llama-3, LoRA",
+        "role": "model"
+       },
+       {
+        "label": "Compare",
+        "sub": "with the cut-out piece",
+        "role": "check"
+       }
+      ]
+     },
+     {
+      "title": "Use: point, then pick",
+      "stages": [
+       {
+        "label": "Recipe + a pointed part",
+        "role": "input"
+       },
+       {
+        "label": "Blank that part",
+        "role": "data"
+       },
+       {
+        "label": "LLM",
+        "sub": "fills it several times",
+        "role": "model"
+       },
+       {
+        "label": "Several variations",
+        "sub": "you pick one",
+        "role": "output"
+       }
+      ]
+     }
+    ]
+   },
+   "arxiv": "2024-11",
+   "arxiv_id": "2411.05823",
+   "venue": "ICLR 2025",
+   "learns": "Fill in a blank cut out of a recipe"
+  },
+  {
+   "id": "cadfusion",
+   "name": "CADFusion",
+   "tagline": "let the model look at what it drew",
+   "form": "recipe",
+   "task": "generate",
+   "input": "text",
+   "output": "sketch-and-extrude recipe",
+   "pipeline": {
+    "alt": "Two rows. Stage A: a text prompt goes to the LLM, which writes a recipe that is compared word by word with the dataset recipe. Stage B: the LLM writes five recipes, CAD software renders a picture of each, a frozen judge scores them, and the best and worst form a pair for a DPO update.",
+    "caption": "Two stages take turns. Stage A copies the dataset recipe. Stage B lets a frozen judge look at pictures of the results.",
+    "rows": [
+     {
+      "title": "Stage A: copy",
+      "stages": [
+       {
+        "label": "Text prompt",
+        "role": "input"
+       },
+       {
+        "label": "LLM",
+        "sub": "trained with LoRA",
+        "role": "model"
+       },
+       {
+        "label": "Recipe",
+        "sub": "one word at a time",
+        "role": "data"
+       },
+       {
+        "label": "Compare",
+        "sub": "with the dataset recipe",
+        "role": "check"
+       }
+      ]
+     },
+     {
+      "title": "Stage B: taste (5 rounds, each followed by a short Stage A)",
+      "stages": [
+       {
+        "label": "Text prompt",
+        "role": "input"
+       },
+       {
+        "label": "LLM",
+        "sub": "writes 5 recipes",
+        "role": "model"
+       },
+       {
+        "label": "CAD software",
+        "sub": "a picture of each",
+        "role": "data"
+       },
+       {
+        "label": "Frozen judge",
+        "sub": "scores each picture",
+        "role": "check"
+       },
+       {
+        "label": "Best vs worst",
+        "sub": "DPO update of the LLM",
+        "role": "output"
+       }
+      ]
+     }
+    ]
+   },
+   "arxiv": "2025-01",
+   "arxiv_id": "2501.19054",
+   "venue": "ICML 2025",
+   "learns": "Copy, plus a judge's opinion of the picture"
+  },
+  {
+   "id": "cad-editor",
+   "name": "CAD-Editor",
+   "tagline": "change a CAD part by telling it what to change",
+   "form": "recipe",
+   "task": "edit",
+   "input": "a recipe + a sentence",
+   "output": "edited recipe",
+   "pipeline": {
+    "alt": "Two rows. Making training data: a dataset recipe is varied by Hnc-CAD into before and after versions, a vision-language model writes what changed, giving a triple. Editing: the instruction and old recipe go to Locate, which outputs a masked recipe, then Infill outputs the edited recipe.",
+    "caption": "Top: training triples are made automatically. Bottom: editing is split into Locate and Infill.",
+    "rows": [
+     {
+      "title": "Part A: making training data",
+      "stages": [
+       {
+        "label": "Dataset recipe",
+        "role": "input"
+       },
+       {
+        "label": "Hnc-CAD",
+        "sub": "writes variations",
+        "role": "model"
+       },
+       {
+        "label": "Before / after",
+        "sub": "two versions of one part",
+        "role": "data"
+       },
+       {
+        "label": "Vision-language model",
+        "sub": "\"what changed?\"",
+        "role": "model"
+       },
+       {
+        "label": "Triple",
+        "sub": "before, instruction, after",
+        "role": "output"
+       }
+      ]
+     },
+     {
+      "title": "Part B: editing",
+      "stages": [
+       {
+        "label": "Instruction + old recipe",
+        "role": "input"
+       },
+       {
+        "label": "1. Locate",
+        "sub": "copy, leave a <mask>",
+        "role": "model"
+       },
+       {
+        "label": "Masked recipe",
+        "role": "data"
+       },
+       {
+        "label": "2. Infill",
+        "sub": "fill the blank",
+        "role": "model"
+       },
+       {
+        "label": "Edited recipe",
+        "role": "output"
+       }
+      ]
+     }
+    ]
+   },
+   "arxiv": "2025-02",
+   "arxiv_id": "2502.03997",
+   "venue": "ICML 2025",
+   "learns": "Copy, in two steps: find, then fill"
+  },
+  {
+   "id": "cadrille",
+   "name": "cadrille",
+   "tagline": "turn a scan, photos, or text into CAD code, and learn by trying",
+   "form": "recipe",
+   "task": "reconstruct",
+   "input": "points, photos, or text",
+   "output": "a recipe, written as CadQuery Python code",
+   "pipeline": {
+    "alt": "Two rows. Stage 1: points, photos or text go to a vision-language model that writes CadQuery code, compared word by word with the answer key. Stage 2: for one hard input the model writes several recipes, each is run, the overlap with the true mesh gives a reward, and the model is updated toward recipes that beat the group.",
+    "caption": "Stage 1 copies an answer key. Stage 2 runs the model's own recipes and rewards overlap with the true shape.",
+    "rows": [
+     {
+      "title": "Stage 1: copy",
+      "stages": [
+       {
+        "label": "Points, photos, or text",
+        "role": "input"
+       },
+       {
+        "label": "Vision-language model",
+        "sub": "Qwen2-VL, 2B",
+        "role": "model"
+       },
+       {
+        "label": "CadQuery code",
+        "sub": "one word at a time",
+        "role": "data"
+       },
+       {
+        "label": "Compare",
+        "sub": "with the answer key",
+        "role": "check"
+       }
+      ]
+     },
+     {
+      "title": "Stage 2: try and get a score (hard inputs only)",
+      "stages": [
+       {
+        "label": "A scan or photos",
+        "role": "input"
+       },
+       {
+        "label": "Model",
+        "sub": "writes several recipes",
+        "role": "model"
+       },
+       {
+        "label": "Run each recipe",
+        "sub": "CAD kernel",
+        "role": "data"
+       },
+       {
+        "label": "Reward",
+        "sub": "overlap with the true mesh",
+        "role": "check"
+       },
+       {
+        "label": "PPO update",
+        "sub": "toward the better recipes",
+        "role": "output"
+       }
+      ]
+     }
+    ]
+   },
+   "arxiv": "2025-05",
+   "arxiv_id": "2505.22914",
+   "venue": "ICLR 2026",
+   "learns": "Copy, then try and measure overlap"
+  },
+  {
+   "id": "futurecad",
+   "name": "FutureCAD",
+   "tagline": "a recipe that can say \"round those edges\"",
+   "form": "recipe",
+   "task": "generate",
+   "input": "text",
+   "output": "a recipe, written as CadQuery code with six kinds of move",
+   "pipeline": {
+    "alt": "Text goes to an LLM that writes a CadQuery recipe with word-pointers. The CAD software runs it line by line. At a pointer it pauses, BRepGround reads the sentence and the solid so far and returns the edges that are meant, and the CAD software applies the move and continues to the final solid.",
+    "caption": "The LLM points with a sentence. BRepGround looks at the half-built solid and finds the edges the sentence means.",
+    "stages": [
+     {
+      "label": "Text",
+      "role": "input"
+     },
+     {
+      "label": "LLM",
+      "sub": "writes the whole recipe",
+      "role": "model"
+     },
+     {
+      "label": "CAD software",
+      "sub": "runs it line by line",
+      "role": "data"
+     },
+     {
+      "label": "Pause at a pointer",
+      "sub": "\"all circular holes…\"",
+      "role": "check"
+     },
+     {
+      "label": "BRepGround",
+      "sub": "sentence + solid so far → edges",
+      "role": "model"
+     },
+     {
+      "label": "Apply the move",
+      "sub": "fillet those edges",
+      "role": "data"
+     },
+     {
+      "label": "Solid + recipe",
+      "role": "output"
+     }
+    ]
+   },
+   "arxiv": "2026-03",
+   "arxiv_id": "2603.11831",
+   "venue": "ICML 2026",
+   "learns": "Copy, then try and measure; a second network finds the edges"
+  },
+  {
+   "id": "cadena",
+   "name": "CADENA",
+   "tagline": "rebuild a part one move at a time, looking after every move",
+   "form": "recipe",
+   "task": "reconstruct",
+   "input": "a mesh of the part",
+   "output": "a recipe, written as CadQuery code with ten kinds of move",
+   "pipeline": {
+    "alt": "A loop. The target mesh and the current build are drawn together from eight directions. Plain geometry finds the biggest missing spot and gives a hint point. A vision-language model writes one move, the CAD software runs it, and the loop repeats for at most 20 moves. The recipe up to the best overlap is returned.",
+    "caption": "One move per round. The picture of the current build is the model's only memory.",
+    "rows": [
+     {
+      "title": "The whole run",
+      "stages": [
+       {
+        "label": "Target mesh",
+        "role": "input"
+       },
+       {
+        "label": "The loop below",
+        "sub": "at most 20 rounds",
+        "role": "model"
+       },
+       {
+        "label": "Keep the best moment",
+        "sub": "where overlap was highest",
+        "role": "check"
+       },
+       {
+        "label": "CadQuery recipe",
+        "role": "output"
+       }
+      ]
+     },
+     {
+      "title": "One round of the loop",
+      "stages": [
+       {
+        "label": "Picture",
+        "sub": "target green, build red, 8 views",
+        "role": "data"
+       },
+       {
+        "label": "Hint point",
+        "sub": "biggest missing spot",
+        "role": "check"
+       },
+       {
+        "label": "Vision-language model",
+        "sub": "writes ONE move",
+        "role": "model"
+       },
+       {
+        "label": "CAD software",
+        "sub": "runs it, the build grows",
+        "role": "data"
+       }
+      ],
+      "feedback": {
+       "from": 3,
+       "to": 0,
+       "label": "next round"
+      }
+     }
+    ]
+   },
+   "arxiv": "2026-08",
+   "arxiv_id": "2608.00799",
+   "venue": "",
+   "learns": "Copy, then try, one move at a time"
+  },
+  {
+   "id": "brepgen",
+   "name": "BrepGen",
+   "tagline": "diffusion that outputs a B-rep directly",
+   "form": "brep",
+   "task": "generate",
+   "input": "nothing (or a class label)",
+   "output": "B-rep solid",
+   "pipeline": {
+    "alt": "Noise is cleaned by four diffusion models in order: face boxes, face shapes, edge boxes, then edge curves and corner points. Twin edges are merged and a CAD library builds the solid.",
+    "caption": "Four diffusion models run in order, then twin edges are merged into one.",
+    "stages": [
+     {
+      "label": "Noise",
+      "sub": "random numbers",
+      "role": "input"
+     },
+     {
+      "label": "1. Face boxes",
+      "sub": "where each face goes",
+      "role": "model"
+     },
+     {
+      "label": "2. Face shapes",
+      "sub": "a short code per face",
+      "role": "model"
+     },
+     {
+      "label": "3. Edge boxes",
+      "sub": "borders of each face",
+      "role": "model"
+     },
+     {
+      "label": "4. Edge curves + corners",
+      "sub": "a code per edge, 3D points",
+      "role": "model"
+     },
+     {
+      "label": "Merge twins",
+      "sub": "same box, same points → one edge",
+      "role": "check"
+     },
+     {
+      "label": "B-rep solid",
+      "sub": "CAD library fits the surfaces",
+      "role": "output"
+     }
+    ]
+   },
+   "arxiv": "2024-01",
+   "arxiv_id": "2401.15563",
+   "venue": "SIGGRAPH 2024",
+   "learns": "Diffusion: guess the noise, four models in a row"
+  },
+  {
+   "id": "caddreamer",
+   "name": "CADDreamer",
+   "tagline": "one photo in, a B-rep out",
+   "form": "brep",
+   "task": "reconstruct",
+   "input": "one photo",
+   "output": "B-rep solid",
+   "pipeline": {
+    "alt": "Two rows. Module 1, learned: a photo becomes a normal map, a multi-view diffusion model imagines six views with a normal map and a surface-type map each, the normal maps are fused into a mesh, and the type maps label its patches. Module 2, no learning: fit one exact surface per patch, tidy up angles and gaps, cross neighbors to get edges, giving a B-rep.",
+    "caption": "A diffusion model imagines the hidden sides. Classic geometry turns the labeled mesh into exact CAD.",
+    "rows": [
+     {
+      "title": "Module 1: imagine the other sides (learned)",
+      "stages": [
+       {
+        "label": "One photo",
+        "role": "input"
+       },
+       {
+        "label": "Normal map",
+        "sub": "ready-made tool",
+        "role": "data"
+       },
+       {
+        "label": "Multi-view diffusion",
+        "sub": "six views, two maps each",
+        "role": "model"
+       },
+       {
+        "label": "Mesh",
+        "sub": "fused from six normal maps",
+        "role": "data"
+       },
+       {
+        "label": "Labeled patches",
+        "sub": "from six type maps",
+        "role": "data"
+       }
+      ]
+     },
+     {
+      "title": "Module 2: exact CAD (no learning)",
+      "stages": [
+       {
+        "label": "Fit",
+        "sub": "one exact surface per patch",
+        "role": "check"
+       },
+       {
+        "label": "Tidy up",
+        "sub": "exact angles, no gaps",
+        "role": "check"
+       },
+       {
+        "label": "Intersect and trim",
+        "sub": "edges = crossing lines",
+        "role": "check"
+       },
+       {
+        "label": "B-rep solid",
+        "role": "output"
+       }
+      ]
+     }
+    ],
+    "link_rows": true
+   },
+   "arxiv": "2025-02",
+   "arxiv_id": "2502.20732",
+   "venue": "CVPR 2025",
+   "learns": "Diffusion imagines six views, then geometry fits exact surfaces"
+  },
+  {
+   "id": "b-repler",
+   "name": "B-repLer",
+   "tagline": "edit a finished part with a sentence, no recipe needed",
+   "form": "brep",
+   "task": "edit",
+   "input": "a finished solid + a sentence (+ a picture)",
+   "output": "edited B-rep solid",
+   "pipeline": {
+    "alt": "Two rows. Data factory: a real part has one face deleted in CAD software, which heals the solid, and a vision-language model describes the change in both directions. Model: the face codes, the sentence and a picture are read by frozen readers, a mixer combines them, a writer outputs new face codes one face at a time, and a decoder builds the edited solid.",
+    "caption": "Top: training pairs come from deleting one face. Bottom: the part is rewritten as a new list of face codes.",
+    "rows": [
+     {
+      "title": "Part A: data factory",
+      "stages": [
+       {
+        "label": "Real part (ABC)",
+        "role": "input"
+       },
+       {
+        "label": "Delete one face",
+        "sub": "CAD software heals it",
+        "role": "data"
+       },
+       {
+        "label": "Before / after",
+        "sub": "two pictures",
+        "role": "data"
+       },
+       {
+        "label": "Vision-language model",
+        "sub": "\"remove the hole\"",
+        "role": "model"
+       },
+       {
+        "label": "240k edits",
+        "sub": "add or remove",
+        "role": "output"
+       }
+      ]
+     },
+     {
+      "title": "Part B: the model",
+      "stages": [
+       {
+        "label": "Faces + sentence + picture",
+        "sub": "three frozen readers",
+        "role": "input"
+       },
+       {
+        "label": "Mixer",
+        "sub": "trained",
+        "role": "model"
+       },
+       {
+        "label": "Writer",
+        "sub": "one face code at a time",
+        "role": "model"
+       },
+       {
+        "label": "Decoder",
+        "sub": "faces, then edges",
+        "role": "data"
+       },
+       {
+        "label": "Edited solid",
+        "role": "output"
+       }
+      ]
+     }
+    ]
+   },
+   "arxiv": "2025-08",
+   "arxiv_id": "2508.10201",
+   "venue": "",
+   "learns": "Rewrite the list of face codes, guided by a sentence"
+  },
+  {
+   "id": "nurbgen",
+   "name": "NURBGen",
+   "tagline": "text to free curved surfaces",
+   "form": "brep",
+   "task": "generate",
+   "input": "text",
+   "output": "a list of NURBS faces",
+   "pipeline": {
+    "alt": "Two rows. Training data: each face of an ABC part is written as NURBS numbers in a text file, and a vision model writes a caption. Use: a description goes to the LLM, which writes the list of faces, a script builds each face, the CAD library sews them, and a solid comes out if every border found a partner.",
+    "caption": "The LLM writes each face as a grid of control points. The CAD library sews the faces together afterwards.",
+    "rows": [
+     {
+      "title": "Making the training data",
+      "stages": [
+       {
+        "label": "ABC part",
+        "sub": "finished solid, no recipe",
+        "role": "input"
+       },
+       {
+        "label": "CAD library",
+        "sub": "NURBS numbers per face",
+        "role": "data"
+       },
+       {
+        "label": "Text file of faces",
+        "sub": "JSON",
+        "role": "data"
+       },
+       {
+        "label": "Vision model",
+        "sub": "writes the caption",
+        "role": "model"
+       },
+       {
+        "label": "Caption + faces",
+        "sub": "about 300k pairs",
+        "role": "output"
+       }
+      ]
+     },
+     {
+      "title": "Use",
+      "stages": [
+       {
+        "label": "Text",
+        "role": "input"
+       },
+       {
+        "label": "LLM",
+        "sub": "Qwen3, LoRA",
+        "role": "model"
+       },
+       {
+        "label": "List of faces",
+        "sub": "control points, weights, knots",
+        "role": "data"
+       },
+       {
+        "label": "Build and sew",
+        "sub": "CAD library, tolerance",
+        "role": "check"
+       },
+       {
+        "label": "B-rep solid",
+        "sub": "if every border has a partner",
+        "role": "output"
+       }
+      ]
+     }
+    ]
+   },
+   "arxiv": "2025-11",
+   "arxiv_id": "2511.06194",
+   "venue": "AAAI 2026",
+   "learns": "Copy: caption in, control points out"
+  },
+  {
+   "id": "autobrep",
+   "name": "AutoBrep",
+   "tagline": "write a whole B-rep the way an LLM writes a sentence",
+   "form": "brep",
+   "task": "generate",
+   "input": "nothing, or a few faces to keep",
+   "output": "B-rep solid",
+   "pipeline": {
+    "alt": "A solid is turned into one row of tokens: ten tokens per face, eight tokens plus a tag per edge, ordered in ripples outward from a first face. One transformer writes the row one token at a time. A frozen compressor decodes the tokens into points, surfaces are fitted, and the pieces are sewn into a solid.",
+    "caption": "One transformer writes faces, edges, and connections as a single row of tokens.",
+    "stages": [
+     {
+      "label": "Start",
+      "sub": "empty, or faces you give",
+      "role": "input"
+     },
+     {
+      "label": "One transformer",
+      "sub": "next token, again and again",
+      "role": "model"
+     },
+     {
+      "label": "Row of tokens",
+      "sub": "faces, edges, tags",
+      "role": "data"
+     },
+     {
+      "label": "Decode",
+      "sub": "frozen compressor → points",
+      "role": "data"
+     },
+     {
+      "label": "Fit and sew",
+      "sub": "tags say who shares an edge",
+      "role": "check"
+     },
+     {
+      "label": "B-rep solid",
+      "role": "output"
+     }
+    ]
+   },
+   "arxiv": "2025-12",
+   "arxiv_id": "2512.03018",
+   "venue": "SIGGRAPH Asia 2025",
+   "learns": "Next-token prediction over one stream of tokens"
+  },
+  {
+   "id": "brepgaussian",
+   "name": "BrepGaussian",
+   "tagline": "from photos to a CAD solid, using Gaussian splats",
+   "form": "brep",
+   "task": "reconstruct",
+   "input": "many photos of one object",
+   "output": "B-rep solid",
+   "pipeline": {
+    "alt": "Photos get 2D labels from an edge detector and SAM. Flat Gaussian disks are trained with an edge score, then with a face feature. Disk centers become labeled points, one surface is fitted per group, and the surfaces are cut where they cross and sewn into a B-rep.",
+    "caption": "Fitted fresh for each object. The edges are computed where fitted surfaces cross.",
+    "stages": [
+     {
+      "label": "Photos",
+      "sub": "about 50 views",
+      "role": "input"
+     },
+     {
+      "label": "0. 2D labels",
+      "sub": "edge detector + SAM",
+      "role": "check"
+     },
+     {
+      "label": "1. Flat disks",
+      "sub": "color + edge score",
+      "role": "model"
+     },
+     {
+      "label": "2. Face feature",
+      "sub": "16 numbers per disk",
+      "role": "model"
+     },
+     {
+      "label": "3. Labeled points",
+      "sub": "face group, edge or not",
+      "role": "data"
+     },
+     {
+      "label": "4. Fit surfaces",
+      "sub": "plane, cylinder, sphere",
+      "role": "data"
+     },
+     {
+      "label": "5. Cut and sew",
+      "sub": "edges = crossing lines",
+      "role": "data"
+     },
+     {
+      "label": "B-rep solid",
+      "role": "output"
+     }
+    ]
+   },
+   "arxiv": "2026-02",
+   "arxiv_id": "2602.21105",
+   "venue": "CVPR 2026",
+   "learns": "No training set: fit each object from its photos"
+  },
+  {
+   "id": "hidigen",
+   "name": "HiDiGen",
+   "tagline": "decide who touches whom first, then draw",
+   "form": "brep",
+   "task": "generate",
+   "input": "nothing (random code and noise)",
+   "output": "B-rep solid",
+   "pipeline": {
+    "alt": "Six steps in two rounds. Round 1: plan the table of which faces touch, then draw face boxes, then edge curves. Round 2: plan which edges meet at which corners and their order around each face, then draw the face surfaces, then the corner points.",
+    "caption": "Plan steps and shape steps take turns. Each step is given what the earlier steps made.",
+    "rows": [
+     {
+      "title": "Round 1: rough",
+      "stages": [
+       {
+        "label": "1. Plan: the table",
+        "sub": "who touches whom",
+        "role": "plan"
+       },
+       {
+        "label": "2. Shape: face boxes",
+        "sub": "noise + the table",
+        "role": "model"
+       },
+       {
+        "label": "3. Shape: edge curves",
+        "sub": "noise + table + boxes",
+        "role": "model"
+       }
+      ]
+     },
+     {
+      "title": "Round 2: detailed",
+      "stages": [
+       {
+        "label": "4. Plan: corners and order",
+        "sub": "sees round 1",
+        "role": "plan"
+       },
+       {
+        "label": "5. Shape: face surfaces",
+        "sub": "4 × 4 control points",
+        "role": "model"
+       },
+       {
+        "label": "6. Shape: corner points",
+        "role": "model"
+       },
+       {
+        "label": "B-rep solid",
+        "role": "output"
+       }
+      ]
+     }
+    ],
+    "link_rows": true
+   },
+   "arxiv": "2026-04",
+   "arxiv_id": "2604.02847",
+   "venue": "",
+   "learns": "Plans and diffusion steps take turns"
+  }
+ ]
+}
