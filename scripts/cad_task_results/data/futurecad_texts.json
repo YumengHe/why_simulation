@@ -1,0 +1,30 @@
+{
+ "A": {
+  "id": "00287381",
+  "op": "revolve",
+  "overall": "The model consists of a rectangular base with hemispherical protrusions arranged in a grid and a vertical wall with a slanted triangular support connected to one side.",
+  "detail": "The base is a rectangular prism measuring 76.2 mm in length, 38.1 mm in width, and 6.35 mm in height. It features three rows of evenly spaced, revolved hemispherical protrusions on top. A vertical rectangular wall, 25.4 mm thick and 38.1 mm high, is attached to one edge of the base. A triangular slanted support extends from the base to the wall, measuring approximately 31.75 mm in length and slanting upwards.",
+  "cd_x1000": "25.777"
+ },
+ "B": {
+  "id": "00107306",
+  "op": "fillet",
+  "overall": "The model features a cuboidal base with rounded edges, integrated with various geometric extensions including triangular and circular cutouts and protrusions.",
+  "detail": "The central structure is a hollow cuboid, extruded bidirectionally to a depth of 101.6 units, with filleted edges at a radius of 5.08 units. A significant shell feature creates a 12.7-unit thick cavity. Attached are triangular extensions from a 76.2-unit extrusion, complemented by cutouts formed from circles of radius 18.14 units and extrusions of 25.4 units. An additional asymmetrical shape is appended via a 12.7-unit extrusion.",
+  "cd_x1000": "9.128"
+ },
+ "C": {
+  "id": "00238566",
+  "op": "shell",
+  "overall": "The model is a hollow cylindrical form with two circular holes on its curved surface. It has uniform wall thickness, and the holes are positioned at different heights along the vertical axis.",
+  "detail": "The cylinder has a base diameter of approximately 431.8 and a height of 336.55. It features a shell thickness of 6.35. Two circular holes, each with a diameter of 19.05, are cut through the cylinder's surface. One hole is positioned near the top and the other near the bottom, vertically spaced by 254 units. The cylinder is symmetrically hollowed out, providing a seamless surface.",
+  "cd_x1000": "10.639"
+ },
+ "D": {
+  "id": "00063703",
+  "op": "miss",
+  "overall": "The model is a curved arm-like structure with circular features at the top and a large hole in the middle section.",
+  "detail": "The structure has a sweeping curved profile, tapering towards one end. At the wider end, there is a cylindrical feature consisting of concentric circles with diameters of 25 mm and 27.5 mm, extruded bidirectionally to a height of 40 mm. A large circular cutout with a 45 mm diameter is present in the middle. The overall depth of the model appears to be approximately 15 mm.",
+  "cd_x1000": "116.679"
+ }
+}

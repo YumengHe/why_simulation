@@ -1,1 +1,112 @@
-<header class="chapter-header" id="chapter-start"><h1><span class="chapter-number">2.4.C</span> Task results</h1><p class="lead">Results from running the papers’ code. Each entry is one task and the result it produced.</p></header>
+<header class="chapter-header" id="chapter-start">
+  <h1><span class="chapter-number">2.4.C</span> Task results</h1>
+  <p class="lead">The <a href="cad-papers.html#chapter-start">papers in 2.4.B</a> say what each model should do. This section shows what happened when we ran them. For each paper that released its code, we ran that code with the authors' trained model on a small test and counted how often the result was a usable solid. Each entry is one task and the result it produced.</p>
+</header>
+
+<section id="how" data-title="How the tests were run">
+  <h2>How the tests were run</h2>
+  <p>Every paper got the same treatment.</p>
+  <ul>
+    <li><strong>The authors' code and the authors' trained model.</strong> We downloaded both and kept the authors' settings. Nothing was retrained.</li>
+    <li><strong>A small test.</strong> Each model got between 64 and 500 tries. Where a model needs an input, the inputs came from the test data that came with its code.</li>
+    <li><strong>One try for each task.</strong> Nothing was repeated until it worked. A try that fails is counted as a failure.</li>
+    <li><strong>A script judges the result.</strong> It opens each result in a <a href="cad-papers.html#cad-kernel">CAD kernel</a> and checks that it is a closed solid. No person decides.</li>
+  </ul>
+  <p>The first four papers (BrepGen, CADFusion, CAD-Editor, cadrille) were run on 9 December 2026. The next four (FlexCAD, CADENA, FutureCAD, NURBGen) were run on 12 December 2026.</p>
+
+  <h3 id="words">Three words used in the results</h3>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>Word</th><th>What it means here</th></tr></thead>
+    <tbody>
+      <tr><th>Usable solid</th><td>A closed solid that the <a href="cad-papers.html#cad-kernel">CAD kernel</a> opens without errors. A result with a gap in its surface does not count. A result that cannot be built at all does not count either.</td></tr>
+      <tr><th>Intended part</th><td>The correct answer that came with the test data. The model never sees it. The pictures also call it "the intended shape", "true shape", or "part to copy".</td></tr>
+      <tr><th>Try</th><td>One single run of the model on one task.</td></tr>
+    </tbody>
+  </table></div>
+  <p>"Usable" is a low bar. It says that the solid is sound. It does not say that the solid is the right one. A plain block passes too. So most papers get a second number as well: how much the result overlaps the intended part, or how far it is from it.</p>
+
+  <h3 id="pictures">Where the pictures come from</h3>
+  <p>Every picture of a result was drawn by a script from the solids that the run saved. The examples were also picked by rule and not by eye. For example, the five NURBGen results are the ones at the 10%, 25%, 50%, 75%, and 95% marks when all results are sorted from closest to farthest. The colors mean the same thing on every page.</p>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>Color</th><th>What it shows</th></tr></thead>
+    <tbody>
+      <tr><th>Grey</th><td>The part that went in, or the intended part.</td></tr>
+      <tr><th>Blue</th><td>What the model made.</td></tr>
+      <tr><th>Green</th><td>A reference edit from the test data (CAD-Editor), or the final copy (CADENA).</td></tr>
+      <tr><th>Orange</th><td>A second result for the same task (cadrille, from words), or a flawed solid (BrepGen).</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="summary" data-title="All results side by side">
+  <h2>All results side by side</h2>
+  <p>Eight of the thirteen papers could be run. The bar shows how many tries gave a usable solid.</p>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-task-results/usable-solids.svg" title="Open this picture by itself"><img src="assets/cad-task-results/usable-solids.svg" alt="Bar chart of usable solids. Papers that write a recipe: FlexCAD 75%, CADFusion 85%, CAD-Editor 94%, cadrille 98%, FutureCAD 95%, CADENA 95%. Papers that write a B-rep: BrepGen 63%, NURBGen 53% after an added joining step" width="600" height="414"></a>
+    <figcaption>Drawn from the counts of the test. Each bar is one paper, and the two groups are the two forms of <a href="cad-papers.html#two-forms">2.4.B</a>.</figcaption>
+  </figure>
+  <div class="table-scroll" style="--cols:5"><table class="learning-table">
+    <thead><tr><th>Paper</th><th>Goes in → comes out</th><th>Tries</th><th>Usable solids</th><th>Time for one try</th></tr></thead>
+    <tbody>
+      <tr><th><a href="cad-task-results-recipe.html#flexcad">FlexCAD</a>{{cite:zhang2025flexcadunifiedversatilecontrollable}}</th><td>A recipe with one piece blanked out → the recipe with the blank refilled</td><td>300</td><td>226 of 300 (75%)</td><td>About 5 seconds</td></tr>
+      <tr><th><a href="cad-task-results-recipe.html#cadfusion">CADFusion</a>{{cite:wang2025texttocadgenerationinfusingvisual}}</th><td>A sentence → a recipe</td><td>500</td><td>427 of 500 (85%)</td><td>About 3 seconds</td></tr>
+      <tr><th><a href="cad-task-results-recipe.html#cad-editor">CAD-Editor</a>{{cite:yuan2025cadeditorlocatetheninfillframeworkautomated}}</th><td>A recipe and an instruction → the changed recipe</td><td>100</td><td>94 of 100 (94%)</td><td>About 17 seconds, mostly loading the model</td></tr>
+      <tr><th><a href="cad-task-results-recipe.html#cadrille">cadrille</a>{{cite:kolodiazhnyi2026cadrillemultimodalcadreconstruction}}</th><td>256 points on a surface → a recipe</td><td>500</td><td>488 of 500 (98%)</td><td>Under half a second</td></tr>
+      <tr><th><a href="cad-task-results-recipe.html#cadrille">cadrille</a>, second test</th><td>A long description in words → a recipe</td><td>500</td><td>486 of 500 (97%)</td><td>About 4.5 seconds</td></tr>
+      <tr><th><a href="cad-task-results-recipe.html#futurecad">FutureCAD</a>{{cite:li2026highfidelitycadgenerationllmdriven}}</th><td>A description → a recipe with richer moves</td><td>200</td><td>190 of 200 (95%)</td><td>Under 1 second to write the recipe, about 7 seconds to build it</td></tr>
+      <tr><th><a href="cad-task-results-recipe.html#cadena">CADENA</a>{{cite:kabisov2026cadenastepwisecadreverse}}</th><td>A shape and a picture of it → a recipe, one move at a time</td><td>200</td><td>190 of 200 (95%)</td><td>About 4 seconds</td></tr>
+      <tr><th><a href="cad-task-results-brep.html#brepgen">BrepGen</a>{{cite:xu2024brepgenbrepgenerativediffusion}}</th><td>Nothing → a B-rep</td><td>64</td><td>40 of 64 (63%)</td><td>About 8 seconds</td></tr>
+      <tr><th><a href="cad-task-results-brep.html#nurbgen">NURBGen</a>{{cite:usama2025nurbgenhighfidelitytexttocadgeneration}}</th><td>A description → the faces of a B-rep</td><td>100</td><td>53 of 100 (53%), after a joining step that we added</td><td>About 200 seconds</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="reading" data-title="What the numbers say">
+  <h2>What the numbers say</h2>
+  <ul>
+    <li><strong>The recipe papers were the reliable ones.</strong> They gave a usable solid in 75% to 98% of tries. The two B-rep papers gave 63% and 53%. One reason: a recipe is run by a <a href="cad-papers.html#cad-kernel">CAD kernel</a>, and the kernel closes the solid. A B-rep model has to make faces that close up by themselves.</li>
+    <li><strong>cadrille did best.</strong> Almost every result was usable, it was the fastest, and its copies overlap the intended part by 88% on average. It also has an easier job than most, because it is shown the part that it must rebuild.</li>
+    <li><strong>Seven of the eight are a language model that was trained further.</strong> The released model files show which one: Llama-3 8B for FlexCAD, CADFusion, and CAD-Editor, Qwen2-VL 2B for cadrille and CADENA, Qwen2.5 7B for FutureCAD, and Qwen3 4B for NURBGen. Only BrepGen, the oldest, uses its own diffusion models.</li>
+    <li><strong>Recipes are getting richer, slowly.</strong> The four recipe papers up to 2025 only sketch and extrude. FutureCAD and CADENA know <a href="cad-papers-recipe.html#move-names">more moves</a>. In our test FutureCAD used one of them in 22 of 200 answers, and 18 of those 22 were a revolve.</li>
+  </ul>
+</section>
+
+<section id="limits" data-title="What the numbers cannot say">
+  <h2>What the numbers cannot say</h2>
+  <ul>
+    <li><strong>The tests are small.</strong> 64 to 500 tries for each paper, with one try for each task. Read the percentages as rough.</li>
+    <li><strong>The papers do different jobs.</strong> One invents a part, one edits, one copies. Only "how often is the result usable" and "how fast" can be compared across all of them.</li>
+    <li><strong>The test parts differ.</strong> CADENA was tested on real mechanical parts such as gears and housings. cadrille was tested on much simpler parts. So CADENA's 81% overlap and cadrille's 88% cannot be compared.</li>
+    <li><strong>cadrille against CADFusion is not a fair contest.</strong> Both can turn words into a recipe. But cadrille's test descriptions are long and give exact measurements, and CADFusion's are one or two loose sentences. So 97% against 85% mostly shows that an exact description is easier to follow.</li>
+    <li><strong>NURBGen's 53% depends on our own step.</strong> Its released program outputs loose faces. We added a step that joins them, so this number is not measured the same way as the others.</li>
+    <li><strong>The picks were not all random.</strong> For CADFusion and CAD-Editor we used the first items of the test set. For the four papers of the second day we picked items at random.</li>
+    <li><strong>One setting was changed.</strong> cadrille handled fewer parts at a time than the authors set, 64 instead of 256 from points and 4 instead of 32 from words, so that it would fit on the graphics card. This changes the speed and not the results.</li>
+    <li><strong>These are not the papers' scores.</strong> We did not try to reproduce the numbers printed in the papers. These are our own small checks.</li>
+  </ul>
+</section>
+
+<section id="not-tested" data-title="Papers not tested yet">
+  <h2>Papers not tested yet</h2>
+  <p>Five of the thirteen papers have no result yet. All five write a B-rep. Three of them have public code and can be run. The code column is from the papers' project pages and repositories, as they were on 25 December 2026.</p>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>Paper</th><th>Code</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><th><a href="cad-papers-brep.html#caddreamer">CADDreamer</a>{{cite:li2025caddreamercadobjectgeneration}}</th><td>Public: <a href="https://github.com/lidan233/CADDreamer">github.com/lidan233/CADDreamer</a></td><td>Can be run. The setup is the heaviest of the three: two CAD libraries have to be built by hand.</td></tr>
+      <tr><th><a href="cad-papers-brep.html#autobrep">AutoBrep</a>{{cite:xu2025autobrepautoregressivebrepgeneration}}</th><td>Public, with a trained model: <a href="https://github.com/AutodeskAILab/AutoBrep">github.com/AutodeskAILab/AutoBrep</a></td><td>Can be run. It invents a part from nothing, like BrepGen, so the two can be tested the same way.</td></tr>
+      <tr><th><a href="cad-papers-brep.html#b-repler">B-repLer</a>{{cite:liu2026breplerlanguageguidededitingcad}}</th><td>Public, with a trained model: <a href="https://github.com/yilinliu77/Brepler">github.com/yilinliu77/Brepler</a></td><td>Can be run. The code comes with a test list of 500 edits.</td></tr>
+      <tr><th><a href="cad-papers-brep.html#brepgaussian">BrepGaussian</a>{{cite:yu2026brepgaussiancadreconstructionmultiview}}</th><td>None found from the authors. The paper says code will come after it is accepted.</td><td>Waiting for code.</td></tr>
+      <tr><th><a href="cad-papers-brep.html#hidigen">HiDiGen</a>{{cite:liu2026hidigenhierarchicaldiffusionbrep}}</th><td>None found.</td><td>Waiting for code.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="next" data-title="Where to read next">
+  <h2>Where to read next</h2>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>Part</th><th>What is in it</th></tr></thead>
+    <tbody>
+      <tr><th><a href="cad-task-results-recipe.html#chapter-start">Part 1: results for the recipe papers</a></th><td>Six papers: <a href="cad-task-results-recipe.html#flexcad">FlexCAD</a>, <a href="cad-task-results-recipe.html#cadfusion">CADFusion</a>, <a href="cad-task-results-recipe.html#cad-editor">CAD-Editor</a>, <a href="cad-task-results-recipe.html#cadrille">cadrille</a>, <a href="cad-task-results-recipe.html#futurecad">FutureCAD</a>, <a href="cad-task-results-recipe.html#cadena">CADENA</a>.</td></tr>
+      <tr><th><a href="cad-task-results-brep.html#chapter-start">Part 2: results for the B-rep papers</a></th><td>Two papers: <a href="cad-task-results-brep.html#brepgen">BrepGen</a> and <a href="cad-task-results-brep.html#nurbgen">NURBGen</a>.</td></tr>
+    </tbody>
+  </table></div>
+</section>

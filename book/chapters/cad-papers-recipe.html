@@ -63,7 +63,8 @@
     <div><dt>Input</dt><dd>A recipe + &quot;this part here&quot;.</dd></div>
     <div><dt>Output</dt><dd>The recipe with that part redrawn, as dense text. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Edit: change a part that already exists.</dd></div>
-    <div><dt>First posted</dt><dd>Nov 2024 · ICLR 2025 · <a href="https://arxiv.org/abs/2411.05823">arXiv:2411.05823</a></dd></div>
+    <div><dt>First posted</dt><dd>Nov 2024 · ICLR 2025 · <a href="https://arxiv.org/abs/2411.05823">arXiv:2411.05823</a>{{cite:zhang2025flexcadunifiedversatilecontrollable}}</dd></div>
+    <div><dt>Our test</dt><dd><a href="cad-task-results-recipe.html#flexcad">226 of 300 tries (75%) gave a usable solid</a>.</dd></div>
   </dl>
   <p><strong>The problem.</strong> A designer has a part and wants variations of it: "same plate, but try other holes", "same base, but try other heights". Earlier models could do a little of that, but only at one or two levels. One model could redraw a whole sketch but not one hole or one line. And each kind of control needed its own model.</p>
   <p><strong>The idea in one line.</strong> Write the recipe as plain text, blank out any part of it, and train an LLM to fill the blank. One model, and the blank can be as big or as small as you like.</p>
@@ -124,12 +125,12 @@ blank the pull:    rectangle 60 × 40 | circle r = 8 | [extrusion mask]
       <tr><th>Training data</th><td>Free: cut a piece out</td><td>Costly: build (before, sentence, after)</td></tr>
     </tbody>
   </table></div>
-  <p>So <a href="#cad-editor">CAD-Editor</a> is FlexCAD's "fill the blank", plus a step that finds the blank from a sentence, plus a fill that obeys the sentence. <a href="https://arxiv.org/abs/2307.00149">Hnc-CAD</a>, which CAD-Editor used to create its "after" parts, is the older variation model that FlexCAD replaces. FlexCAD's authors list text-to-CAD as future work, and <a href="#cadfusion">CADFusion</a> is that.</p>
+  <p>So <a href="#cad-editor">CAD-Editor</a> is FlexCAD's "fill the blank", plus a step that finds the blank from a sentence, plus a fill that obeys the sentence. <a href="https://arxiv.org/abs/2307.00149">Hnc-CAD</a>{{cite:xu2023hierarchicalneuralcodingcontrollable}}, which CAD-Editor used to create its "after" parts, is the older variation model that FlexCAD replaces. FlexCAD's authors list text-to-CAD as future work, and <a href="#cadfusion">CADFusion</a> is that.</p>
   <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
       <tr><td>One model for every level, from one curve to a whole body.</td><td>No text control. You cannot say what you want, only where.</td></tr>
-      <tr><td>The fills usually work. When redrawing a sketch, 93.4% of results turn into a real 3D shape, against 72.6% for <a href="https://arxiv.org/abs/2307.00149">Hnc-CAD</a> and 68.7% for <a href="https://arxiv.org/abs/2207.04632">SkexGen</a>.</td><td>"Works" is not "looks real". Humans judged only 39.6% of those results realistic.</td></tr>
+      <tr><td>The fills usually work. When redrawing a sketch, 93.4% of results turn into a real 3D shape, against 72.6% for <a href="https://arxiv.org/abs/2307.00149">Hnc-CAD</a> and 68.7% for <a href="https://arxiv.org/abs/2207.04632">SkexGen</a>{{cite:xu2022skexgenautoregressivegenerationcad}}.</td><td>"Works" is not "looks real". Humans judged only 39.6% of those results realistic.</td></tr>
       <tr><td>Tiny training cost.</td><td>Slower than the older small models: about 0.56 s per result, against 0.15 s for <a href="https://arxiv.org/abs/2207.04632">SkexGen</a>.</td></tr>
       <tr><td>Free training data.</td><td>Weak on rare shapes, such as loops with 5 to 8 lines.</td></tr>
       <tr><td></td><td>Sketch-and-extrude only: walls are always straight up. It also cannot make a part from a description.</td></tr>
@@ -143,7 +144,8 @@ blank the pull:    rectangle 60 × 40 | circle r = 8 | [extrusion mask]
     <div><dt>Input</dt><dd>Text.</dd></div>
     <div><dt>Output</dt><dd>A recipe that uses sketch and extrude only, as dense text. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Generate: make a new part.</dd></div>
-    <div><dt>First posted</dt><dd>Jan 2025 · ICML 2025 · <a href="https://arxiv.org/abs/2501.19054">arXiv:2501.19054</a></dd></div>
+    <div><dt>First posted</dt><dd>Jan 2025 · ICML 2025 · <a href="https://arxiv.org/abs/2501.19054">arXiv:2501.19054</a>{{cite:wang2025texttocadgenerationinfusingvisual}}</dd></div>
+    <div><dt>Our test</dt><dd><a href="cad-task-results-recipe.html#cadfusion">427 of 500 tries (85%) gave a usable solid</a>.</dd></div>
   </dl>
   <p><strong>The problem.</strong> Text-to-CAD models such as <a href="cad.html#text2cad">Text2CAD</a> are trained in the simplest way: here is the correct recipe, copy it word by word. Every word that differs from the answer is punished. Two things go wrong.</p>
   <ul>
@@ -224,7 +226,8 @@ blank the pull:    rectangle 60 × 40 | circle r = 8 | [extrusion mask]
     <div><dt>Input</dt><dd>A recipe + a sentence.</dd></div>
     <div><dt>Output</dt><dd>The edited recipe, as dense text. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Edit: change a part that already exists.</dd></div>
-    <div><dt>First posted</dt><dd>Feb 2025 · ICML 2025 · <a href="https://arxiv.org/abs/2502.03997">arXiv:2502.03997</a></dd></div>
+    <div><dt>First posted</dt><dd>Feb 2025 · ICML 2025 · <a href="https://arxiv.org/abs/2502.03997">arXiv:2502.03997</a>{{cite:yuan2025cadeditorlocatetheninfillframeworkautomated}}</dd></div>
+    <div><dt>Our test</dt><dd><a href="cad-task-results-recipe.html#cad-editor">94 of 100 tries (94%) gave a usable solid</a>.</dd></div>
   </dl>
   <p><strong>The problem.</strong> You have a plate with a hole, and you say "make the hole bigger". A text-to-CAD model asked for "a plate with a bigger hole" would build a new plate from zero: different size, different position, everything changed. You wanted the same plate with only the hole changed. So the model must understand the sentence, find which part of the recipe the sentence is about, and rewrite only that part. There is a second problem: no training data. Learning to edit needs triples of (old part, instruction, new part), and nobody has a big collection of those.</p>
   <p><strong>The idea in one line.</strong> Make the training triples automatically, and split editing into two easier jobs: first find the spot, then fill the spot.</p>
@@ -299,7 +302,8 @@ cut,31,42,31,31,31,1,0,0,0,1,0,0,0,1,16,31,31 &lt;extrude_end&gt;</code></pre>
     <div><dt>Input</dt><dd>Points, photos, or text.</dd></div>
     <div><dt>Output</dt><dd>A recipe, written as CadQuery Python code. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Convert: rebuild a part that exists in another form.</dd></div>
-    <div><dt>First posted</dt><dd>May 2025 · ICLR 2026 · <a href="https://arxiv.org/abs/2505.22914">arXiv:2505.22914</a></dd></div>
+    <div><dt>First posted</dt><dd>May 2025 · ICLR 2026 · <a href="https://arxiv.org/abs/2505.22914">arXiv:2505.22914</a>{{cite:kolodiazhnyi2026cadrillemultimodalcadreconstruction}}</dd></div>
+    <div><dt>Our test</dt><dd><a href="cad-task-results-recipe.html#cadrille">488 of 500 tries (98%) gave a usable solid</a>.</dd></div>
   </dl>
   <p><strong>The problem.</strong> The task is reverse engineering: you have a real object and you want its CAD recipe. <a href="cad.html#cad-recode">CAD-Recode</a>, from the CAD chapter, already did this with a point cloud in and Python CAD code out. It had three weak spots.</p>
   <ul>
@@ -353,7 +357,7 @@ r = r.faces("&gt;Z").workplane().circle(8).cutThruAll()</code></pre>
     <li><strong>Only the hard inputs are practiced.</strong> Before Stage 2 starts, every training input is given to the Stage 1 model as a test. The model tries each input three times, and the input is kept only if the average reward is below 7.5. It is like a student who only redoes the homework problems they got wrong. A hard input can come back again in a later round.</li>
     <li><strong>A crash means there is nothing to measure.</strong> The recipe cannot be run to the end, so there is no shape. Examples: a Python mistake such as a missing bracket, impossible geometry such as a circle of radius 0 or an outline that does not close, or a cut that removes everything.</li>
     <li><strong>PPO beat DPO here.</strong> They also tried DPO, the winner-versus-loser loss from <a href="#cadfusion">CADFusion</a>, with IoU choosing the winner. It helped less. Its samples are drawn once from the copy-trained model, so it can never get better than the best sample it was shown. PPO keeps writing new recipes with the improved model, so it keeps finding better ones.</li>
-    <li><strong>"Real scans" are different from the usual test data.</strong> In <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a> and Fusion360 a "scan" is made by sprinkling points on a perfect CAD model inside the computer: every point is exactly on the surface and nothing is missing. CC3D's point clouds come from a real scanning process, with noisy values, missing parts, and smoothed edges. A model trained on perfect points gets confused by messy ones.</li>
+    <li><strong>"Real scans" are different from the usual test data.</strong> In <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a>{{cite:wu2021deepcaddeepgenerativenetwork}} and Fusion360 a "scan" is made by sprinkling points on a perfect CAD model inside the computer: every point is exactly on the surface and nothing is missing. CC3D's point clouds come from a real scanning process, with noisy values, missing parts, and smoothed edges. A model trained on perfect points gets confused by messy ones.</li>
     <li><strong>Text input got no reinforcement learning.</strong> Text is already tokens, so tokens are not the problem. The reward is. For a photo, the true shape is the object in the photo. For "a plate with two holes", many plates fit, so an overlap reward is unfair. It would work only if the text is exact ("plate 60 × 40 × 10, hole radius 8 at the center"), or with a judge's opinion as the reward, which is what <a href="#cadfusion">CADFusion</a> did.</li>
     <li><strong>Round edges need more than a new command.</strong> CadQuery can already do it in one line, <code>r = r.edges("|Z").fillet(2)</code>. The model never learned it, for two reasons. The script that makes training shapes uses only sketch and extrude. And a fillet must point at an edge that does not exist in the code: the edge only appears after the earlier lines are run. <a href="#futurecad">FutureCAD</a>, below, is built around that problem.</li>
   </ul>
@@ -376,7 +380,8 @@ r = r.faces("&gt;Z").workplane().circle(8).cutThruAll()</code></pre>
     <div><dt>Input</dt><dd>Text.</dd></div>
     <div><dt>Output</dt><dd>A recipe, written as CadQuery code with six kinds of move. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Generate: make a new part.</dd></div>
-    <div><dt>First posted</dt><dd>Mar 2026 · ICML 2026 · <a href="https://arxiv.org/abs/2603.11831">arXiv:2603.11831</a></dd></div>
+    <div><dt>First posted</dt><dd>Mar 2026 · ICML 2026 · <a href="https://arxiv.org/abs/2603.11831">arXiv:2603.11831</a>{{cite:li2026highfidelitycadgenerationllmdriven}}</dd></div>
+    <div><dt>Our test</dt><dd><a href="cad-task-results-recipe.html#futurecad">190 of 200 tries (95%) gave a usable solid</a>.</dd></div>
   </dl>
   <p><strong>The problem.</strong> Recipe models keep their editable steps but know only "draw flat, pull straight". Direct B-rep models make rich shapes but have no steps. Why are recipe models stuck with so few moves? Because the other moves need <em>pointing</em>. <code>circle(8)</code> needs only a number. A fillet, which rounds an edge, needs to know <em>which</em> edge. That edge is not written anywhere in the recipe. It only comes into being after the earlier lines are run. Inside the CAD software it has an internal ID number, but the LLM cannot know that number while it is writing.</p>
   <p><strong>The idea in one line.</strong> Let the LLM point with words ("all the round holes on top"), and train a second small network that looks at the half-built solid and finds the edges those words mean.</p>
@@ -457,7 +462,7 @@ r = r.filletQ(cq.Query("All circular holes on the surface."), radius=3)</code></
       <tr><th>Copy stage only</th><td>42.67%</td></tr>
       <tr><th>Full method, with a simple nearest-point picker in place of BRepGround</th><td>8.29%</td></tr>
       <tr><th>Full method</th><td>1.01%</td></tr>
-      <tr><th><a href="https://arxiv.org/abs/2505.04481">CAD-LLaMA</a>, another LLM method</th><td>46.60%</td></tr>
+      <tr><th><a href="https://arxiv.org/abs/2505.04481">CAD-Llama</a>{{cite:li2025cadllamaleveraginglargelanguage}}, another LLM method</th><td>46.60%</td></tr>
     </tbody>
   </table></div>
   <p>Copying alone is terrible here. With more kinds of moves there are many more ways to write something that does not run, and the "try" stage fixes most of it. And without the word-pointer network there are eight times more failures.</p>
@@ -478,7 +483,8 @@ r = r.filletQ(cq.Query("All circular holes on the surface."), radius=3)</code></
     <div><dt>Input</dt><dd>A mesh of the part.</dd></div>
     <div><dt>Output</dt><dd>A recipe, written as CadQuery code with ten kinds of move. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Convert: rebuild a part that exists in another form.</dd></div>
-    <div><dt>First posted</dt><dd>Aug 2026 · <a href="https://arxiv.org/abs/2608.00799">arXiv:2608.00799</a></dd></div>
+    <div><dt>First posted</dt><dd>Aug 2026 · <a href="https://arxiv.org/abs/2608.00799">arXiv:2608.00799</a>{{cite:kabisov2026cadenastepwisecadreverse}}</dd></div>
+    <div><dt>Our test</dt><dd><a href="cad-task-results-recipe.html#cadena">190 of 200 tries (95%) gave a usable solid</a>.</dd></div>
   </dl>
   <p><strong>The problem.</strong> <a href="#cadrille">cadrille</a> looks at the object once and writes the whole recipe in one go. That has three weak spots.</p>
   <ul>

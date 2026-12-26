@@ -98,9 +98,27 @@
       "title": "Task results",
       "source": "chapters/cad-task-results.html",
       "output": "cad-task-results.html",
-      "description": "Results from running the papers' code, one task at a time.",
+      "description": "What happened when the papers' released code was run on a small test: how the tests were run, all results side by side, and which papers have no result yet.",
       "group": "3d-generation",
       "parent": "cad.html"
+    },
+    {
+      "number": "2.4.C.1",
+      "title": "Part 1: recipe results",
+      "source": "chapters/cad-task-results-recipe.html",
+      "output": "cad-task-results-recipe.html",
+      "description": "Tasks and results for the six recipe papers: FlexCAD, CADFusion, CAD-Editor, cadrille, FutureCAD, and CADENA.",
+      "group": "3d-generation",
+      "parent": "cad-task-results.html"
+    },
+    {
+      "number": "2.4.C.2",
+      "title": "Part 2: B-rep results",
+      "source": "chapters/cad-task-results-brep.html",
+      "output": "cad-task-results-brep.html",
+      "description": "Tasks and results for the two B-rep papers that could be run: BrepGen and NURBGen.",
+      "group": "3d-generation",
+      "parent": "cad-task-results.html"
     },
     {
       "number": "2.5",

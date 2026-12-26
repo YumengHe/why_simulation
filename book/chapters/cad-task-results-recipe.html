@@ -1,0 +1,373 @@
+<header class="chapter-header" id="chapter-start">
+  <h1><span class="chapter-number">2.4.C.1</span> Part 1: results for the recipe papers</h1>
+  <p class="lead">Six papers write a recipe, and all six released their code. This part shows one or more tasks for each paper, the result that came back, and the counts for the whole test. The words "usable solid", "intended part", and "try" are explained in <a href="cad-task-results.html#words">the overview</a>.</p>
+</header>
+
+<section id="recipe-results-overview" data-title="The six tests side by side">
+  <h2>The six tests side by side</h2>
+  <p>The six papers do three different jobs. FlexCAD and CAD-Editor change a part that exists. CADFusion and FutureCAD make a new part from words. cadrille and CADENA rebuild a part that they are shown. Keep the job in mind when you compare two rows.</p>
+  <div class="table-scroll" style="--cols:4"><table class="learning-table">
+    <thead><tr><th>Paper</th><th>The job in the test</th><th>Usable solids</th><th>Second number</th></tr></thead>
+    <tbody>
+      <tr><th><a href="#flexcad">FlexCAD</a></th><td>Refill a blank in a recipe</td><td>226 of 300 (75%)</td><td>7 of 300 came back the same as the original</td></tr>
+      <tr><th><a href="#cadfusion">CADFusion</a></th><td>Sentence to recipe</td><td>427 of 500 (85%)</td><td>For 42 of 94 sentences, five tries gave clearly different shapes</td></tr>
+      <tr><th><a href="#cad-editor">CAD-Editor</a></th><td>Recipe and instruction to changed recipe</td><td>94 of 100 (94%)</td><td>About half of the 12 edits we looked at did what was asked</td></tr>
+      <tr><th><a href="#cadrille">cadrille</a></th><td>Points to recipe</td><td>488 of 500 (98%)</td><td>88% overlap with the intended part</td></tr>
+      <tr><th><a href="#futurecad">FutureCAD</a></th><td>Description to recipe with richer moves</td><td>190 of 200 (95%)</td><td>22 of 200 answers used a richer move</td></tr>
+      <tr><th><a href="#cadena">CADENA</a></th><td>Shape to recipe, one move at a time</td><td>190 of 200 (95%)</td><td>81% overlap with the intended part</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="flexcad" data-title="FlexCAD">
+  <h2 class="paper-title"><span class="paper-name">FlexCAD</span> <span class="paper-tagline">Blank out one piece of a recipe, and the model fills the gap</span></h2>
+  <dl class="paper-facts">
+    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#flexcad">FlexCAD in 2.4.B.1</a>{{cite:zhang2025flexcadunifiedversatilecontrollable}}</dd></div>
+    <div><dt>Goes in</dt><dd>The recipe of a part that exists, with one piece blanked out. The piece is a whole sketch, an extrude, or one face of a sketch.</dd></div>
+    <div><dt>Comes out</dt><dd>The recipe with the blank refilled. It builds a variation of the part.</dd></div>
+    <div><dt>Built on</dt><dd>Llama-3 8B, a language model that was trained further.</dd></div>
+    <div><dt>Our test</dt><dd>Three tests of 100 tries, one for each kind of blank, on parts picked at random from the test set. Each try blanks out exactly one piece of one part.</dd></div>
+    <div><dt>Result</dt><dd><strong>226 of 300 (75%)</strong> were usable solids. About 5 seconds for one variation.</dd></div>
+  </dl>
+
+  <h3>Task and result</h3>
+  <div class="task-pair">
+    <p><span class="task-tag">Task</span> Blank out one piece of the recipe of the grey part, and refill it.</p>
+    <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/flexcad-examples.png" title="Open this picture by itself"><img src="assets/cad-task-results/flexcad-examples.png" alt="Six pairs of parts in three rows. Row one, a sketch was blanked: a stepped block became a hexagon prism, and a cylinder with a hole became an open ring. Row two, an extrude was blanked: a tall bushing became a short one, and a thin plate became a thick block. Row three, one face was blanked: a box became a disc with three holes, and another box became a cylinder with two small holes" width="1650" height="1230" loading="lazy"></a>
+    <figcaption>Grey: the original part. Blue: FlexCAD's variation. The labels on the left use everyday words: "an outline" is a sketch, and "a push-out step" is an extrude.</figcaption>
+  </figure>
+    <p><span class="task-tag">Result</span> Two variations for each kind of blank. In the first row the part has only one sketch, so blanking it redraws everything: a stepped block comes back as a hexagon prism. In the second row only the extrude was refilled, so the outline stays and the height changes. In the third row one face of the sketch was refilled, and a box comes back as a round disc with holes.</p>
+  </div>
+
+  <h3>The numbers</h3>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>What was blanked out</th><th>Usable solids</th><th>Same as the original</th></tr></thead>
+    <tbody>
+      <tr><th>A sketch</th><td>72 of 100</td><td>3 of 100</td></tr>
+      <tr><th>An extrude</th><td>87 of 100</td><td>1 of 100</td></tr>
+      <tr><th>One face of a sketch</th><td>67 of 100</td><td>3 of 100</td></tr>
+      <tr><th>All three tests</th><td>226 of 300 (75%)</td><td>7 of 300</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>What this shows</h3>
+  <ul>
+    <li><strong>It nearly always changes something.</strong> Only 7 of 300 results were, word for word, the original recipe.</li>
+    <li><strong>Refilling an extrude is the safest.</strong> 87 of 100 were usable. An extrude only says how far, and in which direction, a sketch is pulled. Refilling a sketch or a face fails more often, 72 and 67 of 100, because a new outline has to close up and has to fit the rest of the part.</li>
+    <li><strong>You choose the piece, not the filling.</strong> The model picks a filling that looks plausible. It cannot be told "make this a hexagon".</li>
+  </ul>
+</section>
+
+<section id="cadfusion" data-title="CADFusion">
+  <h2 class="paper-title"><span class="paper-name">CADFusion</span> <span class="paper-tagline">A sentence goes in, a recipe comes out</span></h2>
+  <dl class="paper-facts">
+    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#cadfusion">CADFusion in 2.4.B.1</a>{{cite:wang2025texttocadgenerationinfusingvisual}}</dd></div>
+    <div><dt>Goes in</dt><dd>One or two sentences that describe a part.</dd></div>
+    <div><dt>Comes out</dt><dd>A recipe that uses sketch and extrude. Running it builds the part.</dd></div>
+    <div><dt>Built on</dt><dd>Llama-3 8B, a language model that was trained further.</dd></div>
+    <div><dt>Our test</dt><dd>The first 100 descriptions of the authors' test set, with 5 tries each. That makes 500 results.</dd></div>
+    <div><dt>Result</dt><dd><strong>427 of 500 (85%)</strong> were usable solids. About 3 seconds for one result.</dd></div>
+  </dl>
+
+  <h3>Task and result</h3>
+  <div class="task-pair">
+    <p><span class="task-tag">Task</span> "The three-dimensional shape is a long, flat plate with rounded ends and uniform thickness. It has nine holes. There is one large hole near the right side, four small holes of the same diameter in the center part, and five round holes of different diameters near the left side. Two are interlocked with each other."</p>
+    <figure class="equation-figure result-figure" style="max-width:504px">
+    <a class="figure-zoom" href="assets/cad-task-results/cadfusion-a.png" title="Open this picture by itself"><img src="assets/cad-task-results/cadfusion-a.png" alt="Left, in blue, the model&#x27;s shape: a long flat plate with rounded ends and a few small holes. Right, in grey, the intended shape: a similar long plate with rounded ends and holes" width="857" height="461" loading="lazy"></a>
+    <figcaption>Blue: what CADFusion built. Grey: the part that the sentence was written for.</figcaption>
+  </figure>
+    <p><span class="task-tag">Result</span> Close. The long plate with rounded ends and a row of holes is there.</p>
+  </div>
+  <div class="task-pair">
+    <p><span class="task-tag">Task</span> "The 3D shape is a hexagonal prism with a central cylindrical hole."</p>
+    <figure class="equation-figure result-figure" style="max-width:504px">
+    <a class="figure-zoom" href="assets/cad-task-results/cadfusion-b.png" title="Open this picture by itself"><img src="assets/cad-task-results/cadfusion-b.png" alt="Left, in blue, a short hexagon prism with a round hole. Right, in grey, a much taller hexagon prism with a round hole" width="857" height="461" loading="lazy"></a>
+    <figcaption>Blue: what CADFusion built. Grey: the intended part.</figcaption>
+  </figure>
+    <p><span class="task-tag">Result</span> The right kind of part with the wrong proportions. The model's prism is much shorter than the intended one. The sentence gives no height.</p>
+  </div>
+  <div class="task-pair">
+    <p><span class="task-tag">Task</span> "The 3D shape is an L-shaped object, the long leg laying on the floor."</p>
+    <figure class="equation-figure result-figure" style="max-width:504px">
+    <a class="figure-zoom" href="assets/cad-task-results/cadfusion-c.png" title="Open this picture by itself"><img src="assets/cad-task-results/cadfusion-c.png" alt="Left, in blue, an L-shape that stands up. Right, in grey, an L-shape that lies on its long leg" width="857" height="461" loading="lazy"></a>
+    <figcaption>Blue: what CADFusion built. Grey: the intended part.</figcaption>
+  </figure>
+    <p><span class="task-tag">Result</span> The right kind of part in the wrong position. It is an L-shape, but it does not lie on its long leg.</p>
+  </div>
+
+  <h3>Asking five times</h3>
+  <p>Each description was given to the model five times. Sometimes the five answers are the same. Often they are not.</p>
+  <div class="task-pair">
+    <p><span class="task-tag">Task</span> "The 3D shape is a hexagonal prism with a central cylindrical hole.", five times.</p>
+    <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/cadfusion-five-tries.png" title="Open this picture by itself"><img src="assets/cad-task-results/cadfusion-five-tries.png" alt="Five blue hexagon prisms with a round hole, one for each try. All five look the same" width="1663" height="372" loading="lazy"></a>
+    <figcaption>Five tries for one sentence. All five are the same shape.</figcaption>
+  </figure>
+    <p><span class="task-tag">Result</span> The same part every time.</p>
+  </div>
+  <div class="task-pair">
+    <p><span class="task-tag">Task</span> "The 3D shape is a rectangular prism.", five times.</p>
+    <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/cadfusion-five-tries-varied.png" title="Open this picture by itself"><img src="assets/cad-task-results/cadfusion-five-tries-varied.png" alt="Five blue boxes, one for each try. Four are long thin bars of different sizes, and one is a large block" width="1663" height="372" loading="lazy"></a>
+    <figcaption>Five tries for one sentence. Every try picks its own proportions.</figcaption>
+  </figure>
+    <p><span class="task-tag">Result</span> Five different boxes. The sentence gives no sizes, so every answer picks its own.</p>
+  </div>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>How the five answers compare</th><th>Descriptions</th></tr></thead>
+    <tbody>
+      <tr><th>All nearly the same shape</th><td>29 of 94</td></tr>
+      <tr><th>Somewhat different</th><td>23 of 94</td></tr>
+      <tr><th>Clearly different shapes</th><td>42 of 94</td></tr>
+    </tbody>
+  </table></div>
+  <p>94 is the number of descriptions with at least two usable answers to compare. "Nearly the same" and "clearly different" are cut-offs that we chose on an automatic closeness score.</p>
+
+  <h3>The numbers</h3>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>What was checked</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><th>Descriptions tested</th><td>100, with 5 tries each (500 results)</td></tr>
+      <tr><th>Usable solids</th><td>427 of 500 (85%)</td></tr>
+      <tr><th>Descriptions with at least one usable solid</th><td>96 of 100</td></tr>
+      <tr><th>Time</th><td>About 3 seconds for one result</td></tr>
+      <tr><th>Graphics card</th><td>It did not fit on a 24 GB card. It ran on a 48 GB card.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>What this shows</h3>
+  <ul>
+    <li><strong>It nearly always makes the right kind of part.</strong> A plate with holes when asked for a plate with holes.</li>
+    <li><strong>Sizes, proportions, and the way the part faces are often different.</strong> A sentence does not pin those down, so this is partly expected.</li>
+    <li><strong>Ask twice and you may get a different part.</strong> For 42 of 94 descriptions the five answers were clearly different shapes. This spread is what the second training stage of <a href="cad-papers-recipe.html#cadfusion">CADFusion</a> works with: the model writes several recipes for one sentence, and a judge ranks pictures of them.</li>
+    <li><strong>About one result in seven is not a usable solid.</strong></li>
+  </ul>
+</section>
+
+<section id="cad-editor" data-title="CAD-Editor">
+  <h2 class="paper-title"><span class="paper-name">CAD-Editor</span> <span class="paper-tagline">A part and an instruction go in, the changed part comes out</span></h2>
+  <dl class="paper-facts">
+    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#cad-editor">CAD-Editor in 2.4.B.1</a>{{cite:yuan2025cadeditorlocatetheninfillframeworkautomated}}</dd></div>
+    <div><dt>Goes in</dt><dd>The recipe of a part that exists, and a short instruction that says what to change.</dd></div>
+    <div><dt>Comes out</dt><dd>The changed recipe.</dd></div>
+    <div><dt>Built on</dt><dd>Llama-3 8B, a language model that was trained further.</dd></div>
+    <div><dt>Our test</dt><dd>The first 100 examples of the authors' test set, with one try each.</dd></div>
+    <div><dt>Result</dt><dd><strong>94 of 100 (94%)</strong> were usable solids. About 17 seconds for one edit, and most of that is loading the model.</dd></div>
+  </dl>
+
+  <h3>Task and result</h3>
+  <p>Each picture has three parts. Grey is the part before the edit. Blue is the model's edit. Green is the reference edit that came with the test data.</p>
+  <div class="task-pair">
+    <p><span class="task-tag">Task</span> "Cut a central circular hole through the flat rectangular prism."</p>
+    <figure class="equation-figure result-figure" style="max-width:752px">
+    <a class="figure-zoom" href="assets/cad-task-results/cadeditor-a.png" title="Open this picture by itself"><img src="assets/cad-task-results/cadeditor-a.png" alt="Three flat square plates. Grey: the plate before, with no hole. Blue: the model&#x27;s edit, with a small round hole to one side of the middle. Green: the reference edit, with a larger round hole in the middle" width="1279" height="461" loading="lazy"></a>
+    <figcaption>Grey: before. Blue: CAD-Editor's edit. Green: the reference edit.</figcaption>
+  </figure>
+    <p><span class="task-tag">Result</span> A round hole was cut through the plate. It is smaller than the hole in the reference, and it sits to one side of the middle. The instruction gives no size, but it does say "central".</p>
+  </div>
+  <div class="task-pair">
+    <p><span class="task-tag">Task</span> "Drill a centered cylindrical hole through the hexagonal prism's height."</p>
+    <figure class="equation-figure result-figure" style="max-width:752px">
+    <a class="figure-zoom" href="assets/cad-task-results/cadeditor-b.png" title="Open this picture by itself"><img src="assets/cad-task-results/cadeditor-b.png" alt="Three hexagon prisms. Grey: the prism before, with no hole. Blue: the model&#x27;s edit, with a clear round hole through the middle. Green: the reference edit, where the hole is only faintly visible" width="1279" height="461" loading="lazy"></a>
+    <figcaption>Grey: before. Blue: CAD-Editor's edit. Green: the reference edit.</figcaption>
+  </figure>
+    <p><span class="task-tag">Result</span> It did what was asked. The model's hole is, if anything, clearer than the one in the reference.</p>
+  </div>
+  <div class="task-pair">
+    <p><span class="task-tag">Task</span> "Center and cut out a heart shape through the prism."</p>
+    <figure class="equation-figure result-figure" style="max-width:752px">
+    <a class="figure-zoom" href="assets/cad-task-results/cadeditor-c.png" title="Open this picture by itself"><img src="assets/cad-task-results/cadeditor-c.png" alt="Three thin upright plates. Grey: the plate before. Blue: the model&#x27;s edit, with a narrow slot cut down from the top edge. Green: the reference edit, with a heart-shaped hole" width="1279" height="461" loading="lazy"></a>
+    <figcaption>Grey: before. Blue: CAD-Editor's edit. Green: the reference edit.</figcaption>
+  </figure>
+    <p><span class="task-tag">Result</span> It missed. It cut a narrow slot and not a heart shape.</p>
+  </div>
+
+  <h3>The numbers</h3>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>What was checked</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><th>Edits tested</th><td>100</td></tr>
+      <tr><th>Usable solids</th><td>94 of 100 (94%)</td></tr>
+      <tr><th>Results that left the part unchanged</th><td>0 of 100</td></tr>
+      <tr><th>Results identical to the reference edit</th><td>3 of 100</td></tr>
+      <tr><th>Edits that clearly did what was asked, judged by eye</th><td>About half of the 12 that we looked at</td></tr>
+      <tr><th>Time</th><td>About 17 seconds for one edit, mostly loading the model</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>What this shows</h3>
+  <ul>
+    <li><strong>It almost always returns a usable solid, and it always changes something.</strong></li>
+    <li><strong>Whether the change is the right one is harder to say.</strong> An instruction like "cut a hole in the middle" has many correct answers. So an exact match with the reference is rare, even when the edit is fine.</li>
+    <li><strong>An automatic score did not settle it.</strong> We compared each result with the reference by a closeness score. By that score the edits were, on average, no closer to the reference than the untouched part. The pictures tell a kinder story, so that score should not be trusted alone.</li>
+    <li><strong>Simple, concrete instructions worked.</strong> "Add a cylinder" and "drill a hole" did well. Vague or many-step instructions, such as "stack three cubes into an L-shape", often did not.</li>
+    <li><strong>A real verdict needs a person.</strong> Someone has to look at many more before-and-after pictures than the 12 that we checked.</li>
+  </ul>
+</section>
+
+<section id="cadrille" data-title="cadrille">
+  <h2 class="paper-title"><span class="paper-name">cadrille</span> <span class="paper-tagline">Points on a surface go in, a recipe comes out</span></h2>
+  <dl class="paper-facts">
+    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#cadrille">cadrille in 2.4.B.1</a>{{cite:kolodiazhnyi2026cadrillemultimodalcadreconstruction}}</dd></div>
+    <div><dt>Goes in</dt><dd>256 points scattered on the surface of a part, like a rough 3D scan. In a second test, a description in words.</dd></div>
+    <div><dt>Comes out</dt><dd>A recipe, written as CadQuery code. Running the code builds the part.</dd></div>
+    <div><dt>Built on</dt><dd>Qwen2-VL 2B, a language model that also reads pictures, trained further.</dd></div>
+    <div><dt>Our test</dt><dd>500 parts from the DeepCAD test set, with one try each. The same 500 parts were then run again from words.</dd></div>
+    <div><dt>Result</dt><dd><strong>488 of 500 (98%)</strong> were usable solids from points, in under half a second each. From words, 486 of 500 (97%).</dd></div>
+  </dl>
+
+  <h3>Task and result: from points</h3>
+  <div class="task-pair">
+    <p><span class="task-tag">Task</span> Rebuild the part from 256 points on its surface.</p>
+    <figure class="equation-figure result-figure" style="max-width:600px">
+    <a class="figure-zoom" href="assets/cad-task-results/cadrille-examples.png" title="Open this picture by itself"><img src="assets/cad-task-results/cadrille-examples.png" alt="Three rows, each with a cloud of points, the model&#x27;s shape in blue, and the true shape in grey. Top: a curved bracket whose outline is right and whose small details are off. Middle: a ring with two lugs, a close copy. Bottom: an L-shaped part that came back as a flat plate" width="1252" height="1221" loading="lazy"></a>
+    <figcaption>Left: the points that went in. Blue: what cadrille built. Grey: the true shape.</figcaption>
+  </figure>
+    <p><span class="task-tag">Result</span> Top: the outline is right, and the small details are off. Middle: a close copy. Bottom: the worst of the 150 results that we compared. An L-shaped part came back as a flat plate.</p>
+  </div>
+  <p>What the model writes is the recipe and not the shape. The middle part was built by this code, exactly as the model wrote it. The third line is one long line. It is broken here to fit the page.</p>
+<pre class="urdf-code"><code>import cadquery as cq
+w0=cq.Workplane('ZX',origin=(0,12,0))
+r=w0.sketch().arc((-28,55),(-58,-7),(-27,-67)).arc((-1,-100),(29,-69))
+  .segment((29,-56)).arc((58,1),(27,58)).arc((0,100),(-28,55)).assemble()
+  .push([(0,0)]).circle(41,mode='s').reset()
+  .face(w0.sketch().segment((-12,-79),(12,-79)).segment((12,-64))
+    .arc((0,-60),(-12,-55)).close().assemble(),mode='s').reset()
+  .face(w0.sketch().arc((-12,67),(0,59),(12,64)).segment((12,79))
+    .segment((-12,79)).close().assemble(),mode='s')
+  .finalize().extrude(-24)</code></pre>
+  <p>Read it as a recipe with one sketch and one extrude. The arcs draw the outer outline. <code>circle(41,mode='s')</code> takes a circle of radius 41 away from it, which is the big hole. The two <code>face(...,mode='s')</code> pieces take away the two small openings. <code>extrude(-24)</code> pulls the sketch into a solid.</p>
+
+  <h3>Task and result: from words</h3>
+  <p>cadrille can also work from words. The descriptions in its test set are not short sentences. They are step-by-step instructions with exact measurements. One of them begins like this.</p>
+  <div class="task-pair">
+    <p><span class="task-tag">Task</span> "Create a new coordinate system with Euler angles set to 0, 0, -90 degrees and a translation vector of 0, 0.0881, 0. For the first part, draw a 2-dimensional sketch on the first face. In the first loop, draw 8 arcs connecting the points (0.114, 0.1102) to (0.2148, 0.069) via (0.1688, 0.1004), (0.2148, 0.069) to (0.535, 0.069) via ..."</p>
+    <figure class="equation-figure result-figure" style="max-width:600px">
+    <a class="figure-zoom" href="assets/cad-task-results/cadrille-dots-vs-text.png" title="Open this picture by itself"><img src="assets/cad-task-results/cadrille-dots-vs-text.png" alt="The same three parts in three columns: built from points in blue, built from a description in orange, and the true shape in grey. Top: the result from the description is closer to the true bracket. Middle: the description gave no valid shape. Bottom: the description gave the right L-shape, where the points gave a flat plate" width="1252" height="1221" loading="lazy"></a>
+    <figcaption>Blue: built from points. Orange: built from the description in words. Grey: the true shape.</figcaption>
+  </figure>
+    <p><span class="task-tag">Result</span> The same three parts as before. The description gave a better result for the top and the bottom part, and no usable solid at all for the middle one.</p>
+  </div>
+
+  <h3>The numbers</h3>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>What was checked</th><th>From points</th><th>From words</th></tr></thead>
+    <tbody>
+      <tr><th>Parts tested, one try each</th><td>500</td><td>The same 500</td></tr>
+      <tr><th>Usable solids</th><td>488 of 500 (98%)</td><td>486 of 500 (97%)</td></tr>
+      <tr><th>Average overlap with the true part</th><td>88%</td><td>83%</td></tr>
+      <tr><th>Time for one part</th><td>Under half a second</td><td>About 4.5 seconds</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>What this shows</h3>
+  <ul>
+    <li><strong>The most reliable of the eight, and by far the fastest from points.</strong></li>
+    <li><strong>From points, the overall shape is usually close.</strong> Small holes and fine details are what it gets wrong.</li>
+    <li><strong>From words it is nearly as reliable and a little less exact.</strong> 97% usable and 83% overlap, against 98% and 88%. It is also about ten times slower.</li>
+    <li><strong>Both are easier jobs than most other papers have.</strong> cadrille is shown the answer, as points or as an exact description, and has to rebuild it. Others have less to go on: CADFusion gets a loose sentence, and BrepGen gets nothing.</li>
+  </ul>
+</section>
+
+<section id="futurecad" data-title="FutureCAD">
+  <h2 class="paper-title"><span class="paper-name">FutureCAD</span> <span class="paper-tagline">A description goes in, a recipe with richer moves comes out</span></h2>
+  <dl class="paper-facts">
+    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#futurecad">FutureCAD in 2.4.B.1</a>{{cite:li2026highfidelitycadgenerationllmdriven}}</dd></div>
+    <div><dt>Goes in</dt><dd>A written description of a part.</dd></div>
+    <div><dt>Comes out</dt><dd>A recipe, written as CadQuery code. Besides sketch and extrude it may use four <a href="cad-papers-recipe.html#move-names">richer moves</a>: revolve, fillet, chamfer, and shell.</dd></div>
+    <div><dt>Built on</dt><dd>Qwen2.5 7B, a language model that was trained further, plus a small second network that finds the edges that a sentence points at.</dd></div>
+    <div><dt>Our test</dt><dd>100 descriptions picked at random from the authors' test set, with 2 answers each. That makes 200 results.</dd></div>
+    <div><dt>Result</dt><dd><strong>190 of 200 (95%)</strong> were usable solids. Under 1 second to write the recipe, about 7 seconds to build it.</dd></div>
+  </dl>
+
+  <h3>Task and result</h3>
+  <p>Four tasks in one picture. The model got a longer version of each description, with sizes. The short versions are in the table below.</p>
+  <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/futurecad-examples.png" title="Open this picture by itself"><img src="assets/cad-task-results/futurecad-examples.png" alt="Four pairs, the model&#x27;s part in blue above the intended part in grey. A: a base with a block and four half-discs, where the intended part has a grid of small domes and a slanted support. B: a block with rounded edges and a triangular piece, close to the intended part. C: a thin-walled cylinder with two holes, like the intended part. D: a flat plate with a ring, where the intended part is a curved arm" width="1380" height="750" loading="lazy"></a>
+    <figcaption>Blue: what FutureCAD built. Grey: the intended part. The labels use everyday words: "a spun profile" is a revolve, "rounded edges" is a fillet, and "hollowing" is a shell.</figcaption>
+  </figure>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>Task</th><th>What the description said</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><th>A</th><td>"The model consists of a rectangular base with hemispherical protrusions arranged in a grid and a vertical wall with a slanted triangular support connected to one side."</td><td>It used a revolve. The base, a wall, and round bumps are there. But the bumps are four large half-discs and not a grid of small domes, and no slanted support can be seen. Distance 25.8.</td></tr>
+      <tr><th>B</th><td>"The model features a cuboidal base with rounded edges, integrated with various geometric extensions including triangular and circular cutouts and protrusions."</td><td>It used a fillet. The block with rounded edges and the triangular piece are there. Distance 9.1.</td></tr>
+      <tr><th>C</th><td>"The model is a hollow cylindrical form with two circular holes on its curved surface. It has uniform wall thickness, and the holes are positioned at different heights along the vertical axis."</td><td>It used a shell. A thin-walled cylinder with two holes, as asked. The holes sit in other places than in the intended part. Distance 10.6.</td></tr>
+      <tr><th>D</th><td>"The model is a curved arm-like structure with circular features at the top and a large hole in the middle section."</td><td>It missed. The intended part is a curved arm, and the result is a flat plate with a ring. Distance 116.7.</td></tr>
+    </tbody>
+  </table></div>
+  <p>"Distance" measures how far the result is from the intended part. Lower is closer. A, B, and C are middle results among the answers that used that move. D is one of the worst results of the test.</p>
+  <p>The longer version is what gives the model its numbers. For C it reads: "The cylinder has a base diameter of approximately 431.8 and a height of 336.55. It features a shell thickness of 6.35. Two circular holes, each with a diameter of 19.05, are cut through the cylinder's surface. One hole is positioned near the top and the other near the bottom, vertically spaced by 254 units. The cylinder is symmetrically hollowed out, providing a seamless surface."</p>
+
+  <h3>The numbers</h3>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>What was checked</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><th>Usable solids</th><td>190 of 200 (95%)</td></tr>
+      <tr><th>Descriptions with at least one usable solid</th><td>99 of 100</td></tr>
+      <tr><th>Answers that used a richer move</th><td>22 of 200: revolve 18, fillet 2, shell 2, chamfer 0</td></tr>
+      <tr><th>Time for one part</th><td>Under 1 second to write the recipe, about 7 seconds to build it</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>What this shows</h3>
+  <ul>
+    <li><strong>As reliable as the best of the first four papers.</strong> It is also closer to the intended part than CADFusion was on its own test: a distance of 9 against 43. The two tests used different descriptions, so this is a hint and not a contest.</li>
+    <li><strong>It used the richer moves less often than the intended parts do.</strong> 24 of the 100 intended parts use a revolve, a fillet, a chamfer, or a shell. FutureCAD used a richer move for 11 of those 24.</li>
+    <li><strong>Revolve carried over. Fillet and chamfer mostly did not.</strong> Where the intended part has a revolve, FutureCAD also used one in 9 of 10 cases. Where it has a fillet or a chamfer, FutureCAD used one in 1 of 16 cases.</li>
+    <li><strong>So the gain came mainly from revolved shapes.</strong> In this small test it did not come from rounded or bevelled edges, which is the part of <a href="cad-papers-recipe.html#futurecad">FutureCAD</a> that needs the second network. With only 100 descriptions, treat this as a first impression.</li>
+  </ul>
+</section>
+
+<section id="cadena" data-title="CADENA">
+  <h2 class="paper-title"><span class="paper-name">CADENA</span> <span class="paper-tagline">A shape goes in, a recipe comes out one move at a time</span></h2>
+  <dl class="paper-facts">
+    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#cadena">CADENA in 2.4.B.1</a>{{cite:kabisov2026cadenastepwisecadreverse}}</dd></div>
+    <div><dt>Goes in</dt><dd>The shape of a part, as a mesh and a picture.</dd></div>
+    <div><dt>Comes out</dt><dd>A recipe that rebuilds it. The model does not write the whole recipe in one go. It adds one move, looks at what it has built so far next to the target, and then decides the next move. It may use up to 20 moves.</dd></div>
+    <div><dt>Built on</dt><dd>Qwen2-VL 2B, a language model that also reads pictures, trained further.</dd></div>
+    <div><dt>Our test</dt><dd>200 parts from the authors' own benchmark, with one try each. They are real mechanical parts: gears, housings, shafts, and fasteners.</dd></div>
+    <div><dt>Result</dt><dd><strong>190 of 200 (95%)</strong> were usable solids. About 4 seconds for one part.</dd></div>
+  </dl>
+
+  <h3>Task and result</h3>
+  <div class="task-pair">
+    <p><span class="task-tag">Task</span> Rebuild the grey part, one move at a time.</p>
+    <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/cadena-steps.png" title="Open this picture by itself"><img src="assets/cad-task-results/cadena-steps.png" alt="Eight small pictures in a row. First the grey part to copy: a flat bar on a post with a foot. Then the build after each of seven moves in blue: the bar, then the foot, then the post that joins them, then small added details. The last one, in green, is the final copy and looks like the grey part" width="2520" height="375" loading="lazy"></a>
+    <figcaption>Grey: the part to copy. Blue: the build after each move. Green: the final result, after 7 moves.</figcaption>
+  </figure>
+    <p><span class="task-tag">Result</span> A close copy in 7 moves. The big pieces come first: the bar, the foot, then the post that joins them. The small details come last.</p>
+  </div>
+  <div class="task-pair">
+    <p><span class="task-tag">Task</span> Rebuild four parts from the benchmark.</p>
+    <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/cadena-examples.png" title="Open this picture by itself"><img src="assets/cad-task-results/cadena-examples.png" alt="Four parts to copy in grey, with CADENA&#x27;s copy in green below each. A drum with holes: 99% overlap. A motor-like body: 90% overlap, with the fine ribs gone. A gear with slanted teeth: 78% overlap, and the copy is a plain ring with no teeth. A housing full of detail: 4% overlap, though the copy has a similar outline" width="1650" height="810" loading="lazy"></a>
+    <figcaption>Grey: the part to copy. Green: CADENA's copy. "Overlap" is how much of the volume the copy and the target share.</figcaption>
+  </figure>
+    <p><span class="task-tag">Result</span> From one of the best copies on the left to one of the lowest scores on the right: 99%, 90%, 78%, and 4% overlap.</p>
+  </div>
+
+  <h3>The numbers</h3>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>What was checked</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><th>Usable solids</th><td>190 of 200 (95%)</td></tr>
+      <tr><th>The 10 failures</th><td>7 gave no result, and 3 were not closed solids</td></tr>
+      <tr><th>Average overlap with the true part</th><td>81%. Half of the parts are above 90%.</td></tr>
+      <tr><th>Time for one part</th><td>About 4 seconds</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>What this shows</h3>
+  <ul>
+    <li><strong>The test parts are much harder than cadrille's.</strong> These are real mechanical parts, and cadrille's are simple ones. So 81% overlap here and 88% for cadrille cannot be compared.</li>
+    <li><strong>It gets the body right and drops detail.</strong> The gear came back as a plain ring. Gear is one of the ten moves that <a href="cad-papers-recipe.html#cadena">CADENA</a> knows, but this copy has no teeth.</li>
+    <li><strong>The overlap score can be harsh.</strong> The housing on the right scored 4%, yet it looks close by eye. We did not find out why. A copy that is a little shifted, or hollow where the target is solid, would score like that.</li>
+  </ul>
+</section>
+
+<section id="next" data-title="Where to read next">
+  <h2>Where to read next</h2>
+  <p><a href="cad-task-results-brep.html#chapter-start">Part 2</a> has the results for the two B-rep papers that could be run. <a href="cad-task-results.html#summary">The overview</a> puts all eight tests in one table.</p>
+</section>

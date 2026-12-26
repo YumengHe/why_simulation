@@ -1,0 +1,32 @@
+{
+ "A": {
+  "uid": "0003_00039506_Part8",
+  "caption": "Design a rectangular prism with dimensions 38.10 mm x 355.60 mm x 38.10 mm. Include chamfers on two opposite corners. Ensure uniform walls without additional features like holes or indentations. Maintain symmetrical profiles across all visible faces.",
+  "cd_x1000": "0.244",
+  "faces": "6"
+ },
+ "B": {
+  "uid": "0010_00108214_Part21",
+  "caption": "Tall rectangular prism with chamfered top edge and slight taper towards the base.",
+  "cd_x1000": "3.134",
+  "faces": "6"
+ },
+ "C": {
+  "uid": "0019_00199696_Part73",
+  "caption": "Rectangular prism with chamfered edges, dimensions: length 6.00 mm, width 11.87 mm, height 2.00 mm. Uniform thickness throughout, smooth surfaces with angled corners. No additional features such as holes or notches present.",
+  "cd_x1000": "16.583",
+  "faces": "6"
+ },
+ "D": {
+  "uid": "0020_00205505_Part3179",
+  "caption": "Design a cylindrical container with a flat top featuring a central hole. Include rounded edges on the rim and base, maintaining symmetry. Dimensions: length and width 309.29 mm, height 101.60 mm. Ensure a smooth fillet between surfaces. Single circular opening at the center of the top face.",
+  "cd_x1000": "91.049",
+  "faces": "8"
+ },
+ "E": {
+  "uid": "0007_00072372_Part208",
+  "caption": "A rectangular prism with chamfered corners and edges, featuring uniform thickness and smooth surfaces on both top and bottom faces.",
+  "cd_x1000": "172.24",
+  "faces": "6"
+ }
+}

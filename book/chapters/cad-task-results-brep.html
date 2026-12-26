@@ -1,0 +1,143 @@
+<header class="chapter-header" id="chapter-start">
+  <h1><span class="chapter-number">2.4.C.2</span> Part 2: results for the B-rep papers</h1>
+  <p class="lead">Seven papers write a B-rep. Two of them could be run so far: BrepGen and NURBGen. Both had to do the thing that a recipe paper gets for free: make faces that close up into a solid. This part shows how often that worked and what a failure looks like. The words "usable solid", "intended part", and "try" are explained in <a href="cad-task-results.html#words">the overview</a>.</p>
+</header>
+
+<section id="brep-results-overview" data-title="The two tests side by side">
+  <h2>The two tests side by side</h2>
+  <div class="table-scroll" style="--cols:4"><table class="learning-table">
+    <thead><tr><th>Paper</th><th>The job in the test</th><th>Usable solids</th><th>Where it fails</th></tr></thead>
+    <tbody>
+      <tr><th><a href="#brepgen">BrepGen</a></th><td>Invent a part from nothing</td><td>40 of 64 (63%)</td><td>The faces it made do not line up, so they cannot be joined: 22 of 64</td></tr>
+      <tr><th><a href="#nurbgen">NURBGen</a></th><td>Description to faces</td><td>53 of 100 (53%), after a joining step that we added</td><td>The faces come out loose, and only about half of the sets close up</td></tr>
+    </tbody>
+  </table></div>
+  <p>The other five B-rep papers are listed under <a href="cad-task-results.html#not-tested">papers not tested yet</a>.</p>
+</section>
+
+<section id="brepgen" data-title="BrepGen">
+  <h2 class="paper-title"><span class="paper-name">BrepGen</span> <span class="paper-tagline">Nothing goes in, a new B-rep comes out</span></h2>
+  <dl class="paper-facts">
+    <div><dt>The paper</dt><dd><a href="cad-papers-brep.html#brepgen">BrepGen in 2.4.B.2</a>{{cite:xu2024brepgenbrepgenerativediffusion}}</dd></div>
+    <div><dt>Goes in</dt><dd>Nothing. You press go and it invents a part, like an image generator with no prompt. You cannot tell it what to make.</dd></div>
+    <div><dt>Comes out</dt><dd>A B-rep: faces, edges, and corners, joined into one solid and saved as a CAD file.</dd></div>
+    <div><dt>Built on</dt><dd>Its own diffusion models. No language model.</dd></div>
+    <div><dt>Our test</dt><dd>64 tries with the model that was trained on DeepCAD parts.</dd></div>
+    <div><dt>Result</dt><dd><strong>40 of 64 (63%)</strong> were usable solids. About 8 seconds for one try.</dd></div>
+  </dl>
+
+  <h3>Task and result</h3>
+  <div class="task-pair">
+    <p><span class="task-tag">Task</span> Invent a part.</p>
+    <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/brepgen-grid.png" title="Open this picture by itself"><img src="assets/cad-task-results/brepgen-grid.png" alt="Ten blue solids, each with its number of faces. Top row: five detailed parts with 16 to 20 faces, such as brackets, a plate with holes, and mounts. Bottom row: two parts with 12 faces, two plain rings with 6 faces, and a flat bar with 6 faces" width="1663" height="729" loading="lazy"></a>
+    <figcaption>Ten of the 40 usable solids: the five with the most faces, two from the middle, and three of the plainest.</figcaption>
+  </figure>
+    <p><span class="task-tag">Result</span> The detailed ones look like real machine parts: brackets, plates with holes, mounts. The plain ones are a ring or a flat bar.</p>
+  </div>
+
+  <h3>How a try ends</h3>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>Outcome</th><th>Count</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><th>A usable solid</th><td>40 of 64 (63%)</td><td>It passed all three checks below.</td></tr>
+      <tr><th>A solid with a flaw</th><td>2 of 64</td><td>A file was saved, but it failed a check.</td></tr>
+      <tr><th>Nothing</th><td>22 of 64</td><td>The model gave up before it saved anything.</td></tr>
+    </tbody>
+  </table></div>
+  <p>A script made the three checks, one after another.</p>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>Check</th><th>Tries that got this far</th></tr></thead>
+    <tbody>
+      <tr><th>1. A part file was saved at all</th><td>42 of 64</td></tr>
+      <tr><th>2. The <a href="cad-papers.html#cad-kernel">CAD kernel</a>'s own check passed. It looks for things like faces that do not meet.</th><td>41 of 64</td></tr>
+      <tr><th>3. The surface is sealed, with no gaps</th><td>40 of 64</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Failure 1: nothing comes out</h3>
+  <p>BrepGen makes the faces as separate pieces. A last step then joins them along their shared edges and corners into one solid. <a href="cad-papers-brep.html#brepgen">2.4.B.2</a> calls this the merge step: nobody tells two faces that they are neighbors, so their borders must simply come out in the same place. When they do, the pieces join.</p>
+  <figure class="equation-figure result-figure" style="max-width:506px">
+    <a class="figure-zoom" href="assets/cad-task-results/brepgen-joined.png" title="Open this picture by itself"><img src="assets/cad-task-results/brepgen-joined.png" alt="Left: eight flat face pieces in different colors, floating close to each other. Right: the same pieces joined into one blue solid, a hexagon prism" width="860" height="464" loading="lazy"></a>
+    <figcaption>When it works. Left: the 8 faces that the model made, each in its own color. Right: the same faces after the join. The picture calls the faces "surface pieces".</figcaption>
+  </figure>
+  <p>When neighboring faces do not line up, the join fails and nothing is saved. This happened in 22 of 64 tries. In 18 of the 22 the corners did not line up. In 3 the edges did not. In 1 the pieces could not be closed into a solid.</p>
+  <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/brepgen-nothing.png" title="Open this picture by itself"><img src="assets/cad-task-results/brepgen-nothing.png" alt="Four sets of loose face pieces in many colors, with 16, 22, 17, and 18 pieces. In each set the sheets cross or leave gaps and do not form a closed shape" width="1650" height="451" loading="lazy"></a>
+    <figcaption>Four tries that gave nothing. Each color is one face that the model made. The faces are rough sheets that should be trimmed and joined where they meet, and here they did not line up.</figcaption>
+  </figure>
+  <p>The first failed tries left no files behind. So these four come from a short second run that was made only for this picture: 32 new tries, of which 11 gave nothing.</p>
+
+  <h3>Failure 2: a solid with a flaw</h3>
+  <figure class="equation-figure result-figure" style="max-width:643px">
+    <a class="figure-zoom" href="assets/cad-task-results/brepgen-flawed.png" title="Open this picture by itself"><img src="assets/cad-task-results/brepgen-flawed.png" alt="Two orange solids with red marks. Left: a flat ring with a long red seam along its top, labelled as failing the software&#x27;s error check. Right: a thin plate with a short red line along one end, labelled as not sealed" width="1093" height="566" loading="lazy"></a>
+    <figcaption>The two flawed solids of the test. Red marks the places where the surface is open.</figcaption>
+  </figure>
+  <p>Left: a ring with a long open seam. It also failed the kernel's check. Right: a plate with a small gap along one end. Both look fine from far away, and neither is a solid.</p>
+
+  <h3>What this shows</h3>
+  <ul>
+    <li><strong>The good results look like real machine parts.</strong></li>
+    <li><strong>About one try in three fails, almost always by giving nothing.</strong> Once a solid does come out, it is nearly always sound: 40 of 42.</li>
+    <li><strong>Many results are very simple.</strong> 16 of the 40 usable solids have only 6 faces, such as a flat bar or a plain ring.</li>
+    <li><strong>The weak point is the join.</strong> The faces are made first and have to agree afterwards. Later papers work on exactly this step. <a href="cad-papers-brep.html#hidigen">HiDiGen</a> plans which faces touch before it shapes them, and <a href="cad-papers-brep.html#autobrep">AutoBrep</a> writes the connections into the same stream as the faces.</li>
+  </ul>
+</section>
+
+<section id="nurbgen" data-title="NURBGen">
+  <h2 class="paper-title"><span class="paper-name">NURBGen</span> <span class="paper-tagline">A description goes in, free curved faces come out</span></h2>
+  <dl class="paper-facts">
+    <div><dt>The paper</dt><dd><a href="cad-papers-brep.html#nurbgen">NURBGen in 2.4.B.2</a>{{cite:usama2025nurbgenhighfidelitytexttocadgeneration}}</dd></div>
+    <div><dt>Goes in</dt><dd>A written description of a part.</dd></div>
+    <div><dt>Comes out</dt><dd>A list of the part's faces. A language model writes each face out as numbers. There is no recipe, so any face shape is possible.</dd></div>
+    <div><dt>Built on</dt><dd>Qwen3 4B, a language model that was trained further.</dd></div>
+    <div><dt>Our test</dt><dd>100 descriptions picked at random from the authors' test set, with one answer each.</dd></div>
+    <div><dt>Result</dt><dd><strong>53 of 100 (53%)</strong> became a closed solid, after a joining step that we added. About 200 seconds for one part.</dd></div>
+  </dl>
+
+  <h3>Task and result</h3>
+  <p>Five tasks in one picture, from one of the closest results to one of the worst.</p>
+  <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/nurbgen-examples.png" title="Open this picture by itself"><img src="assets/cad-task-results/nurbgen-examples.png" alt="Five pairs, NURBGen&#x27;s faces in blue above the intended part in grey. A: a long thin bar, very close to the intended bar. B: a tall thin bar, close to the intended one. C: a chunky block with a bevelled corner, where the intended part is a flatter slab. D: a round flat container, where the grey picture shows a flat bar. E: a large tall box, where the intended part is a small thin bar" width="1725" height="750" loading="lazy"></a>
+    <figcaption>Blue: the faces that NURBGen wrote. Grey: the intended part, rebuilt from the dataset with the authors' own program.</figcaption>
+  </figure>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>Task</th><th>What the description said</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><th>A</th><td>"Design a rectangular prism with dimensions 38.10 mm x 355.60 mm x 38.10 mm. Include chamfers on two opposite corners. Ensure uniform walls without additional features like holes or indentations. Maintain symmetrical profiles across all visible faces."</td><td>One of the closest. A long bar with chamfered corners, as asked. 6 faces. Distance 0.24.</td></tr>
+      <tr><th>B</th><td>"Tall rectangular prism with chamfered top edge and slight taper towards the base."</td><td>Better than typical. A tall thin bar. 6 faces. Distance 3.1.</td></tr>
+      <tr><th>C</th><td>"Rectangular prism with chamfered edges, dimensions: length 6.00 mm, width 11.87 mm, height 2.00 mm. Uniform thickness throughout, smooth surfaces with angled corners. No additional features such as holes or notches present."</td><td>Typical. The right kind of part, a block with a chamfer, but too thick for the sizes given. 6 faces. Distance 16.6.</td></tr>
+      <tr><th>D</th><td>"Design a cylindrical container with a flat top featuring a central hole. Include rounded edges on the rim and base, maintaining symmetry. Dimensions: length and width 309.29 mm, height 101.60 mm. Ensure a smooth fillet between surfaces. Single circular opening at the center of the top face."</td><td>Worse than typical by the score, but the score is unfair here. The result is round, as the description asks. The grey "intended part" is a flat bar and does not match its own description. 8 faces. Distance 91.0.</td></tr>
+      <tr><th>E</th><td>"A rectangular prism with chamfered corners and edges, featuring uniform thickness and smooth surfaces on both top and bottom faces."</td><td>One of the worst. A large box where the intended part is a small thin bar. The description gives no sizes. 6 faces. Distance 172.2.</td></tr>
+    </tbody>
+  </table></div>
+  <p>"Distance" measures how far the result is from the intended part. Lower is closer. The five tasks sit at the 10%, 25%, 50%, 75%, and 95% marks when all results are sorted by distance.</p>
+
+  <h3>The numbers</h3>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>What was checked</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><th>Answers that could be rebuilt into faces</th><td>97 of 100. 2 were cut off before the end.</td></tr>
+      <tr><th>Faces pass the <a href="cad-papers.html#cad-kernel">CAD kernel</a>'s check</th><td>91 of 100</td></tr>
+      <tr><th>Closed solid, straight from the authors' program</th><td>0 of 100. The program never joins the faces.</td></tr>
+      <tr><th>Closed solid after our joining step</th><td>53 of 100</td></tr>
+      <tr><th>The same joining step on the dataset's own intended parts</th><td>49 of 100</td></tr>
+      <tr><th>Time for one part</th><td>About 200 seconds</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>What this shows</h3>
+  <ul>
+    <li><strong>The released program gives loose faces and not a solid.</strong> <a href="cad-papers-brep.html#nurbgen">2.4.B.2</a> describes a last step where a CAD library sews the faces together. In our run the released program stopped before that. This is true for the dataset's own intended parts too, so 0 of 100 says nothing about the model.</li>
+    <li><strong>So we added one step.</strong> It sews the faces together and checks that the result is closed. With it, 53 of 100 answers became a closed solid. The intended parts themselves reach 49 of 100. So the model's faces fit together about as well as its training data does.</li>
+    <li><strong>Faces that are fine one by one are not yet a solid.</strong> 91 of 100 answers pass the kernel's check, and only 53 close up.</li>
+    <li><strong>The shapes are simple.</strong> Half of the results have 6 faces or fewer. Four of the five descriptions above are plain blocks with chamfered corners. The typical distance is 17, in the same range as FutureCAD's 9 on its own test.</li>
+    <li><strong>It is very slow.</strong> About 200 seconds for one part, against seconds for the recipe papers, because every face is written out number by number.</li>
+    <li><strong>The distance score is rough.</strong> Some intended parts did not rebuild cleanly either, as task D shows.</li>
+  </ul>
+</section>
+
+<section id="next" data-title="Where to read next">
+  <h2>Where to read next</h2>
+  <p><a href="cad-task-results-recipe.html#chapter-start">Part 1</a> has the results for the six recipe papers. <a href="cad-task-results.html#not-tested">The overview</a> lists the five B-rep papers that have no result yet. Three of them can be run next.</p>
+</section>

@@ -1,0 +1,172 @@
+{
+ "figures": [
+  {
+   "file": "flexcad-examples.png",
+   "width": 1650,
+   "height": 1230,
+   "paper": "flexcad",
+   "script": "cad_task_results/server/make_batch2_figures.py",
+   "sha256": "00cd69c13e015f9c411cd6c863ec84b1ce4e727db9c04baa20853ae4b39e512a"
+  },
+  {
+   "file": "cadfusion-a.png",
+   "width": 857,
+   "height": 461,
+   "paper": "cadfusion",
+   "script": "cad_task_results/server/make_figures.py",
+   "sha256": "2932fa5d0808344421665f53d9236ed0552566a190600bd9f17452534c5e83f0"
+  },
+  {
+   "file": "cadfusion-b.png",
+   "width": 857,
+   "height": 461,
+   "paper": "cadfusion",
+   "script": "cad_task_results/server/make_figures.py",
+   "sha256": "078e827cb89ade94c09eff65e585d99de9749cbcaedaec3875d1ca817691a2dd"
+  },
+  {
+   "file": "cadfusion-c.png",
+   "width": 857,
+   "height": 461,
+   "paper": "cadfusion",
+   "script": "cad_task_results/server/make_figures.py",
+   "sha256": "b1ba21574fb5ef9da1fc1b527a116f1b911912b303db96029cbae9c8338d2107"
+  },
+  {
+   "file": "cadfusion-five-tries.png",
+   "width": 1663,
+   "height": 372,
+   "paper": "cadfusion",
+   "script": "cad_task_results/server/make_figures.py",
+   "sha256": "ddf02ba6adec847ab272b8ef023bcc9f4d0fb275f21a11c92127718393c9c135"
+  },
+  {
+   "file": "cadfusion-five-tries-varied.png",
+   "width": 1663,
+   "height": 372,
+   "paper": "cadfusion",
+   "script": "cad_task_results/server/make_tries_figure.py",
+   "sha256": "f2e5b2407de06d6a4660a9507ae9fac238d65ba7b2bc8e15ac10ccd0cbdd2d58"
+  },
+  {
+   "file": "cadeditor-a.png",
+   "width": 1279,
+   "height": 461,
+   "paper": "cad-editor",
+   "script": "cad_task_results/server/make_figures.py",
+   "sha256": "91a81e5029afbee9304b37d9a6368ce40a2642448a633f9d404e16d2f2e43af9"
+  },
+  {
+   "file": "cadeditor-b.png",
+   "width": 1279,
+   "height": 461,
+   "paper": "cad-editor",
+   "script": "cad_task_results/server/make_figures.py",
+   "sha256": "c3a8fb0b186cdb9dcef17bd856848d6664432184588d14c6221e5e4112781a24"
+  },
+  {
+   "file": "cadeditor-c.png",
+   "width": 1279,
+   "height": 461,
+   "paper": "cad-editor",
+   "script": "cad_task_results/server/make_figures.py",
+   "sha256": "e3ac5b6c5a1925d71643300ce6e51a3e0ce412a183382b3f141a8e30a154d275"
+  },
+  {
+   "file": "cadrille-examples.png",
+   "width": 1252,
+   "height": 1221,
+   "paper": "cadrille",
+   "script": "cad_task_results/server/make_figures.py",
+   "sha256": "e977e8b31248abd395b8cdedd6c19b875965517b21b8197a90813f5f171aea7c"
+  },
+  {
+   "file": "cadrille-dots-vs-text.png",
+   "width": 1252,
+   "height": 1221,
+   "paper": "cadrille",
+   "script": "cad_task_results/server/make_fail_figures.py",
+   "sha256": "e7dccf76510904d6f1b9e2620509acf0468c57ad0eb88a51b6c29ec755fa2d5d"
+  },
+  {
+   "file": "futurecad-examples.png",
+   "width": 1380,
+   "height": 750,
+   "paper": "futurecad",
+   "script": "cad_task_results/server/make_futurecad_figures.py",
+   "sha256": "fa64878281053246e12effafa5074b76b0e12ed1032b2c48d26d0dd79f6ba937"
+  },
+  {
+   "file": "cadena-steps.png",
+   "width": 2520,
+   "height": 375,
+   "paper": "cadena",
+   "script": "cad_task_results/server/make_batch2_figures.py",
+   "sha256": "710ba1b7683ff8b0df55abdf6a243adf46edeb8dfc619fde2fbf297b16a6e47b"
+  },
+  {
+   "file": "cadena-examples.png",
+   "width": 1650,
+   "height": 810,
+   "paper": "cadena",
+   "script": "cad_task_results/server/make_batch2_figures.py",
+   "sha256": "c30a3be6218b159807bb14045512eb1840217b2d828e4543a8053d000b571366"
+  },
+  {
+   "file": "brepgen-grid.png",
+   "width": 1663,
+   "height": 729,
+   "paper": "brepgen",
+   "script": "cad_task_results/server/make_figures.py",
+   "sha256": "680681d06c16aaf8a84202e3a801b7a680470e3ce51c5902b112cd8c2e769be0"
+  },
+  {
+   "file": "brepgen-joined.png",
+   "width": 860,
+   "height": 464,
+   "paper": "brepgen",
+   "script": "cad_task_results/server/make_fail_figures.py",
+   "sha256": "483556d40d27d208734e1b3d45f2b404cb76072638767b4da3b9b243f70d46b8"
+  },
+  {
+   "file": "brepgen-nothing.png",
+   "width": 1650,
+   "height": 451,
+   "paper": "brepgen",
+   "script": "cad_task_results/server/make_fail_figures.py",
+   "sha256": "43362ee3212837a9d53b0b66317a8a5a3529939afe6cb69d9bef376b6523d146"
+  },
+  {
+   "file": "brepgen-flawed.png",
+   "width": 1093,
+   "height": 566,
+   "paper": "brepgen",
+   "script": "cad_task_results/server/make_fail_figures.py",
+   "sha256": "cb045a9e8a45a1f92d147eb63a5b7450c642fa708a3bd698ccfe37fed3bad16d"
+  },
+  {
+   "file": "nurbgen-examples.png",
+   "width": 1725,
+   "height": 750,
+   "paper": "nurbgen",
+   "script": "cad_task_results/server/make_nurbgen_figures.py",
+   "sha256": "3b7da804658c82504b2c5869eb62a1b4791dd654b9be1812583b6ba322c6e945"
+  },
+  {
+   "file": "usable-solids.svg",
+   "width": 600,
+   "height": 414,
+   "script": "prepare_cad_task_results.py",
+   "shares": {
+    "flexcad": 75,
+    "cadfusion": 85,
+    "cad-editor": 94,
+    "cadrille": 98,
+    "futurecad": 95,
+    "cadena": 95,
+    "brepgen": 63,
+    "nurbgen": 53
+   }
+  }
+ ]
+}

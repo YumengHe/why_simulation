@@ -1,0 +1,37 @@
+{
+ "sketch": [
+  "93",
+  "43"
+ ],
+ "extrusion": [
+  "28",
+  "61"
+ ],
+ "face": [
+  "39",
+  "23"
+ ],
+ "cadena_steps": "datasets_MCB_A_00047119",
+ "cadena_examples": [
+  [
+   "TMCAD_shaft_359",
+   "shafts_and_bushings",
+   98.6
+  ],
+  [
+   "datasets_MCB_A_00026204",
+   "springs_and_fasteners",
+   90.3
+  ],
+  [
+   "TMCAD_gear_697",
+   "gears_and_bearings",
+   78.0
+  ],
+  [
+   "datasets_MCB_A_00025821",
+   "housings_and_frames",
+   4.1
+  ]
+ ]
+}

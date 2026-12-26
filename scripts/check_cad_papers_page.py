@@ -62,7 +62,7 @@ for paper in data['papers']:
     if section.count('<h3>The equations</h3>') != 1 or 'in simple words</h3>' in section:
         problems.append(f'{paper["name"]}: the equations part is not headed "The equations"')
     # another paper named in a paragraph, list item, table cell, or caption is a link at least once there
-    names = [other['name'] for other in data['papers'] if other['id'] != paper['id']] + ['Text2CAD', 'CAD-Recode', 'DeepCAD', 'SkexGen', 'Hnc-CAD', 'Point2CAD', 'DTGBrepGen', 'HoLa', 'CAD-LLaMA']
+    names = [other['name'] for other in data['papers'] if other['id'] != paper['id']] + ['Text2CAD', 'CAD-Recode', 'DeepCAD', 'SkexGen', 'Hnc-CAD', 'Point2CAD', 'DTGBrepGen', 'HoLa', 'CAD-Llama']
     for block in re.findall(r'<(?:p|li|td|th|figcaption)\b[^>]*>(.*?)</(?:p|li|td|th|figcaption)>', re.sub(r'<(pre|code)\b.*?</\1>', '', section, flags=re.S), re.S):
         for name in names:
             if re.search(rf'(?<![A-Za-z0-9-]){re.escape(name)}(?![A-Za-z0-9])', re.sub(r'<[^>]+>', ' ', block)) and f'>{name}</a>' not in block:
@@ -257,6 +257,25 @@ if manifest['parameters']['nurbs-weights.svg']['max_distance_error_from_unit_cir
     problems.append('the w = 0.707 curve is no longer an exact circle arc')
 if manifest['parameters']['caddreamer-snap.svg']['after_deg'] != [90.0, 90.0, 60.0]:
     problems.append('tidy-up example changed')
+
+# every paper is cited in its own section and in the summary table, and every arXiv link to a work
+# that is in the reference file is cited on the page that links to it
+bib = (ROOT / 'book/references.bib').read_text()
+key_by_arxiv = {eprint: key for key, eprint in re.findall(r'@\w+\{([^,\s]+),(?:(?!\n@).)*?eprint\s*=\s*\{([^}]+)\}', bib, re.S)}
+for paper in data['papers']:
+    marker = '{{cite:' + key_by_arxiv.get(paper['arxiv_id'], 'no entry in references.bib') + '}}'
+    match = re.search(rf'<section id="{re.escape(paper["id"])}" data-title="[^"]*">(.*?)</section>', raw, re.S)
+    if not match or f'arXiv:{paper["arxiv_id"]}</a>{marker}' not in match.group(1):
+        problems.append(f'{paper["name"]}: its section does not cite it after the arXiv link')
+    if f'{paper["name"]}</a>{marker}</th>' not in sources['cad-papers.html']:
+        problems.append(f'{paper["name"]} is not cited in the summary table')
+for name, html in sources.items():
+    for arxiv_id in sorted(set(re.findall(r'href="https://arxiv\.org/abs/([0-9.]+)"', html))):
+        if arxiv_id in key_by_arxiv and '{{cite:' + key_by_arxiv[arxiv_id] + '}}' not in html:
+            problems.append(f'{name} links to arXiv:{arxiv_id} but does not cite it')
+    for key in re.findall(r'\{\{cite:([^}]+)\}\}', html):
+        if not re.search(r'@\w+\{%s,' % re.escape(key), bib):
+            problems.append(f'{name} cites {key}, which is not in references.bib')
 
 if problems:
     sys.exit('cad-papers page check failed:\n- ' + '\n- '.join(problems))

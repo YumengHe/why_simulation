@@ -1,0 +1,91 @@
+{
+  "about": "Counts from running the papers' released code on the test server, 9 and 12 December 2026. They are copied from the report that the runs produced (CAD_tools_summary.pdf); the per-sample files stay on the server. check_cad_task_results_page.py compares the three Task results pages with this file.",
+  "tested": {"batch_1": "9 December 2026", "batch_2": "12 December 2026"},
+  "papers": [
+    {
+      "id": "flexcad", "name": "FlexCAD", "form": "recipe", "batch": 2, "page": "cad-task-results-recipe.html",
+      "built_on": "Llama-3 8B", "tries": 300, "usable": 226, "time": "about 5 seconds",
+      "by_blank": [
+        {"blank": "A sketch", "tries": 100, "usable": 72, "same_as_original": 3},
+        {"blank": "An extrude", "tries": 100, "usable": 87, "same_as_original": 1},
+        {"blank": "One face of a sketch", "tries": 100, "usable": 67, "same_as_original": 3}
+      ],
+      "same_as_original": 7
+    },
+    {
+      "id": "cadfusion", "name": "CADFusion", "form": "recipe", "batch": 1, "page": "cad-task-results-recipe.html",
+      "built_on": "Llama-3 8B", "tries": 500, "usable": 427, "time": "about 3 seconds",
+      "descriptions": 100, "tries_each": 5, "descriptions_with_a_usable_solid": 96,
+      "five_answers": {"compared": 94, "nearly_the_same": 29, "somewhat_different": 23, "clearly_different": 42},
+      "distance": 43
+    },
+    {
+      "id": "cad-editor", "name": "CAD-Editor", "form": "recipe", "batch": 1, "page": "cad-task-results-recipe.html",
+      "built_on": "Llama-3 8B", "tries": 100, "usable": 94, "time": "about 17 seconds",
+      "unchanged": 0, "identical_to_reference": 3, "looked_at_by_eye": 12
+    },
+    {
+      "id": "cadrille", "name": "cadrille", "form": "recipe", "batch": 1, "page": "cad-task-results-recipe.html",
+      "built_on": "Qwen2-VL 2B", "tries": 500, "usable": 488, "time": "under half a second",
+      "overlap": 88, "points": 256, "compared_for_pictures": 150,
+      "from_words": {"tries": 500, "usable": 486, "overlap": 83, "time": "about 4.5 seconds"}
+    },
+    {
+      "id": "futurecad", "name": "FutureCAD", "form": "recipe", "batch": 2, "page": "cad-task-results-recipe.html",
+      "built_on": "Qwen2.5 7B", "tries": 200, "usable": 190, "time": "under 1 second to write the recipe, about 7 seconds to build it",
+      "descriptions": 100, "tries_each": 2, "descriptions_with_a_usable_solid": 99,
+      "richer_moves": {"answers": 22, "revolve": 18, "fillet": 2, "shell": 2, "chamfer": 0},
+      "intended_with_richer_move": 24, "carried_over": 11,
+      "revolve_carried": [9, 10], "fillet_chamfer_carried": [1, 16],
+      "distance": 9
+    },
+    {
+      "id": "cadena", "name": "CADENA", "form": "recipe", "batch": 2, "page": "cad-task-results-recipe.html",
+      "built_on": "Qwen2-VL 2B", "tries": 200, "usable": 190, "time": "about 4 seconds",
+      "failures": {"no_result": 7, "not_closed": 3}, "overlap": 81, "most_moves": 20
+    },
+    {
+      "id": "brepgen", "name": "BrepGen", "form": "brep", "batch": 1, "page": "cad-task-results-brep.html",
+      "built_on": "its own diffusion models", "tries": 64, "usable": 40, "time": "about 8 seconds",
+      "flawed": 2, "nothing": 22,
+      "checks": {"file_saved": 42, "kernel_check_passed": 41, "sealed": 40},
+      "nothing_because": {"corners": 18, "edges": 3, "not_closed": 1},
+      "usable_with_six_faces": 16,
+      "rerun_for_pictures": {"tries": 32, "nothing": 11}
+    },
+    {
+      "id": "nurbgen", "name": "NURBGen", "form": "brep", "batch": 2, "page": "cad-task-results-brep.html",
+      "built_on": "Qwen3 4B", "tries": 100, "usable": 53, "time": "about 200 seconds", "star": true,
+      "rebuilt": 97, "cut_off": 2, "kernel_check_passed": 91, "closed_without_joining": 0,
+      "intended_parts_closed_after_joining": 49, "distance": 17
+    }
+  ],
+  "not_tested": [
+    {"id": "caddreamer", "name": "CADDreamer", "page": "cad-papers-brep.html", "code": "https://github.com/lidan233/CADDreamer"},
+    {"id": "autobrep", "name": "AutoBrep", "page": "cad-papers-brep.html", "code": "https://github.com/AutodeskAILab/AutoBrep"},
+    {"id": "b-repler", "name": "B-repLer", "page": "cad-papers-brep.html", "code": "https://github.com/yilinliu77/Brepler"},
+    {"id": "brepgaussian", "name": "BrepGaussian", "page": "cad-papers-brep.html", "code": null},
+    {"id": "hidigen", "name": "HiDiGen", "page": "cad-papers-brep.html", "code": null}
+  ],
+  "figures": [
+    {"file": "flexcad-examples.png", "from": "flexcad_examples.png", "script": "make_batch2_figures.py", "paper": "flexcad"},
+    {"file": "cadfusion-a.png", "from": "cadfusion_a.png", "script": "make_figures.py", "paper": "cadfusion"},
+    {"file": "cadfusion-b.png", "from": "cadfusion_b.png", "script": "make_figures.py", "paper": "cadfusion"},
+    {"file": "cadfusion-c.png", "from": "cadfusion_c.png", "script": "make_figures.py", "paper": "cadfusion"},
+    {"file": "cadfusion-five-tries.png", "from": "cadfusion_five_tries.png", "script": "make_figures.py", "paper": "cadfusion"},
+    {"file": "cadfusion-five-tries-varied.png", "from": "cadfusion_five_tries_varied.png", "script": "make_tries_figure.py", "paper": "cadfusion"},
+    {"file": "cadeditor-a.png", "from": "cadeditor_a.png", "script": "make_figures.py", "paper": "cad-editor"},
+    {"file": "cadeditor-b.png", "from": "cadeditor_b.png", "script": "make_figures.py", "paper": "cad-editor"},
+    {"file": "cadeditor-c.png", "from": "cadeditor_c.png", "script": "make_figures.py", "paper": "cad-editor"},
+    {"file": "cadrille-examples.png", "from": "cadrille_examples.png", "script": "make_figures.py", "paper": "cadrille"},
+    {"file": "cadrille-dots-vs-text.png", "from": "cadrille_dots_vs_text.png", "script": "make_fail_figures.py", "paper": "cadrille"},
+    {"file": "futurecad-examples.png", "from": "futurecad_examples.png", "script": "make_futurecad_figures.py", "paper": "futurecad"},
+    {"file": "cadena-steps.png", "from": "cadena_steps.png", "script": "make_batch2_figures.py", "paper": "cadena"},
+    {"file": "cadena-examples.png", "from": "cadena_examples.png", "script": "make_batch2_figures.py", "paper": "cadena"},
+    {"file": "brepgen-grid.png", "from": "brepgen_grid.png", "script": "make_figures.py", "paper": "brepgen"},
+    {"file": "brepgen-joined.png", "from": "brepgen_joined.png", "script": "make_fail_figures.py", "paper": "brepgen"},
+    {"file": "brepgen-nothing.png", "from": "brepgen_nothing.png", "script": "make_fail_figures.py", "paper": "brepgen"},
+    {"file": "brepgen-flawed.png", "from": "brepgen_flawed.png", "script": "make_fail_figures.py", "paper": "brepgen"},
+    {"file": "nurbgen-examples.png", "from": "nurbgen_examples.png", "script": "make_nurbgen_figures.py", "paper": "nurbgen"}
+  ]
+}

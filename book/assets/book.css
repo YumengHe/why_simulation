@@ -882,3 +882,10 @@ article h2.paper-title .paper-tagline{display:block}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:25px 0}
 .table-scroll>.learning-table{margin:0}
 @media(max-width:600px){.paper-facts>div{grid-template-columns:88px minmax(0,1fr);gap:10px}.table-scroll>.learning-table{min-width:max(100%,calc(var(--cols,3)*122px))}.table-scroll>.learning-table th,.table-scroll>.learning-table td{overflow-wrap:normal;word-break:normal}.table-scroll>.learning-table tbody th{width:auto}article h2.paper-title .paper-name{font-size:26px}}
+.result-figure{max-width:760px}
+.result-figure img{border:1px solid var(--line);border-radius:6px;background:#fff}
+.task-pair{margin:26px 0 32px;padding-left:18px;border-left:3px solid var(--gold-soft)}
+.task-pair>p{margin:10px 0}
+.task-pair .equation-figure{margin:14px 0}
+.task-tag{display:inline-block;min-width:66px;font-weight:600;color:var(--gold)}
+@media(max-width:600px){.task-pair{padding-left:12px}}
