@@ -6,10 +6,10 @@
   <title>Part 1: recipe papers · Why Simulation?</title>
   <meta name="description" content="Six papers whose model writes a recipe: FlexCAD, CADFusion, CAD-Editor, cadrille, FutureCAD, and CADENA.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/book.css?v=95cf766a50d8">
-  <script src="assets/book.js?v=95cf766a50d8" defer></script>
-  <script src="assets/articulation.js?v=95cf766a50d8" defer></script>
-  <script src="assets/frames.js?v=95cf766a50d8" defer></script>
+  <link rel="stylesheet" href="assets/book.css?v=c17bf4be7509">
+  <script src="assets/book.js?v=c17bf4be7509" defer></script>
+  <script src="assets/articulation.js?v=c17bf4be7509" defer></script>
+  <script src="assets/frames.js?v=c17bf4be7509" defer></script>
 
 </head>
 <body data-review-additions="false">
@@ -50,13 +50,13 @@
 
 <section id="recipe-overview" data-title="What to watch for">
   <h2>What to watch for</h2>
-  <p>Six papers, in the order they appeared. All of them output a recipe: a list of steps for CAD software to run. That is still true when a paper says "CAD program" or "CadQuery code". Code is one way to write a recipe down. Watch two things as you read: <strong>how the model learns</strong>, by copying or by trying, and <strong>which moves it knows</strong>. The papers also differ in <strong>how the recipe is written down</strong>. A table at the end of this section puts the six side by side. The two parts before it explain the words that the table uses.</p>
+  <p>Six papers, in the order they appeared. All of them output a recipe: a list of steps for CAD software to run (see <a href="cad-papers.html#recipe-shape">the general shape of a recipe</a>). That is still true when a paper says "CAD program" or "CadQuery code". Code is one way to write a recipe down. Watch two things as you read: <strong>how the model learns</strong>, by copying or by trying, and <strong>which moves it knows</strong>. The papers also differ in <strong>how the recipe is written down</strong>. A table at the end of this section puts the six side by side. The two parts before it explain the words that the table uses.</p>
 
   <h3 id="move-names">The moves, by name</h3>
   <p>A move is one kind of step in a recipe. Seven names come up again and again in these papers.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/moves-named.svg" alt="Seven moves by name, each with a small solid built with it: extrude, revolve, fillet, chamfer, shell, loft, and sweep. A tag under each move says which of the six recipe papers know it" width="600" height="410">
-    <figcaption>Seven moves, each with a small solid built with it in a CAD kernel. The call under each name is copied from the line that built the solid.</figcaption>
+    <a class="figure-zoom" href="assets/cad-papers/moves-named.svg" title="Open this figure by itself"><img src="assets/cad-papers/moves-named.svg" alt="Seven moves by name, each with a small solid built with it: extrude, revolve, fillet, chamfer, shell, loft, and sweep. A tag under each move says which of the six recipe papers know it" width="600" height="410"></a>
+    <figcaption>Seven moves, each with a small solid built with it in a <a href="cad-papers.html#cad-kernel">CAD kernel</a>. The call under each name is copied from the line that built the solid.</figcaption>
   </figure>
   <p>Each small solid was built with the move named under it. "Sketch and extrude only" means that a model knows just the first move. <a href="#futurecad">FutureCAD</a> knows six: sketch, extrude, and the next four in the picture. <a href="#cadena">CADENA</a> knows ten: the seven in the picture, plus hole, a straight cut, and gear.</p>
 
@@ -64,7 +64,7 @@
   <p>Take the plate with a hole from <a href="cad-papers.html#two-forms">the overview</a>. Its recipe has four steps: sketch a rectangle, pull it up, sketch a circle, cut it out. The six papers write these same four steps in four different ways.</p>
   <p><strong>The first way is dense text.</strong> <a href="#flexcad">FlexCAD</a>, <a href="#cadfusion">CADFusion</a>, and <a href="#cad-editor">CAD-Editor</a> write the recipe as one long line of text. The line has only three kinds of piece: a few words (<code>line</code>, <code>circle</code>, <code>add</code>, <code>cut</code>), many numbers, and end markers. An end marker is a word in angle brackets, such as <code>&lt;curve_end&gt;</code>. It closes the thing that was just written, the way a full stop closes a sentence.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/recipe-dense.svg" alt="The plate with a hole written as dense text. Top: the whole text, two sketches and two extrudes. Middle: the numbers of each sketch drawn on a grid from 0 to 63. Bottom: one extrude line split into its pieces" width="600" height="763">
+    <a class="figure-zoom" href="assets/cad-papers/recipe-dense.svg" title="Open this figure by itself"><img src="assets/cad-papers/recipe-dense.svg" alt="The plate with a hole written as dense text. Top: the whole text, two sketches and two extrudes. Middle: the numbers of each sketch drawn on a grid from 0 to 63. Bottom: one extrude line split into its pieces" width="600" height="763"></a>
     <figcaption>The plate with a hole as dense text, the way <a href="#flexcad">FlexCAD</a>, <a href="#cadfusion">CADFusion</a>, and <a href="#cad-editor">CAD-Editor</a> write a recipe. A script wrote the text in the format of those papers and then read the sizes back from the text alone.</figcaption>
   </figure>
   <ul>
@@ -75,7 +75,7 @@
   </ul>
   <p><strong>The other three ways are CadQuery code.</strong> CadQuery is a free CAD library for Python. <a href="#cadrille">cadrille</a>, <a href="#futurecad">FutureCAD</a>, and <a href="#cadena">CADENA</a> all write code for it, each in its own style. Code can say <code>circle(8)</code> where dense text needs four grid points and a size number.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/recipe-code.svg" alt="The plate with a hole written as CadQuery code in three ways. A: plain code, two lines. B: code where a sentence about holes points at the two rims of the hole, which are then rounded. C: one line per round, with a picture of the build after each line" width="600" height="759">
+    <a class="figure-zoom" href="assets/cad-papers/recipe-code.svg" title="Open this figure by itself"><img src="assets/cad-papers/recipe-code.svg" alt="The plate with a hole written as CadQuery code in three ways. A: plain code, two lines. B: code where a sentence about holes points at the two rims of the hole, which are then rounded. C: one line per round, with a picture of the build after each line" width="600" height="759"></a>
     <figcaption>The same plate as CadQuery code in three styles. The pictures show the solids that these lines build. In B, the drawing script picked the two rims of the hole, which is the job <a href="#futurecad">FutureCAD</a> gives to a second network.</figcaption>
   </figure>
   <ul>
@@ -85,7 +85,7 @@
   </ul>
 
   <h3 id="recipe-table">The six papers side by side</h3>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Paper</th><th>Moves it knows</th><th>How the recipe is written</th></tr></thead>
     <tbody>
       <tr><th><a href="#flexcad">FlexCAD</a></th><td>Sketch, extrude</td><td>Dense text of numbers and end markers</td></tr>
@@ -95,21 +95,26 @@
       <tr><th><a href="#futurecad">FutureCAD</a></th><td>Six: adds revolve, fillet, chamfer, shell</td><td>CadQuery code with word-pointers</td></tr>
       <tr><th><a href="#cadena">CADENA</a></th><td>Ten: adds loft and sweep, among others</td><td>CadQuery code, one move per round</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 
 <section id="flexcad" data-title="FlexCAD">
   <h2 class="paper-title"><span class="paper-name">FlexCAD</span> <span class="paper-tagline">Point at any part, and the model redraws just that part</span></h2>
-  <p class="cad-note paper-meta"><strong>Writes a recipe</strong> · Edit · first posted Nov 2024, ICLR 2025 · <a href="https://arxiv.org/abs/2411.05823">arXiv:2411.05823</a><br>In: a recipe + &quot;this part here&quot; → Out: recipe with that part redrawn</p>
+  <dl class="paper-facts">
+    <div><dt>Input</dt><dd>A recipe + &quot;this part here&quot;.</dd></div>
+    <div><dt>Output</dt><dd>The recipe with that part redrawn, as dense text. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
+    <div><dt>Task</dt><dd>Edit: change a part that already exists.</dd></div>
+    <div><dt>First posted</dt><dd>Nov 2024 · ICLR 2025 · <a href="https://arxiv.org/abs/2411.05823">arXiv:2411.05823</a></dd></div>
+  </dl>
   <p><strong>The problem.</strong> A designer has a part and wants variations of it: "same plate, but try other holes", "same base, but try other heights". Earlier models could do a little of that, but only at one or two levels. One model could redraw a whole sketch but not one hole or one line. And each kind of control needed its own model.</p>
   <p><strong>The idea in one line.</strong> Write the recipe as plain text, blank out any part of it, and train an LLM to fill the blank. One model, and the blank can be as big or as small as you like.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/pipeline-flexcad.svg" alt="Two rows. Training: a real recipe has one piece cut out at a random level, the LLM writes the missing piece, and it is compared with the piece that was cut out. Use: you point at a part, it becomes a blank, the LLM fills it several times, and CAD software runs each finished recipe." width="600" height="252">
+    <a class="figure-zoom" href="assets/cad-papers/pipeline-flexcad.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-flexcad.svg" alt="Two rows. Training: a real recipe has one piece cut out at a random level, the LLM writes the missing piece, and it is compared with the piece that was cut out. Use: you point at a part, it becomes a blank, the LLM fills it several times, and CAD software runs each finished recipe." width="600" height="252"></a>
     <figcaption>Training cuts a piece out of a recipe and asks the LLM to put it back. In use, you choose the piece.</figcaption>
   </figure>
   <h3>How it works</h3>
   <p><strong>A recipe has levels, like a document.</strong> A document has chapters, paragraphs, sentences, and words. A sketch-and-extrude recipe has six levels.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Level</th><th>What it is</th><th>On the plate with a hole</th></tr></thead>
     <tbody>
       <tr><th>Sketch-extrusion</th><td>One whole body</td><td>The whole plate</td></tr>
@@ -119,7 +124,7 @@
       <tr><th>Loop</th><td>One closed outline</td><td>Just the circle</td></tr>
       <tr><th>Curve</th><td>One line, arc, or circle</td><td>One side of the rectangle</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p><strong>The recipe is written as text</strong>, in the dense text shown at <a href="#recipe-formats">the start of this page</a>: <code>line,5,14 &lt;curve_end&gt; … &lt;loop_end&gt; … &lt;extrusion_end&gt;</code>. Every level ends with its own end marker, so the model can tell where a loop stops and where a face stops. Plain text with normal numbers is used because an LLM has read billions of numbers and words before. Older models used special codes that an LLM has never seen.</p>
   <p><strong>Training is "fill in the blank".</strong></p>
   <ol>
@@ -152,16 +157,16 @@ blank the pull:    rectangle 60 × 40 | circle r = 8 | [extrusion mask]
     <li><strong>It draws well only what it has seen often.</strong> Asked for a loop of 5 to 8 lines it can draw crooked polygons, because about 78% of the loops it trained on have exactly 4 lines. The model is not reasoning about geometry. It learned what usually goes in a blank like this.</li>
   </ul>
   <p><strong>FlexCAD and <a href="#cad-editor">CAD-Editor</a> side by side.</strong> They come from the same lab, with the same LLM and the same text format.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th></th><th>FlexCAD</th><th><a href="#cad-editor">CAD-Editor</a></th></tr></thead>
     <tbody>
       <tr><th>Who chooses where to change</th><td>You, by pointing</td><td>The model, in its Locate step</td></tr>
       <tr><th>Who chooses what goes there</th><td>The model, freely</td><td>Your sentence</td></tr>
       <tr><th>Training data</th><td>Free: cut a piece out</td><td>Costly: build (before, sentence, after)</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>So <a href="#cad-editor">CAD-Editor</a> is FlexCAD's "fill the blank", plus a step that finds the blank from a sentence, plus a fill that obeys the sentence. <a href="https://arxiv.org/abs/2307.00149">Hnc-CAD</a>, which CAD-Editor used to create its "after" parts, is the older variation model that FlexCAD replaces. FlexCAD's authors list text-to-CAD as future work, and <a href="#cadfusion">CADFusion</a> is that.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
       <tr><td>One model for every level, from one curve to a whole body.</td><td>No text control. You cannot say what you want, only where.</td></tr>
@@ -170,12 +175,17 @@ blank the pull:    rectangle 60 × 40 | circle r = 8 | [extrusion mask]
       <tr><td>Free training data.</td><td>Weak on rare shapes, such as loops with 5 to 8 lines.</td></tr>
       <tr><td></td><td>Sketch-and-extrude only: walls are always straight up. It also cannot make a part from a description.</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 
 <section id="cadfusion" data-title="CADFusion">
   <h2 class="paper-title"><span class="paper-name">CADFusion</span> <span class="paper-tagline">Let the model look at what it drew</span></h2>
-  <p class="cad-note paper-meta"><strong>Writes a recipe</strong> · Generate · first posted Jan 2025, ICML 2025 · <a href="https://arxiv.org/abs/2501.19054">arXiv:2501.19054</a><br>In: text → Out: sketch-and-extrude recipe</p>
+  <dl class="paper-facts">
+    <div><dt>Input</dt><dd>Text.</dd></div>
+    <div><dt>Output</dt><dd>A recipe that uses sketch and extrude only, as dense text. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
+    <div><dt>Task</dt><dd>Generate: make a new part.</dd></div>
+    <div><dt>First posted</dt><dd>Jan 2025 · ICML 2025 · <a href="https://arxiv.org/abs/2501.19054">arXiv:2501.19054</a></dd></div>
+  </dl>
   <p><strong>The problem.</strong> Text-to-CAD models such as <a href="cad.html#text2cad">Text2CAD</a> are trained in the simplest way: here is the correct recipe, copy it word by word. Every word that differs from the answer is punished. Two things go wrong.</p>
   <ul>
     <li><strong>Many recipes make the same shape.</strong> You can draw the rectangle starting from the left corner or the right corner. You can cut the left hole first or the right hole first. The final part is the same, but training accepts only the one recipe in the dataset.</li>
@@ -183,18 +193,18 @@ blank the pull:    rectangle 60 × 40 | circle r = 8 | [extrusion mask]
   </ul>
   <p><strong>The idea in one line.</strong> Train in two alternating ways: copy the recipe to learn the grammar, then get judged on a picture of the result to learn the shape.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/pipeline-cadfusion.svg" alt="Two rows. Stage A: a text prompt goes to the LLM, which writes a recipe that is compared word by word with the dataset recipe. Stage B: the LLM writes five recipes, CAD software renders a picture of each, a frozen judge scores them, and the best and worst form a pair for a DPO update." width="600" height="308">
+    <a class="figure-zoom" href="assets/cad-papers/pipeline-cadfusion.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-cadfusion.svg" alt="Two rows. Stage A: a text prompt goes to the LLM, which writes a recipe that is compared word by word with the dataset recipe. Stage B: the LLM writes five recipes, CAD software renders a picture of each, a frozen judge scores them, and the best and worst form a pair for a DPO update." width="600" height="308"></a>
     <figcaption>Two stages take turns. Stage A copies the dataset recipe. Stage B lets a frozen judge look at pictures of the results.</figcaption>
   </figure>
   <h3>How it works</h3>
   <p>There are two models. Only one is trained.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Model</th><th>Trained?</th><th>Job</th></tr></thead>
     <tbody>
       <tr><th>The LLM (LLaMA-3, 8B)</th><td>Yes, with a small LoRA update.</td><td>Writes the CAD recipe from text.</td></tr>
       <tr><th>The judge (a vision-language model)</th><td>No. It is frozen.</td><td>Looks at a picture of the shape and gives a score.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p><strong>Stage A, copy.</strong> Normal training: text in, correct recipe out, word by word. After this the LLM knows the grammar of recipes.</p>
   <p><strong>Stage B, taste.</strong></p>
   <ol>
@@ -222,22 +232,22 @@ blank the pull:    rectangle 60 × 40 | circle r = 8 | [extrusion mask]
     <li><strong>The judge gives an opinion, not a measurement.</strong> It scores "does this look clean and sensible", not "is the hole exactly 8 mm". So this method improves looks, not exact size.</li>
   </ul>
   <p><strong>Why not measure against the true part?</strong> The true part does exist, because every training prompt came from a real dataset model. But the text does not pin the shape down. "A rectangular plate with two holes" has no numbers, and thousands of different parts fit that sentence. If you judged by "match the true part to the millimeter", you would punish a perfectly good plate only because its holes sit 5 mm further left. It is the same unfairness as before, one level up.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Where</th><th>What is unfair</th></tr></thead>
     <tbody>
       <tr><th>Copy stage</th><td>Many recipes give the same shape, and only one recipe is accepted.</td></tr>
       <tr><th>Measuring against the true shape</th><td>Many shapes fit the same sentence, and only one shape would be accepted.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>The judge avoids this. It never looks at the true part, so any good plate with two holes passes, and it works on new prompts that have no dataset answer. You can judge by exact size only when the input fixes the shape completely. That is <a href="#cadrille">cadrille</a>, below.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:4"><table class="learning-table">
     <thead><tr><th>Paper</th><th>Input</th><th>Right answers</th><th>How a result is scored</th></tr></thead>
     <tbody>
       <tr><th>CADFusion</th><td>A loose sentence</td><td>Many</td><td>An opinion: does it look right?</td></tr>
       <tr><th><a href="#cadrille">cadrille</a></th><td>A scan or photos</td><td>One</td><td>A measurement: overlap with the true shape</td></tr>
     </tbody>
-  </table>
-  <table class="learning-table">
+  </table></div>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
       <tr><td>Shapes look more correct. Its shape error (Chamfer distance) is 19.89, against 30.23 for <a href="cad.html#text2cad">Text2CAD</a>.</td><td>More broken recipes than <a href="cad.html#text2cad">Text2CAD</a>: 6.20% against 3.37%. The taste stage still costs some grammar.</td></tr>
@@ -245,17 +255,22 @@ blank the pull:    rectangle 60 × 40 | circle r = 8 | [extrusion mask]
       <tr><td>No human labels for the taste stage. The frozen judge does it for free.</td><td>It inherits the judge's taste. If the judge likes a wrong shape, the LLM learns the wrong thing.</td></tr>
       <tr><td>A small training set works, about 20k text–recipe pairs.</td><td>Sketch-and-extrude only. It also fails on shapes like letters and words, explained next.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p><strong>Why letters fail.</strong> A prompt like "a plate shaped like the letter S" needs the outline of the letter drawn from lines and arcs, with every coordinate right. The LLM knows what an S is as a word. It does not know well where each curve of an S goes in space. The authors report that shapes needing this kind of spatial reasoning are where it struggles.</p>
 </section>
 
 <section id="cad-editor" data-title="CAD-Editor">
   <h2 class="paper-title"><span class="paper-name">CAD-Editor</span> <span class="paper-tagline">Change a CAD part by telling it what to change</span></h2>
-  <p class="cad-note paper-meta"><strong>Writes a recipe</strong> · Edit · first posted Feb 2025, ICML 2025 · <a href="https://arxiv.org/abs/2502.03997">arXiv:2502.03997</a><br>In: a recipe + a sentence → Out: edited recipe</p>
+  <dl class="paper-facts">
+    <div><dt>Input</dt><dd>A recipe + a sentence.</dd></div>
+    <div><dt>Output</dt><dd>The edited recipe, as dense text. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
+    <div><dt>Task</dt><dd>Edit: change a part that already exists.</dd></div>
+    <div><dt>First posted</dt><dd>Feb 2025 · ICML 2025 · <a href="https://arxiv.org/abs/2502.03997">arXiv:2502.03997</a></dd></div>
+  </dl>
   <p><strong>The problem.</strong> You have a plate with a hole, and you say "make the hole bigger". A text-to-CAD model asked for "a plate with a bigger hole" would build a new plate from zero: different size, different position, everything changed. You wanted the same plate with only the hole changed. So the model must understand the sentence, find which part of the recipe the sentence is about, and rewrite only that part. There is a second problem: no training data. Learning to edit needs triples of (old part, instruction, new part), and nobody has a big collection of those.</p>
   <p><strong>The idea in one line.</strong> Make the training triples automatically, and split editing into two easier jobs: first find the spot, then fill the spot.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/pipeline-cad-editor.svg" alt="Two rows. Making training data: a dataset recipe is varied by Hnc-CAD into before and after versions, a vision-language model writes what changed, giving a triple. Editing: the instruction and old recipe go to Locate, which outputs a masked recipe, then Infill outputs the edited recipe." width="600" height="386">
+    <a class="figure-zoom" href="assets/cad-papers/pipeline-cad-editor.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-cad-editor.svg" alt="Two rows. Making training data: a dataset recipe is varied by Hnc-CAD into before and after versions, a vision-language model writes what changed, giving a triple. Editing: the instruction and old recipe go to Locate, which outputs a masked recipe, then Infill outputs the edited recipe." width="600" height="386"></a>
     <figcaption>Top: training triples are made automatically. Bottom: editing is split into Locate and Infill.</figcaption>
   </figure>
   <h3>How it works</h3>
@@ -306,7 +321,7 @@ cut,31,42,31,31,31,1,0,0,0,1,0,0,0,1,16,31,31 &lt;extrude_end&gt;</code></pre>
     <li><strong>In real use</strong> there is no single correct number. "Bigger" does not say how much, and 10, 12, and 15 are all fine. The model picks a value that looks typical for "bigger" in its training data. It is a sensible guess, not a computed answer. If you want an exact size, say it: "set the hole radius to 12". Then the number comes from you.</li>
   </ul>
   <p>That is also why the tests are soft. Humans look and say whether it did what they asked. D-CLIP checks whether the picture moved in the direction of the words. And the model is asked for five different answers per case, because several can be right.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
       <tr><td>The first system built for text editing of CAD recipes.</td><td>Humans judged only 43.2% of its edits as successful. Better than the others, but less than half.</td></tr>
@@ -315,13 +330,18 @@ cut,31,42,31,31,31,1,0,0,0,1,0,0,0,1,16,31,31 &lt;extrude_end&gt;</code></pre>
       <tr><td>Parts the instruction does not mention usually stay as they were.</td><td>If Step 1 picks the wrong spot, Step 2 cannot save it. The mistake is passed on.</td></tr>
       <tr><td>The edited part keeps its recipe, so it can be edited again.</td><td>Sketch-and-extrude only, like <a href="#cadfusion">CADFusion</a>.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>The authors also add one human touch at the end. The trained model writes several edits, people pick the best one, and those picks become extra training data.</p>
 </section>
 
 <section id="cadrille" data-title="cadrille">
   <h2 class="paper-title"><span class="paper-name">cadrille</span> <span class="paper-tagline">Turn a scan, photos, or text into CAD code, and learn by trying</span></h2>
-  <p class="cad-note paper-meta"><strong>Writes a recipe</strong> · Convert · first posted May 2025, ICLR 2026 · <a href="https://arxiv.org/abs/2505.22914">arXiv:2505.22914</a><br>In: points, photos, or text → Out: a recipe, written as CadQuery Python code</p>
+  <dl class="paper-facts">
+    <div><dt>Input</dt><dd>Points, photos, or text.</dd></div>
+    <div><dt>Output</dt><dd>A recipe, written as CadQuery Python code. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
+    <div><dt>Task</dt><dd>Convert: rebuild a part that exists in another form.</dd></div>
+    <div><dt>First posted</dt><dd>May 2025 · ICLR 2026 · <a href="https://arxiv.org/abs/2505.22914">arXiv:2505.22914</a></dd></div>
+  </dl>
   <p><strong>The problem.</strong> The task is reverse engineering: you have a real object and you want its CAD recipe. <a href="cad.html#cad-recode">CAD-Recode</a>, from the CAD chapter, already did this with a point cloud in and Python CAD code out. It had three weak spots.</p>
   <ul>
     <li><strong>One input type only.</strong> It needs a point cloud, which needs a 3D scanner. Most people only have a phone camera.</li>
@@ -330,7 +350,7 @@ cut,31,42,31,31,31,1,0,0,0,1,0,0,0,1,16,31,31 &lt;extrude_end&gt;</code></pre>
   </ul>
   <p><strong>The idea in one line.</strong> One model that accepts points, photos, or text. First teach it by copying. Then stop copying: let it write code, run the code, measure how well the result matches the real object, and reward it.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/pipeline-cadrille.svg" alt="Two rows. Stage 1: points, photos or text go to a vision-language model that writes CadQuery code, compared word by word with the answer key. Stage 2: for one hard input the model writes several recipes, each is run, the overlap with the true mesh gives a reward, and the model is updated toward recipes that beat the group." width="600" height="312">
+    <a class="figure-zoom" href="assets/cad-papers/pipeline-cadrille.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-cadrille.svg" alt="Two rows. Stage 1: points, photos or text go to a vision-language model that writes CadQuery code, compared word by word with the answer key. Stage 2: for one hard input the model writes several recipes, each is run, the overlap with the true mesh gives a reward, and the model is updated toward recipes that beat the group." width="600" height="312"></a>
     <figcaption>Stage 1 copies an answer key. Stage 2 runs the model's own recipes and rewards overlap with the true shape.</figcaption>
   </figure>
   <h3>How it works</h3>
@@ -355,7 +375,7 @@ r = r.faces("&gt;Z").workplane().circle(8).cutThruAll()</code></pre>
     <li>Recipes that did better than the group are made more likely. Recipes that did worse are made less likely.</li>
   </ol>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/cadrille-advantage.svg" alt="Four programs for one input with their overlap, reward, and advantage, and how hard each one pushes the model" width="600" height="332">
+    <a class="figure-zoom" href="assets/cad-papers/cadrille-advantage.svg" title="Open this figure by itself"><img src="assets/cad-papers/cadrille-advantage.svg" alt="Four programs for one input with their overlap, reward, and advantage, and how hard each one pushes the model" width="600" height="332"></a>
     <figcaption>A worked example for one input. Program D crashed, so its reward is −10. The average reward is 2, so A is pushed up the hardest and D is pushed down the hardest.</figcaption>
   </figure>
   <p>The numbers in the bottom row are how hard to push each recipe. A large positive number makes that recipe much more likely next time, and a large negative number makes it much less likely. Nothing is "picked". All of it is one small update of the model's weights. Then the recipes are thrown away, the next input comes in, and the slightly improved model writes new recipes. This repeats thousands of times. In practice the update uses the samples whose advantage is largest in size, plus or minus, because the lesson is strongest from the clearly good and the clearly bad.</p>
@@ -378,38 +398,43 @@ r = r.faces("&gt;Z").workplane().circle(8).cutThruAll()</code></pre>
     <li><strong>Text input got no reinforcement learning.</strong> Text is already tokens, so tokens are not the problem. The reward is. For a photo, the true shape is the object in the photo. For "a plate with two holes", many plates fit, so an overlap reward is unfair. It would work only if the text is exact ("plate 60 × 40 × 10, hole radius 8 at the center"), or with a judge's opinion as the reward, which is what <a href="#cadfusion">CADFusion</a> did.</li>
     <li><strong>Round edges need more than a new command.</strong> CadQuery can already do it in one line, <code>r = r.edges("|Z").fillet(2)</code>. The model never learned it, for two reasons. The script that makes training shapes uses only sketch and extrude. And a fillet must point at an edge that does not exist in the code: the edge only appears after the earlier lines are run. <a href="#futurecad">FutureCAD</a>, below, is built around that problem.</li>
   </ul>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
       <tr><td>One model for scans, photos, and text.</td><td>Text input was trained by copying only.</td></tr>
       <tr><td>The reinforcement stage needs only shapes, not recipes.</td><td>Real scans are still far from solved: about 68% overlap.</td></tr>
       <tr><td>Code almost never crashes after the reinforcement stage.</td><td>Still sketch-and-extrude only. A part with rounded edges or free curves cannot be written.</td></tr>
       <tr><td>The output is readable, editable Python.</td><td>High overlap does not mean the recipe a human would write. A hole might be built as a strange stack of shapes that only happens to match.</td></tr>
-      <tr><td></td><td>The reinforcement stage is expensive: every training step runs many recipes in a CAD kernel.</td></tr>
+      <tr><td></td><td>The reinforcement stage is expensive: every training step runs many recipes in a <a href="cad-papers.html#cad-kernel">CAD kernel</a>.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>The fourth limit matters for editing. The reward only checks the final shape. It never asks whether the recipe is clean and sensible to edit. <a href="cad-papers-moving.html#chapter-start">Part 3</a> comes back to this.</p>
 </section>
 
 <section id="futurecad" data-title="FutureCAD">
   <h2 class="paper-title"><span class="paper-name">FutureCAD</span> <span class="paper-tagline">A recipe that can say &quot;round those edges&quot;</span></h2>
-  <p class="cad-note paper-meta"><strong>Writes a recipe</strong> · Generate · first posted Mar 2026, ICML 2026 · <a href="https://arxiv.org/abs/2603.11831">arXiv:2603.11831</a><br>In: text → Out: a recipe, written as CadQuery code with six kinds of move</p>
+  <dl class="paper-facts">
+    <div><dt>Input</dt><dd>Text.</dd></div>
+    <div><dt>Output</dt><dd>A recipe, written as CadQuery code with six kinds of move. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
+    <div><dt>Task</dt><dd>Generate: make a new part.</dd></div>
+    <div><dt>First posted</dt><dd>Mar 2026 · ICML 2026 · <a href="https://arxiv.org/abs/2603.11831">arXiv:2603.11831</a></dd></div>
+  </dl>
   <p><strong>The problem.</strong> Recipe models keep their editable steps but know only "draw flat, pull straight". Direct B-rep models make rich shapes but have no steps. Why are recipe models stuck with so few moves? Because the other moves need <em>pointing</em>. <code>circle(8)</code> needs only a number. A fillet, which rounds an edge, needs to know <em>which</em> edge. That edge is not written anywhere in the recipe. It only comes into being after the earlier lines are run. Inside the CAD software it has an internal ID number, but the LLM cannot know that number while it is writing.</p>
   <p><strong>The idea in one line.</strong> Let the LLM point with words ("all the round holes on top"), and train a second small network that looks at the half-built solid and finds the edges those words mean.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/pipeline-futurecad.svg" alt="Text goes to an LLM that writes a CadQuery recipe with word-pointers. The CAD software runs it line by line. At a pointer it pauses, BRepGround reads the sentence and the solid so far and returns the edges that are meant, and the CAD software applies the move and continues to the final solid." width="600" height="226">
+    <a class="figure-zoom" href="assets/cad-papers/pipeline-futurecad.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-futurecad.svg" alt="Text goes to an LLM that writes a CadQuery recipe with word-pointers. The CAD software runs it line by line. At a pointer it pauses, BRepGround reads the sentence and the solid so far and returns the edges that are meant, and the CAD software applies the move and continues to the final solid." width="600" height="226"></a>
     <figcaption>The LLM points with a sentence. BRepGround looks at the half-built solid and finds the edges the sentence means.</figcaption>
   </figure>
   <h3>How it works</h3>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Trained model</th><th>Job</th><th>What it sees</th></tr></thead>
     <tbody>
       <tr><th>The LLM (Qwen2.5, 7B)</th><td>Writes the recipe from your text, as CadQuery code.</td><td>Text only.</td></tr>
       <tr><th>BRepGround (a small network)</th><td>Turns a word-pointer into real faces or edges.</td><td>The pointer words and the solid built so far.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p><strong>The moves it knows.</strong> Six, not two.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Move</th><th>What it does</th></tr></thead>
     <tbody>
       <tr><th>Sketch</th><td>Draw a flat outline.</td></tr>
@@ -419,9 +444,9 @@ r = r.faces("&gt;Z").workplane().circle(8).cutThruAll()</code></pre>
       <tr><th>Chamfer</th><td>Cut an edge off at a slant.</td></tr>
       <tr><th>Shell</th><td>Hollow the part out, leaving thin walls.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/fillet-chamfer.svg" alt="A block seen from the side three times: with a sharp edge, with a rounded fillet, and with a slanted chamfer" width="600" height="230">
+    <a class="figure-zoom" href="assets/cad-papers/fillet-chamfer.svg" title="Open this figure by itself"><img src="assets/cad-papers/fillet-chamfer.svg" alt="A block seen from the side three times: with a sharp edge, with a rounded fillet, and with a slanted chamfer" width="600" height="230"></a>
     <figcaption>The same block edge three ways. A fillet and a chamfer both need to know which edge to change.</figcaption>
   </figure>
   <p><strong>What the LLM writes.</strong> A recipe as normal CadQuery code, plus a word-pointer wherever an edge or a face has to be named. For the plate, with the sentence from the paper's own example:</p>
@@ -429,17 +454,17 @@ r = r.faces("&gt;Z").workplane().circle(8).cutThruAll()</code></pre>
 r = r.faces("&gt;Z").workplane().circle(8).cutThruAll()
 r = r.filletQ(cq.Query("All circular holes on the surface."), radius=3)</code></pre>
   <p>The first two lines are ordinary. The third line has two readers.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Part of line 3</th><th>Who reads it</th><th>What it says</th></tr></thead>
     <tbody>
       <tr><th><code>filletQ( … , radius=3)</code></th><td>The CAD software</td><td>What to do: round some edges, with a rounding size of 3.</td></tr>
       <tr><th><code>"All circular holes on the surface."</code></th><td>BRepGround</td><td>Where to do it: which edges of the solid are meant.</td></tr>
     </tbody>
-  </table>
-  <p><strong>Why does the sentence say "holes" when a fillet rounds edges?</strong> Because people point at features, not at edges. A designer says "round off the holes". What really gets rounded is the <strong>rim</strong> of each hole: the circle-shaped edge where the wall of the hole meets a flat face. This plate has one hole, and the hole has two rims, one on the top face and one on the bottom face. So here the sentence means two edges out of the 15 that the plate has. Getting from the word "holes" to exactly these edges is BRepGround's whole job.</p>
+  </table></div>
+  <p><strong>From "holes" to edges.</strong> A fillet rounds edges, yet the sentence talks about holes. That is how people point: at features, not at edges. A designer says "round off the holes". What really gets rounded is the <strong>rim</strong> of each hole: the circle-shaped edge where the wall of the hole meets a flat face. This plate has one hole, and the hole has two rims, one on the top face and one on the bottom face. So here the sentence means two edges out of the 14 that the plate has. Getting from the word "holes" to exactly these edges is BRepGround's whole job.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/pointer-rims.svg" alt="How a sentence about holes becomes edges. Three pictures of the plate: before the fillet, with the two rims of the hole marked, and after the rims are rounded. Below, the plate cut through the middle before and after" width="600" height="420">
-    <figcaption>From a sentence about holes to two edges. The solids were built in a CAD kernel, and the drawing script picked the two rims, which is the job the paper gives to BRepGround.</figcaption>
+    <a class="figure-zoom" href="assets/cad-papers/pointer-rims.svg" title="Open this figure by itself"><img src="assets/cad-papers/pointer-rims.svg" alt="How a sentence about holes becomes edges. Three pictures of the plate: before the fillet, with the two rims of the hole marked, and after the rims are rounded. Below, the plate cut through the middle before and after" width="600" height="420"></a>
+    <figcaption>From a sentence about holes to two edges. The solids were built in a <a href="cad-papers.html#cad-kernel">CAD kernel</a>, and the drawing script picked the two rims, which is the job the paper gives to BRepGround.</figcaption>
   </figure>
   <p><strong>Running the recipe.</strong></p>
   <ol>
@@ -467,7 +492,7 @@ r = r.filletQ(cq.Query("All circular holes on the surface."), radius=3)</code></
     <li><strong>Valid is nearly solved. Pointing is not.</strong> About 99% of outputs are valid solids. But the pointer network picks the right set of edges only about half the time (F1 score 50.23%).</li>
   </ul>
   <p>The share of broken outputs on the hard test set, with parts that need fillets, chamfers, and shells:</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Version</th><th>Broken outputs</th></tr></thead>
     <tbody>
       <tr><th>Copy stage only</th><td>42.67%</td></tr>
@@ -475,9 +500,9 @@ r = r.filletQ(cq.Query("All circular holes on the surface."), radius=3)</code></
       <tr><th>Full method</th><td>1.01%</td></tr>
       <tr><th><a href="https://arxiv.org/abs/2505.04481">CAD-LLaMA</a>, another LLM method</th><td>46.60%</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>Copying alone is terrible here. With more kinds of moves there are many more ways to write something that does not run, and the "try" stage fixes most of it. And without the word-pointer network there are eight times more failures.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
       <tr><td>Six moves, so slanted cuts, round edges, hollow parts, and spun shapes are possible.</td><td>Still no free curved skin. Loft and sweep are not among its moves.</td></tr>
@@ -485,12 +510,17 @@ r = r.filletQ(cq.Query("All circular holes on the surface."), radius=3)</code></
       <tr><td>Trained on real parts, not only simple blocks.</td><td>It often leaves the fillets out altogether. The authors link this to fillet examples being rare in the data.</td></tr>
       <tr><td>Almost no broken outputs after the "try" stage.</td><td>Parts land in the wrong place relative to each other, the usual LLM weakness with 3D space.</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 
 <section id="cadena" data-title="CADENA">
   <h2 class="paper-title"><span class="paper-name">CADENA</span> <span class="paper-tagline">Rebuild a part one move at a time, looking after every move</span></h2>
-  <p class="cad-note paper-meta"><strong>Writes a recipe</strong> · Convert · first posted Aug 2026 · <a href="https://arxiv.org/abs/2608.00799">arXiv:2608.00799</a><br>In: a mesh of the part → Out: a recipe, written as CadQuery code with ten kinds of move</p>
+  <dl class="paper-facts">
+    <div><dt>Input</dt><dd>A mesh of the part.</dd></div>
+    <div><dt>Output</dt><dd>A recipe, written as CadQuery code with ten kinds of move. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
+    <div><dt>Task</dt><dd>Convert: rebuild a part that exists in another form.</dd></div>
+    <div><dt>First posted</dt><dd>Aug 2026 · <a href="https://arxiv.org/abs/2608.00799">arXiv:2608.00799</a></dd></div>
+  </dl>
   <p><strong>The problem.</strong> <a href="#cadrille">cadrille</a> looks at the object once and writes the whole recipe in one go. That has three weak spots.</p>
   <ul>
     <li><strong>It writes blind.</strong> After line 1 it never sees what line 1 built. A small early mistake is carried to the end.</li>
@@ -499,14 +529,14 @@ r = r.filletQ(cq.Query("All circular holes on the surface."), radius=3)</code></
   </ul>
   <p><strong>The idea in one line.</strong> Do not write the whole recipe. Write one move, build it, look at what is still missing, write the next move. Repeat.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/pipeline-cadena.svg" alt="A loop. The target mesh and the current build are drawn together from eight directions. Plain geometry finds the biggest missing spot and gives a hint point. A vision-language model writes one move, the CAD software runs it, and the loop repeats for at most 20 moves. The recipe up to the best overlap is returned." width="600" height="303">
+    <a class="figure-zoom" href="assets/cad-papers/pipeline-cadena.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-cadena.svg" alt="A loop. The target mesh and the current build are drawn together from eight directions. Plain geometry finds the biggest missing spot and gives a hint point. A vision-language model writes one move, the CAD software runs it, and the loop repeats for at most 20 moves. The recipe up to the best overlap is returned." width="600" height="303"></a>
     <figcaption>One move per round. The picture of the current build is the model's only memory.</figcaption>
   </figure>
   <h3>How it works</h3>
   <p>The input is a mesh of the real part, the target. The output is a recipe, written as CadQuery code like <a href="#cadrille">cadrille</a>'s. Each line of the code is one move, and CADENA knows ten kinds of move. CADENA comes from the group that made cadrille.</p>
   <p><strong>The moves it knows:</strong> extrude, revolve, hole, shell, a straight cut, loft, sweep, gear, fillet, and chamfer. Loft and sweep are the two free-form moves that <a href="#futurecad">FutureCAD</a> did not have.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/loft-sweep.svg" alt="Left: a loft, a skin stretched from a square outline up to a circle. Right: a sweep, a circle dragged along a bent path to make a pipe" width="600" height="280">
+    <a class="figure-zoom" href="assets/cad-papers/loft-sweep.svg" title="Open this figure by itself"><img src="assets/cad-papers/loft-sweep.svg" alt="Left: a loft, a skin stretched from a square outline up to a circle. Right: a sweep, a circle dragged along a bent path to make a pipe" width="600" height="280"></a>
     <figcaption>The two free-form moves. Left: a loft from a square up to a circle. Right: a sweep of a circle along a bend.</figcaption>
   </figure>
   <ul>
@@ -547,16 +577,16 @@ r = r.filletQ(cq.Query("All circular holes on the surface."), radius=3)</code></
     <li><strong>The picture is the model's eyes, also in use.</strong> <a href="#cadfusion">CADFusion</a> looked at a picture of the result only during training, to get an opinion. CADENA looks at every step, also when you use it.</li>
   </ul>
   <p>Overlap with the true part (IoU, higher is better), and the share of broken outputs:</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:4"><table class="learning-table">
     <thead><tr><th>Test set</th><th><a href="cad.html#cad-recode">CAD-Recode</a></th><th><a href="#cadrille">cadrille</a></th><th>CADENA</th></tr></thead>
     <tbody>
       <tr><th><a href="https://arxiv.org/abs/2105.09492">DeepCAD</a> (simple, sketch-and-extrude parts)</th><td>91.4, 7.9% broken</td><td>89.7, 0.3% broken</td><td>96.1, 0.3% broken</td></tr>
       <tr><th>MCB (real mechanical parts)</th><td>71.1, 21.5% broken</td><td>66.2, 1.5% broken</td><td>88.2, 0.7% broken</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>On simple parts it is a little better. On real mechanical parts the gap is large, 88 against 66 to 71. That is where one-shot, sketch-and-extrude-only models run out of moves.</p>
   <p><strong>A matching shape is not always a good recipe.</strong> The score only asks whether the final shape overlaps the target. It never looks at how the recipe is written. But the same shape can be built by a good recipe or a silly one. Take a plate with a round hole.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th></th><th>Recipe A, what a designer writes</th><th>Recipe B, also "correct"</th></tr></thead>
     <tbody>
       <tr><th>Steps</th><td>Make a plate. Cut one circle out.</td><td>Stack 40 thin slices on top of each other, each one a ring shape.</td></tr>
@@ -564,18 +594,18 @@ r = r.filletQ(cq.Query("All circular holes on the surface."), radius=3)</code></
       <tr><th>Overlap score</th><td>99%</td><td>99%</td></tr>
       <tr><th>"Make the hole bigger"</th><td>Change one number</td><td>Change 40 slices</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>Both get the same reward, so training does not push the model toward A. And the whole reason to want a recipe, and not just a shape, was that it is easy to edit. Recipe B has lost that. CADENA's own limits admit this happens: when it lacks the right move, it fakes the shape with stacked extrusions.</p>
   <p><strong>The experiment that would prove "step by step is better" was not run.</strong> Two things changed at once between <a href="#cadrille">cadrille</a> and CADENA: the step-by-step loop, and the richer training data with ten kinds of move. To know which one deserves the credit, you would train a one-shot model on the same new data and compare. The authors did not test that.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:4"><table class="learning-table">
     <thead><tr><th>Model</th><th>How it writes</th><th>Training data</th><th>Tested?</th></tr></thead>
     <tbody>
       <tr><th><a href="#cadrille">cadrille</a></th><td>One shot</td><td>Sketch-and-extrude</td><td>Yes</td></tr>
       <tr><th>CADENA</th><td>Step by step</td><td>Ten kinds of move</td><td>Yes</td></tr>
       <tr><th>The missing one</th><td>One shot</td><td>Ten kinds of move</td><td>No</td></tr>
     </tbody>
-  </table>
-  <table class="learning-table">
+  </table></div>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
       <tr><td>Ten kinds of move, including loft and sweep.</td><td>Slower. Every move needs a new set of pictures and a new model call.</td></tr>
@@ -584,7 +614,7 @@ r = r.filletQ(cq.Query("All circular holes on the surface."), radius=3)</code></
       <tr><td>Almost no broken outputs.</td><td>It only sees eight fixed views. Anything hidden from all eight, like an inner cavity, is invisible.</td></tr>
       <tr><td>Code is released.</td><td>We cannot tell how much of the gain is the loop and how much is the richer data.</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 
 </article>

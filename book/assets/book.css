@@ -874,3 +874,11 @@ article .reference-list{gap:6px}
 article h2.paper-title{margin:4px 0 8px}
 article h2.paper-title .paper-name{display:block;font-size:30px;line-height:1.15;letter-spacing:-.01em;margin-bottom:4px}
 article h2.paper-title .paper-tagline{display:block}
+.paper-facts{margin:12px 0 24px;border-top:1px solid var(--line)}
+.paper-facts>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.paper-facts dt{font-weight:600}
+.paper-facts dd{margin:0}
+.figure-zoom{display:block;cursor:zoom-in}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:25px 0}
+.table-scroll>.learning-table{margin:0}
+@media(max-width:600px){.paper-facts>div{grid-template-columns:88px minmax(0,1fr);gap:10px}.table-scroll>.learning-table{min-width:max(100%,calc(var(--cols,3)*122px))}.table-scroll>.learning-table th,.table-scroll>.learning-table td{overflow-wrap:normal;word-break:normal}.table-scroll>.learning-table tbody th{width:auto}article h2.paper-title .paper-name{font-size:26px}}

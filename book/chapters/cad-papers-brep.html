@@ -9,8 +9,8 @@
 
 <section id="brep-overview" data-title="The question every paper must answer">
   <h2>The question every paper must answer</h2>
-  <p>Seven papers, in the order they appeared. No CAD kernel builds the solid for them from steps. So each paper has to answer one question in its own way: <strong>how do the faces end up connected?</strong></p>
-  <table class="learning-table">
+  <p>Seven papers, in the order they appeared. All of them output a B-rep: the three lists of faces, edges, and corners shown in <a href="cad-papers.html#brep-shape">the general shape of a B-rep</a>. No <a href="cad-papers.html#cad-kernel">CAD kernel</a> builds the solid for them from steps. So each paper has to answer one question in its own way: <strong>how do the faces end up connected?</strong></p>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Paper</th><th>How one face is written</th><th>How the faces get connected</th></tr></thead>
     <tbody>
       <tr><th><a href="#brepgen">BrepGen</a></th><td>A box and a short code</td><td>Each face brings its own edges. Twin edges are merged afterwards.</td></tr>
@@ -21,16 +21,21 @@
       <tr><th><a href="#brepgaussian">BrepGaussian</a></th><td>An exact surface fitted to a group of blobs</td><td>Each edge is computed where two fitted surfaces cross.</td></tr>
       <tr><th><a href="#hidigen">HiDiGen</a></th><td>A 4 × 4 grid of control points</td><td>A table of who touches whom is written before the shapes.</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 
 <section id="brepgen" data-title="BrepGen">
   <h2 class="paper-title"><span class="paper-name">BrepGen</span> <span class="paper-tagline">Diffusion that outputs a B-rep directly</span></h2>
-  <p class="cad-note paper-meta"><strong>Writes a B-rep</strong> · Generate · first posted Jan 2024, SIGGRAPH 2024 · <a href="https://arxiv.org/abs/2401.15563">arXiv:2401.15563</a><br>In: nothing (or a class label) → Out: B-rep solid</p>
+  <dl class="paper-facts">
+    <div><dt>Input</dt><dd>Nothing (or a class label).</dd></div>
+    <div><dt>Output</dt><dd>A B-rep: its faces, edges, and corners. <a href="cad-papers.html#brep-shape">What a B-rep looks like</a>.</dd></div>
+    <div><dt>Task</dt><dd>Generate: make a new part.</dd></div>
+    <div><dt>First posted</dt><dd>Jan 2024 · SIGGRAPH 2024 · <a href="https://arxiv.org/abs/2401.15563">arXiv:2401.15563</a></dd></div>
+  </dl>
   <p><strong>The problem.</strong> <a href="cad.html#text2cad">Text2CAD</a> and <a href="cad.html#cad-recode">CAD-Recode</a>, from <a href="cad.html">the CAD chapter</a>, do not make the solid. They write a recipe, and CAD software follows it. Sketch-and-extrude recipes give boxes, cylinders, and plates with holes. They cannot easily give a curved chair seat. So can a model skip the recipe and output the finished solid itself: its faces, edges, and corners? That is hard, because a B-rep is not a loose list of surfaces. The pieces must connect exactly.</p>
   <p><strong>The idea in one line.</strong> Write the solid as a family tree (solid → faces → edges → corners) and generate it top-down with diffusion: the big pieces first, then the small ones.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/pipeline-brepgen.svg" alt="Noise is cleaned by four diffusion models in order: face boxes, face shapes, edge boxes, then edge curves and corner points. Twin edges are merged and a CAD library builds the solid." width="600" height="226">
+    <a class="figure-zoom" href="assets/cad-papers/pipeline-brepgen.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-brepgen.svg" alt="Noise is cleaned by four diffusion models in order: face boxes, face shapes, edge boxes, then edge curves and corner points. Twin edges are merged and a CAD library builds the solid." width="600" height="226"></a>
     <figcaption>Four diffusion models run in order, then twin edges are merged into one.</figcaption>
   </figure>
   <h3>How it works</h3>
@@ -59,7 +64,7 @@
   <h3>How the faces get connected</h3>
   <p>A real B-rep is a <strong>web</strong>: one edge belongs to two faces. A tree can only store one kind of link, parent → child. It has no place to write "these two edges are the same edge", because that would be a sideways link between two branches. So BrepGen cuts every shared edge into <strong>two copies</strong>, one under each face. The cut is exactly where the "we are twins" information is thrown away.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/brepgen-tree.svg" alt="Left: two faces share one edge. Right: BrepGen stores that edge as two copies, one under each face, and merges them afterwards" width="600" height="262">
+    <a class="figure-zoom" href="assets/cad-papers/brepgen-tree.svg" title="Open this figure by itself"><img src="assets/cad-papers/brepgen-tree.svg" alt="Left: two faces share one edge. Right: BrepGen stores that edge as two copies, one under each face, and merges them afterwards" width="600" height="262"></a>
     <figcaption>Left: in a real B-rep one edge has two parent faces. Right: BrepGen cuts that edge into two copies so that the structure is a tree.</figcaption>
   </figure>
   <p>After generation, a merge step puts the twins back together:</p>
@@ -78,19 +83,24 @@
     <li><strong>A missed twin is a leak.</strong> If the twins come out too far apart, the check misses them, a gap stays, and the solid is not closed. Later papers attack exactly this. <a href="#autobrep">AutoBrep</a> and <a href="#hidigen">HiDiGen</a>, later in this part, write down "who touches whom" so the link is not left to hope.</li>
     <li><strong>No joints come out, but a B-rep helps the next step.</strong> BrepGen makes one rigid part, not a URDF. Still, a hinge needs an exact axis. In a B-rep a round hole is a true cylinder face, and a cylinder has an exact center line. That center line is the joint axis. In a mesh or a point cloud you would have to guess it.</li>
   </ul>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
       <tr><td>Outputs a real B-rep, not a recipe.</td><td>Many results still leak. On <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a> only 62.9% of its outputs are valid solids, so roughly one in three fails.</td></tr>
       <tr><td>Can make curved, free-form surfaces that sketch-and-extrude cannot.</td><td>The "are these two edges the same?" check uses hand-picked distance thresholds. A wrong merge or a missed merge breaks the solid.</td></tr>
       <tr><td>Needs no connection list, because duplication handles it.</td><td>No history. You get the final shape, not the steps, so "make this hole bigger" is harder than on a recipe.</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 
 <section id="caddreamer" data-title="CADDreamer">
   <h2 class="paper-title"><span class="paper-name">CADDreamer</span> <span class="paper-tagline">One photo in, a B-rep out</span></h2>
-  <p class="cad-note paper-meta"><strong>Writes a B-rep</strong> · Convert · first posted Feb 2025, CVPR 2025 · <a href="https://arxiv.org/abs/2502.20732">arXiv:2502.20732</a><br>In: one photo → Out: B-rep solid</p>
+  <dl class="paper-facts">
+    <div><dt>Input</dt><dd>One photo.</dd></div>
+    <div><dt>Output</dt><dd>A B-rep: its faces, edges, and corners. <a href="cad-papers.html#brep-shape">What a B-rep looks like</a>.</dd></div>
+    <div><dt>Task</dt><dd>Convert: rebuild a part that exists in another form.</dd></div>
+    <div><dt>First posted</dt><dd>Feb 2025 · CVPR 2025 · <a href="https://arxiv.org/abs/2502.20732">arXiv:2502.20732</a></dd></div>
+  </dl>
   <p><strong>The problem.</strong> You have a photo of a real object and you want its CAD model, as a B-rep. Methods that rebuild a solid from photos usually need many photos from all around the object. (<a href="#brepgaussian">BrepGaussian</a>, later in this part, uses about 50.) What if you have one photo? Two things make that hard.</p>
   <ul>
     <li><strong>A single photo shows one side.</strong> The back, and often the top or bottom, are simply not in the picture. Something has to guess them.</li>
@@ -98,7 +108,7 @@
   </ul>
   <p><strong>The idea in one line.</strong> Use a diffusion model to imagine the object from six sides, and make it also paint which kind of surface every pixel belongs to. Then fit exact surfaces to that, tidy them up, and cross them to get the edges.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/pipeline-caddreamer.svg" alt="Two rows. Module 1, learned: a photo becomes a normal map, a multi-view diffusion model imagines six views with a normal map and a surface-type map each, the normal maps are fused into a mesh, and the type maps label its patches. Module 2, no learning: fit one exact surface per patch, tidy up angles and gaps, cross neighbors to get edges, giving a B-rep." width="600" height="333">
+    <a class="figure-zoom" href="assets/cad-papers/pipeline-caddreamer.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-caddreamer.svg" alt="Two rows. Module 1, learned: a photo becomes a normal map, a multi-view diffusion model imagines six views with a normal map and a surface-type map each, the normal maps are fused into a mesh, and the type maps label its patches. Module 2, no learning: fit one exact surface per patch, tidy up angles and gaps, cross neighbors to get edges, giving a B-rep." width="600" height="333"></a>
     <figcaption>A diffusion model imagines the hidden sides. Classic geometry turns the labeled mesh into exact CAD.</figcaption>
   </figure>
   <h3>How it works</h3>
@@ -111,16 +121,16 @@
     <li><strong>Cut the mesh into patches.</strong> The six surface-type maps are projected onto the mesh. Now every part of the mesh has a label: "this patch is a cylinder", "this patch is a plane".</li>
   </ol>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/caddreamer-maps.svg" alt="A can standing on a plate, shown as a shaded picture, as a normal map, and as a surface-type map with border lines" width="600" height="248">
+    <a class="figure-zoom" href="assets/cad-papers/caddreamer-maps.svg" title="Open this figure by itself"><img src="assets/cad-papers/caddreamer-maps.svg" alt="A can standing on a plate, shown as a shaded picture, as a normal map, and as a surface-type map with border lines" width="600" height="248"></a>
     <figcaption>A can standing on a plate, rendered three ways. For each of six directions, the diffusion model outputs the middle picture and the right picture.</figcaption>
   </figure>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Map</th><th>The question it answers per pixel</th><th>What it is used for</th></tr></thead>
     <tbody>
       <tr><th>Normal map</th><td>Which way is the surface facing here?</td><td>Building the 3D shape.</td></tr>
       <tr><th>Surface-type map</th><td>What kind of surface is this: plane, cylinder, cone, sphere, or donut?</td><td>Cutting the shape into faces, and knowing what to fit to each.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p><strong>Reading the normal map.</strong> A flat face points one way everywhere, so it is one single color. A round surface faces a slightly different way at every point, so its color fades smoothly. A sharp edge is a sudden jump in color. <strong>Reading the surface-type map.</strong> All flat faces have the same "plane" color even though they face different ways, so thin border lines are drawn where two regions meet. The borders are what separates the plate's top from its front.</p>
   <p><strong>Module 2: turn patches into exact CAD.</strong></p>
   <ol start="5">
@@ -130,12 +140,12 @@
   </ol>
   <p><strong>How a surface is fitted.</strong> With an old, simple method called RANSAC: pick a few points from the patch at random, draw the surface through them, count how many other points of the patch lie close to it, and repeat many times. Keep the surface with the most votes. Noisy points that sit off the surface simply do not vote. That is why the method survives messy data.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/edge-from-faces.svg" alt="Noisy points on two walls of a corner. One line is fitted to each wall by voting, and the edge is the point where the two lines cross" width="600" height="338">
+    <a class="figure-zoom" href="assets/cad-papers/edge-from-faces.svg" title="Open this figure by itself"><img src="assets/cad-papers/edge-from-faces.svg" alt="Noisy points on two walls of a corner. One line is fitted to each wall by voting, and the edge is the point where the two lines cross" width="600" height="338"></a>
     <figcaption>Noisy points from two walls of a corner. Each wall gets one fitted surface, and the edge is where the two surfaces cross.</figcaption>
   </figure>
   <p><strong>The edge is computed, not drawn.</strong> A fitted plane is endless, like a sheet of paper that goes on forever, and it has no border yet. Two endless sheets cross in exactly one straight line. That line is the edge, and it lies on both sheets because that is what "crossing line" means. So the edge is perfectly sharp even though the points were noisy.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/caddreamer-snap.svg" alt="Three pairs of walls with raw fitted angles of 88, 91.5 and 60 degrees. The first two are made exactly 90 degrees, the third is left alone" width="600" height="278">
+    <a class="figure-zoom" href="assets/cad-papers/caddreamer-snap.svg" title="Open this figure by itself"><img src="assets/cad-papers/caddreamer-snap.svg" alt="Three pairs of walls with raw fitted angles of 88, 91.5 and 60 degrees. The first two are made exactly 90 degrees, the third is left alone" width="600" height="278"></a>
     <figcaption>Detect, then enforce. Angles close to a right angle are made exact. The 60° angle is left alone.</figcaption>
   </figure>
   <h3>The equations</h3>
@@ -152,7 +162,7 @@
     <li><strong>The tidy-up has two halves.</strong> First, <em>detect</em>: go through all pairs of fitted surfaces, and if a pair is within a small tolerance of parallel, at 90°, or lined up, write it on a list as "meant to be so". An 88° corner goes on the list. A 60° corner is left alone. Second, <em>enforce</em>: the optimizer moves all surfaces so that every item on the list becomes exactly true and neighbors meet.</li>
     <li><strong>Why there are almost no leaks.</strong> Four ingredients are needed together. The first is learned and the other three are plain geometry.</li>
   </ul>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Ingredient</th><th>What it guarantees</th></tr></thead>
     <tbody>
       <tr><th>Fine-tuned imagining and surface-type maps</th><td>The right patches.</td></tr>
@@ -160,18 +170,18 @@
       <tr><th>Tidy-up with exact rules</th><td>Neighboring surfaces really reach each other.</td></tr>
       <tr><th>Edges made by crossing two surfaces</th><td>Both faces share exactly the same edge.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>The comparison is against four ordinary image-to-3D generators, each followed by a mesh-to-CAD tool:</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th></th><th>Best of the four baselines</th><th>CADDreamer</th></tr></thead>
     <tbody>
       <tr><th>Faces left with an open border (a leak)</th><td>35.2%</td><td>2.4%</td></tr>
       <tr><th>Shape error (Chamfer distance, lower is better)</th><td>9.74</td><td>1.36</td></tr>
       <tr><th>Got the right number of surfaces</th><td>49.3%</td><td>97.9%</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>The tidy-up step earns its place. Without it, the share of leaking faces rises from 2.4% to 23.5%.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
       <tr><td>One photo is enough.</td><td>The hidden sides are imagined, not measured. The result is plausible, not guaranteed true.</td></tr>
@@ -182,17 +192,22 @@
       <tr><td></td><td>It was trained on computer-rendered pictures and carries over poorly to real photos. The real-photo results are shown only as examples, with no scores.</td></tr>
       <tr><td></td><td>No recipe.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>The first limit deserves a plain statement. If you photograph the front of a bracket, this method gives you a clean, watertight, well-behaved CAD model of a bracket. Whether the back of your bracket really looks like that, nobody knows. For reverse-engineering a specific real part, that matters a lot.</p>
 </section>
 
 <section id="b-repler" data-title="B-repLer">
   <h2 class="paper-title"><span class="paper-name">B-repLer</span> <span class="paper-tagline">Edit a finished part with a sentence, no recipe needed</span></h2>
-  <p class="cad-note paper-meta"><strong>Writes a B-rep</strong> · Edit · first posted Aug 2025 · <a href="https://arxiv.org/abs/2508.10201">arXiv:2508.10201</a><br>In: a finished solid + a sentence (+ a picture) → Out: edited B-rep solid</p>
+  <dl class="paper-facts">
+    <div><dt>Input</dt><dd>A finished solid + a sentence (+ a picture).</dd></div>
+    <div><dt>Output</dt><dd>The edited B-rep: its faces, edges, and corners. <a href="cad-papers.html#brep-shape">What a B-rep looks like</a>.</dd></div>
+    <div><dt>Task</dt><dd>Edit: change a part that already exists.</dd></div>
+    <div><dt>First posted</dt><dd>Aug 2025 · <a href="https://arxiv.org/abs/2508.10201">arXiv:2508.10201</a></dd></div>
+  </dl>
   <p><strong>The problem.</strong> <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a> edits the recipe. That has two walls. Most real parts have no recipe: a part usually arrives as a finished solid in a STEP file, and the steps that made it are gone. And the recipe world is sketch-and-extrude, so even when recipe editing works, it only works on simple blocky parts. So far the choice was free curves or editable, never both. This paper goes after that gap from the other side: make the faces themselves editable by text.</p>
   <p><strong>The idea in one line.</strong> Turn every face of the part into a short code. Give a model the codes, your sentence, and a picture. Let it write a new list of face codes. Decode that back into a solid.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/pipeline-b-repler.svg" alt="Two rows. Data factory: a real part has one face deleted in CAD software, which heals the solid, and a vision-language model describes the change in both directions. Model: the face codes, the sentence and a picture are read by frozen readers, a mixer combines them, a writer outputs new face codes one face at a time, and a decoder builds the edited solid." width="600" height="400">
+    <a class="figure-zoom" href="assets/cad-papers/pipeline-b-repler.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-b-repler.svg" alt="Two rows. Data factory: a real part has one face deleted in CAD software, which heals the solid, and a vision-language model describes the change in both directions. Model: the face codes, the sentence and a picture are read by frozen readers, a mixer combines them, a writer outputs new face codes one face at a time, and a decoder builds the edited solid." width="600" height="400"></a>
     <figcaption>Top: training pairs come from deleting one face. Bottom: the part is rewritten as a new list of face codes.</figcaption>
   </figure>
   <h3>How it works</h3>
@@ -205,14 +220,14 @@
     <li>Do that for every face of every part.</li>
   </ol>
   <p>The result is 52 thousand parts and 240 thousand edits, each one an add or a remove. No human wrote any instruction, and no recipe was needed. Only finished solids and a "delete face" button.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th></th><th><a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a></th><th>B-repLer</th></tr></thead>
     <tbody>
       <tr><th>How the "after" part is made</th><td>A variation model rewrites part of the recipe.</td><td>CAD software deletes a face of the solid.</td></tr>
       <tr><th>Needs a recipe?</th><td>Yes</td><td>No</td></tr>
       <tr><th>Works on curved parts?</th><td>No</td><td>Yes</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p><strong>Part B, the model.</strong> First, the face code. Each face is squeezed into 32 numbers by a compressor from an earlier paper, <a href="https://arxiv.org/abs/2504.14257">HoLa</a>. It is the same idea as <a href="#brepgen">BrepGen</a>'s face code, with one clever extra: edges are not stored at all. A small helper network takes two face codes and works out the edge between them. So a part is just a list of face codes, with no separate edges and no twins.</p>
   <p>There are three inputs: the part as its list of face codes, your sentence, and a picture of the part. Optionally you draw a box on the picture to say "the change goes here". Each input has its own frozen reader, which only turns it into numbers. Then two trained networks do the work.</p>
   <ul>
@@ -224,13 +239,13 @@
   <p><strong>Why the writer needs two parts.</strong> An LLM writes by choosing the next word from a fixed list. A face code is not a word from a list. It is 32 free numbers. So for every face the main network first produces a hint, a vector that says roughly "the next face should be something like this". Then a small second network turns random noise into the actual 32 numbers, guided by the hint. That second step is trained with flow matching, a close cousin of diffusion.</p>
   <div class="cad-equation" aria-label="L equals the squared difference between v theta of x t, t and the hint, and x one minus x zero"><strong>L = ‖ v<sub>θ</sub>(x<sub>t</sub>, t, hint) − (x<sub>1</sub> − x<sub>0</sub>) ‖²</strong><span>flow matching: which way is the real code from here?</span></div>
   <p>x<sub>0</sub> is pure noise and x<sub>1</sub> is the true face code. x<sub>t</sub> is a point somewhere on the straight line between them. x<sub>1</sub> − x<sub>0</sub> is the direction from the noise to the truth, and v<sub>θ</sub> is the network's guess of that direction. If the network can answer "which way?" everywhere, you can start at noise and walk, step by step, to a real code.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th></th><th>Diffusion (<a href="#brepgen">BrepGen</a>)</th><th>Flow matching (here)</th></tr></thead>
     <tbody>
       <tr><th>The question</th><td>"What noise was added?"</td><td>"Which direction leads to the real thing?"</td></tr>
       <tr><th>The path</th><td>A noisy, winding one</td><td>A straight line</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>It suits this paper because the small generator runs once per face, so a part with 40 faces runs it 40 times. A cheaper, simpler generator matters when you repeat it that often.</p>
   <p><strong>The stop decision.</strong> After each face the writer outputs p(done), a single yes-or-no number trained with the usual yes/no loss. Above 0.5, it stops. That is how the model can end up with more faces than it started with (an added hole) or fewer (a removed one).</p>
   <h3>Details that are easy to miss</h3>
@@ -242,16 +257,16 @@
     <li><strong>The edge problem is solved in a third way.</strong> <a href="#brepgen">BrepGen</a> made twin edges and merged them. <a href="#autobrep">AutoBrep</a> and <a href="#hidigen">HiDiGen</a>, below, write the connections down. Here edges are never stored. They are worked out from pairs of face codes by a small learned network, so it also works for free curved faces.</li>
   </ul>
   <p>Against <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a>, on CAD-Editor's own test set of simple sketch-and-extrude parts:</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th></th><th><a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a></th><th>B-repLer</th></tr></thead>
     <tbody>
       <tr><th>Humans preferred it</th><td>38.4%</td><td>61.6%</td></tr>
       <tr><th>Did the picture change the way the words say (D-CLIP)</th><td>0.25</td><td>0.34</td></tr>
       <tr><th>Valid solids</th><td>99.79%</td><td>97.13%</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>People prefer its edits, even on the other paper's home ground, but it produces a few more broken solids. On its own harder test set, with curved parts, validity is 78.4%.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
       <tr><td>Needs no recipe. Works on any finished solid.</td><td>No recipe comes out either. You cannot undo or tweak one step later.</td></tr>
@@ -260,9 +275,9 @@
       <tr><td>People prefer its edits over <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a>'s.</td><td>It misreads prompts that involve counting, such as "add three holes".</td></tr>
       <tr><td></td><td>It does not enforce symmetry or right angles. A new hole can sit slightly off-center.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p><strong>Ideas for fixing the limits.</strong> For most of them there is a known idea from the other papers in these notes. None of these is tested in the B-repLer paper.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Limit</th><th>An idea to fix it</th><th>Where the idea comes from</th></tr></thead>
     <tbody>
       <tr><th>Untouched faces are rewritten and may drift</th><td>Lock them. Copy the unchanged face codes straight through, and only generate the new or changed faces.</td><td><a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a>'s blank, and <a href="#autobrep">AutoBrep</a> (below), whose autocompletion keeps the given faces as they were.</td></tr>
@@ -272,17 +287,22 @@
       <tr><th>No symmetry, no exact right angles</th><td>Snap afterwards. Nudge faces that are almost parallel, almost centered, or almost at 90° to be exactly so.</td><td><a href="#caddreamer">CADDreamer</a>'s geometry optimization step.</td></tr>
       <tr><th>No recipe comes out</th><td>Chain two models. Edit the faces, then run a shape-to-recipe model on the result.</td><td><a href="cad-papers-recipe.html#cadena">CADENA</a>.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>Fixes interact. Locking faces makes edits safer but less free: a new hole changes the face it cuts through, so that face cannot stay fully locked. And chaining two models adds up both models' mistakes.</p>
 </section>
 
 <section id="nurbgen" data-title="NURBGen">
   <h2 class="paper-title"><span class="paper-name">NURBGen</span> <span class="paper-tagline">Text to free curved surfaces</span></h2>
-  <p class="cad-note paper-meta"><strong>Writes a B-rep</strong> · Generate · first posted Nov 2025, AAAI 2026 · <a href="https://arxiv.org/abs/2511.06194">arXiv:2511.06194</a><br>In: text → Out: a list of NURBS faces</p>
+  <dl class="paper-facts">
+    <div><dt>Input</dt><dd>Text.</dd></div>
+    <div><dt>Output</dt><dd>The faces of a B-rep, each written as a NURBS surface. A CAD library sews them into a solid. <a href="cad-papers.html#brep-shape">What a B-rep looks like</a>.</dd></div>
+    <div><dt>Task</dt><dd>Generate: make a new part.</dd></div>
+    <div><dt>First posted</dt><dd>Nov 2025 · AAAI 2026 · <a href="https://arxiv.org/abs/2511.06194">arXiv:2511.06194</a></dd></div>
+  </dl>
   <p><strong>The problem.</strong> Two things hold text-to-CAD back. The first is the moves: recipe models know sketch and extrude, <a href="cad-papers-recipe.html#futurecad">FutureCAD</a> added four more, and none of them makes a freely curved surface. The second is the data. A huge collection of real parts, called ABC, has about a million models and is full of curved surfaces. But it has no recipes. Each part is stored only as its finished solid, with no steps. So the biggest, richest dataset is useless to every recipe paper.</p>
   <p><strong>The idea in one line.</strong> Skip the recipe. Let the LLM write the surfaces themselves, face by face, in the standard free-curve format (NURBS). Then the model can learn from ABC.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/pipeline-nurbgen.svg" alt="Two rows. Training data: each face of an ABC part is written as NURBS numbers in a text file, and a vision model writes a caption. Use: a description goes to the LLM, which writes the list of faces, a script builds each face, the CAD library sews them, and a solid comes out if every border found a partner." width="600" height="396">
+    <a class="figure-zoom" href="assets/cad-papers/pipeline-nurbgen.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-nurbgen.svg" alt="Two rows. Training data: each face of an ABC part is written as NURBS numbers in a text file, and a vision model writes a caption. Use: a description goes to the LLM, which writes the list of faces, a script builds each face, the CAD library sews them, and a solid comes out if every border found a partner." width="600" height="396"></a>
     <figcaption>The LLM writes each face as a grid of control points. The CAD library sews the faces together afterwards.</figcaption>
   </figure>
   <h3>How it works</h3>
@@ -295,7 +315,7 @@
   <p>Some faces do not come out well as a single NURBS patch. For those the paper falls back to simpler descriptions made of basic curves such as lines and circles. About 70% of faces stay NURBS and about 30% use the fallback.</p>
   <h3>The equations</h3>
   <div class="cad-equation" aria-label="S of u and v equals the sum over i and j of N i of u times M j of v times w i j times P i j, divided by the sum over i and j of N i of u times M j of v times w i j"><strong>S(u, v) = [ Σ Σ N<sub>i</sub>(u) · M<sub>j</sub>(v) · w<sub>ij</sub> · P<sub>ij</sub> ] / [ Σ Σ N<sub>i</sub>(u) · M<sub>j</sub>(v) · w<sub>ij</sub> ]</strong><span>the NURBS surface formula: it looks scary, and it is a weighted average</span></div>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Symbol</th><th>What it is</th><th>In plain words</th></tr></thead>
     <tbody>
       <tr><th>u, v</th><td>The two knobs</td><td>Where you are standing on the sheet.</td></tr>
@@ -305,15 +325,15 @@
       <tr><th>Top of the fraction</th><td></td><td>Add up every magnet's position, each counted by "how near" times "how strong".</td></tr>
       <tr><th>Bottom of the fraction</th><td></td><td>Add up all those counts, so the result is a proper average.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>So the point on the surface is the average of the control points, where each one counts more if it is nearby and if it is strong. The two figures below show the same formula on a curve, which has one knob and a row of magnets.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/nurbs-weights.svg" alt="A curve defined by three control points, drawn for a weak, a medium, and a strong middle point. The medium one is an exact quarter circle" width="600" height="308">
+    <a class="figure-zoom" href="assets/cad-papers/nurbs-weights.svg" title="Open this figure by itself"><img src="assets/cad-papers/nurbs-weights.svg" alt="A curve defined by three control points, drawn for a weak, a medium, and a strong middle point. The medium one is an exact quarter circle" width="600" height="308"></a>
     <figcaption>The same three control points with three strengths for the middle one. With w = 0.707, every point of the curve is exactly one radius away from the center.</figcaption>
   </figure>
   <p>The curve never passes through the middle control point. It is only pulled toward it. <strong>Control points are handles, not points on the surface.</strong> The same three points with a different strength give a different curve, and with one particular strength the curve is an exact piece of a circle. That is why the format has weights at all: with them, one format covers circles, cylinders, and balls exactly, as well as free shapes.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/nurbs-local.svg" alt="A smooth curve with twelve control points. One point is moved, and only the stretch of the curve near it changes" width="600" height="276">
+    <a class="figure-zoom" href="assets/cad-papers/nurbs-local.svg" title="Open this figure by itself"><img src="assets/cad-papers/nurbs-local.svg" alt="A smooth curve with twelve control points. One point is moved, and only the stretch of the curve near it changes" width="600" height="276"></a>
     <figcaption>A curve with twelve control points. One point is moved up, and only the gold stretch of the curve changes.</figcaption>
   </figure>
   <p><strong>Each control point only rules its own neighborhood.</strong> Move one point and only a stretch of the curve changes. The "knots" setting marks where each point's influence starts and stops, and the "degree" setting is the smoothness. In the formula this is the N<sub>i</sub>(u) part: on that stretch it is above zero, and everywhere else it is exactly zero. Designers like this, because fixing one area does not spoil another.</p>
@@ -329,19 +349,18 @@
   <ul>
     <li><strong>The borders line up by habit, as in <a href="#brepgen">BrepGen</a>.</strong> In every training part, neighboring faces share a border exactly: their control points along that border are the same numbers. So the LLM learns to repeat the border points of a face it wrote earlier, and it can do that because it can look back at everything it has already typed. But it is a habit, not a rule. If it types 12.500001 in one face and 12.5031 in its neighbor, there is a small gap. Small enough and sewing closes it. Too big and the part is not a solid.</li>
     <li><strong>Real faces also need trim curves.</strong> A plain NURBS sheet has four sides. A real face often does not: it may have a hole or a curved outline. Then the face also needs curves that say "keep only this part of the sheet", and those must match the neighbors too. That is the harder part, and it is where the fallback comes in.</li>
-    <li><strong>The assembling step is not spelled out.</strong> The paper says only that the output is converted to a B-rep with Python. Sewing with a tolerance is the standard way CAD libraries do this, so the general mechanism above is safe, but the exact code is not confirmed.</li>
     <li><strong>There is only a copy stage.</strong> <a href="cad-papers-recipe.html#cadrille">cadrille</a> and <a href="cad-papers-recipe.html#cadfusion">CADFusion</a> both added a "try and judge" stage after copying. NURBGen has none. Adding one would be a natural next step.</li>
   </ul>
   <p>The paper's own results table. Shape error is scaled, and lower is better except in the first row:</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:5"><table class="learning-table">
     <thead><tr><th></th><th>GPT-4o</th><th><a href="https://arxiv.org/abs/2105.09492">DeepCAD</a></th><th><a href="cad.html#text2cad">Text2CAD</a></th><th>NURBGen</th></tr></thead>
     <tbody>
       <tr><th>Humans picked it as best match</th><td>1.5%</td><td>5.6%</td><td>26.1%</td><td>64.1%</td></tr>
       <tr><th>Broken outputs</th><td>17%</td><td>32%</td><td>5%</td><td>1.8%</td></tr>
       <tr><th>Shape error (Chamfer distance)</th><td>7.2</td><td>10.28</td><td>9.66</td><td>4.43</td></tr>
     </tbody>
-  </table>
-  <table class="learning-table">
+  </table></div>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
       <tr><td>Free curved surfaces from text.</td><td>No recipe. You get the finished faces, not the steps, so you cannot later change one number to make a hole bigger.</td></tr>
@@ -351,12 +370,17 @@
       <tr><td></td><td>The output is long. The 8,192-token window limits how complex a part can be.</td></tr>
       <tr><td></td><td>The paper's own numbers disagree in places: the text says 60.8% human preference and the table says 64.1%.</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 
 <section id="autobrep" data-title="AutoBrep">
   <h2 class="paper-title"><span class="paper-name">AutoBrep</span> <span class="paper-tagline">Write a whole B-rep the way an LLM writes a sentence</span></h2>
-  <p class="cad-note paper-meta"><strong>Writes a B-rep</strong> · Generate · first posted Dec 2025, SIGGRAPH Asia 2025 · <a href="https://arxiv.org/abs/2512.03018">arXiv:2512.03018</a><br>In: nothing, or a few faces to keep → Out: B-rep solid</p>
+  <dl class="paper-facts">
+    <div><dt>Input</dt><dd>Nothing, or a few faces to keep.</dd></div>
+    <div><dt>Output</dt><dd>A B-rep: faces, edges, and who touches whom, written as one row of tokens. <a href="cad-papers.html#brep-shape">What a B-rep looks like</a>.</dd></div>
+    <div><dt>Task</dt><dd>Generate: make a new part.</dd></div>
+    <div><dt>First posted</dt><dd>Dec 2025 · SIGGRAPH Asia 2025 · <a href="https://arxiv.org/abs/2512.03018">arXiv:2512.03018</a></dd></div>
+  </dl>
   <p><strong>The problem.</strong> Count the separate models in the B-rep generators above. <a href="#brepgen">BrepGen</a> chains six: two compressors and four diffusion models. <a href="#hidigen">HiDiGen</a>, the last paper in this part, also chains six: two planners and four diffusion models. Chains have three problems.</p>
   <ul>
     <li><strong>Mistakes pile up.</strong> Each model starts from the previous one's output, errors included.</li>
@@ -365,11 +389,11 @@
   </ul>
   <p><strong>The idea in one line.</strong> Turn everything about a B-rep (where each face is, what it looks like, each edge, and who touches whom) into one long row of tokens, and train one single model to write that row, one token at a time. Exactly how an LLM writes text. AutoBrep comes from the group that made <a href="#brepgen">BrepGen</a>.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/pipeline-autobrep.svg" alt="A solid is turned into one row of tokens: ten tokens per face, eight tokens plus a tag per edge, ordered in ripples outward from a first face. One transformer writes the row one token at a time. A frozen compressor decodes the tokens into points, surfaces are fitted, and the pieces are sewn into a solid." width="600" height="182">
+    <a class="figure-zoom" href="assets/cad-papers/pipeline-autobrep.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-autobrep.svg" alt="A solid is turned into one row of tokens: ten tokens per face, eight tokens plus a tag per edge, ordered in ripples outward from a first face. One transformer writes the row one token at a time. A frozen compressor decodes the tokens into points, surfaces are fitted, and the pieces are sewn into a solid." width="600" height="182"></a>
     <figcaption>One transformer writes faces, edges, and connections as a single row of tokens.</figcaption>
   </figure>
   <h3>How it works</h3>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Job</th><th><a href="#brepgen">BrepGen</a></th><th>AutoBrep</th></tr></thead>
     <tbody>
       <tr><th>Decide where each face is (its box)</th><td>Diffusion model 1</td><td>The one transformer</td></tr>
@@ -379,19 +403,35 @@
       <tr><th>Decide who touches whom</th><td>Nobody. Twins are merged afterwards.</td><td>The one transformer, with tags</td></tr>
       <tr><th>Squeeze a face's or an edge's points into a short code, and back</th><td>Two compressors</td><td>Compressors, still separate</td></tr>
     </tbody>
-  </table>
-  <p>So the four generators became one, and the connections, which no model handled before, are now written by that same one.</p>
+  </table></div>
+  <p>So the four generators became one, and the connections, which no model handled before, are now written by that same one. For this to work, a whole solid has to become one row of tokens. Here is how, piece by piece: one face, then one edge, then the order of the row.</p>
+  <p><strong>1. A face becomes 10 tokens.</strong></p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/autobrep-tokens.svg" alt="How AutoBrep turns a coordinate into a slot number, a face into ten tokens, and an edge into eight tokens plus a tag" width="600" height="340">
+    <a class="figure-zoom" href="assets/cad-papers/autobrep-tokens.svg" title="Open this figure by itself"><img src="assets/cad-papers/autobrep-tokens.svg" alt="How AutoBrep turns a coordinate into a slot number, a face into ten tokens, and an edge into eight tokens plus a tag" width="600" height="340"></a>
     <figcaption>Top: one coordinate becomes a slot number. Middle and bottom: the tokens for one face and for one edge.</figcaption>
   </figure>
-  <p><strong>A face becomes 10 tokens.</strong></p>
   <ul>
     <li><strong>Where it is: 6 tokens.</strong> The face's box is two corners, six numbers. Each number is snapped to a grid of 1,024 allowed positions. So "x = 0.3172" becomes "slot 674". Now each coordinate is a word from a list of 1,024.</li>
-    <li><strong>What it looks like: 4 tokens.</strong> Sample a 32 × 32 grid of points on the face, as <a href="#brepgen">BrepGen</a> did. A compressor squeezes that into a tiny code, and each piece of the code is snapped to the nearest entry in a codebook of 1,000 shape-words. Four shape-words describe one face.</li>
+    <li><strong>What it looks like: 4 tokens.</strong> Sample a 32 × 32 grid of points on the face, as <a href="#brepgen">BrepGen</a> did. That is 1,024 points, far too many to write as tokens. So a compressor squeezes them into 4 shape-words, each one picked from a list of 1,000.</li>
   </ul>
-  <p><strong>An edge becomes 8 tokens plus a pointer.</strong> It gets 6 box tokens and 2 shape tokens. Then comes the key piece: a tag that says which face this edge connects to. <code>T3</code> means "the face I labeled number 3 a moment ago". The other face it joins is simply the face written just before it. So an edge names its two faces without any separate table. This is how "who touches whom" gets into the stream.</p>
-  <table class="learning-table">
+  <p><strong>The compressor squeezes, and un-squeezes.</strong> A compressor is a small network with two halves. One half squeezes 1,024 points into 4 shape-words. The other half turns 4 shape-words back into 1,024 points. It is trained first, by itself, and then frozen. It never invents anything: it is a translator between "points" and "shape-words", like a dictionary. Both halves are used, at different times.</p>
+  <ul>
+    <li><strong>For training:</strong> every real face in the dataset is squeezed into shape-words. The big model only ever sees words, and it learns to write them.</li>
+    <li><strong>For making a part:</strong> the big model writes shape-words. They are un-squeezed into points, and a surface is fitted through the points.</li>
+    <li><strong>For faces that are given to it:</strong> they are squeezed too, so that they can sit in the row as tokens. See "Giving faces first" below.</li>
+  </ul>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/autobrep-squeeze.svg" title="Open this figure by itself"><img src="assets/cad-papers/autobrep-squeeze.svg" alt="What squeezing means. A face given as 1,024 points is squeezed into 4 shape-words, and the 4 words are turned back into 1,024 points that are almost the same. Squeezing is used on real faces for training, and un-squeezing on the words the model writes" width="600" height="426"></a>
+    <figcaption>Squeeze and un-squeeze, shown with a toy compressor made for this figure. It fits four numbers to the points and snaps each to 1 of 1,000 values. AutoBrep uses a trained network for the same job.</figcaption>
+  </figure>
+  <p><strong>2. An edge becomes 8 tokens plus a tag.</strong> It gets 6 box tokens and 2 shape-words, made in the same way as for a face. Then comes the key piece, the tag: one more token that says which faces this edge joins. An edge joins two faces, and it is written as soon as both of them are on the page, so it always comes right after the second one. That gives one of its two faces for free: it is the face written just before the edge. Only the other face has to be named, and the tag names it. A tag is a small number that counts through the faces of the last two ripples, so <code>T3</code> means "face number 3 in that recent list". This is how "who touches whom" gets into the row, with no separate table.</p>
+  <p><strong>3. The order of the row: in ripples.</strong> Writing starts at one face, the lowest one. Next come all the faces that touch it. Then all the faces that touch those, and so on, like ripples spreading in water. Inside one ripple the faces are written in a fixed order, sorted by where they are. The picture writes out a whole cube this way.</p>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/autobrep-stream.svg" title="Open this figure by itself"><img src="assets/cad-papers/autobrep-stream.svg" alt="The order in which AutoBrep writes a cube. The cube is unfolded flat and coloured by ripple: the bottom face first, then the four side faces, then the top. Below, one row per face shows the face followed by its edges, each edge tagged with the earlier face it joins" width="600" height="611"></a>
+    <figcaption>The writing order for a cube, worked out by a script from a cube built in a <a href="cad-papers.html#cad-kernel">CAD kernel</a>: start at the bottom, go outward in ripples, and write each edge right after the second of its two faces.</figcaption>
+  </figure>
+  <p>In short:</p>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>What must be said about a solid</th><th>How it becomes tokens</th></tr></thead>
     <tbody>
       <tr><th>Where each face is</th><td>Its box: 6 numbers, each snapped to 1 of 1,024 slots.</td></tr>
@@ -401,44 +441,49 @@
       <tr><th>Which two faces each edge joins</th><td>The face just before it, plus 1 tag token.</td></tr>
       <tr><th>In what order to say it</th><td>In ripples outward from a first face.</td></tr>
     </tbody>
-  </table>
-  <p><strong>Back to a solid.</strong></p>
+  </table></div>
+  <p><strong>4. Back to a solid.</strong> The row of tokens is not a solid yet. Four steps turn it into one.</p>
   <ol>
-    <li>The tokens are decoded back into point grids.</li>
-    <li>A smooth surface is fitted through each grid, and a curve through each edge's points.</li>
-    <li>The tags say which faces share which edge, so the connections are known directly.</li>
-    <li>The pieces are sewn into a watertight solid.</li>
+    <li><strong>Un-squeeze.</strong> The 4 shape-words of every face go through the compressor's second half and become a 32 × 32 grid of points again. The 2 shape-words of every edge become a row of 32 points. The box tokens say where to put the points and how big to make them.</li>
+    <li><strong>Fit.</strong> Points are not a surface: between two points there is nothing. So a smooth surface is fitted through each grid of points, and a smooth curve through each row of edge points. These are the free-form surfaces and curves of section 2.4.A.</li>
+    <li><strong>Connect.</strong> The tags already say which two faces share each edge. Nothing has to be searched for or matched, as it was in <a href="#brepgen">BrepGen</a>.</li>
+    <li><strong>Sew.</strong> The CAD software joins the faces along their shared edges into one closed skin. If two borders that should meet are a hair apart, sewing closes the gap. If they are far apart, it cannot, and the result is not a valid solid.</li>
   </ol>
   <h3>The equations</h3>
   <div class="cad-equation" aria-label="L equals minus the sum of log p of the next token given all the tokens before it"><strong>L = − Σ log p(next token | all the tokens before it)</strong><span>plain next-token prediction, the same loss as every language model</span></div>
   <p>All the cleverness is in what the tokens mean. Three kinds of token share one stream, and the model picks each from a list.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Token kind</th><th>What it says</th><th>List size</th></tr></thead>
     <tbody>
       <tr><th>Box token</th><td>One coordinate of a box, snapped to a slot.</td><td>1,024</td></tr>
       <tr><th>Shape token</th><td>One shape-word from the codebook.</td><td>1,000</td></tr>
       <tr><th>Tag</th><td>"Joins that recent face."</td><td>200</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <h3>Details that are easy to miss</h3>
   <ul>
-    <li><strong>The compressors are still there.</strong> Before the big model can be trained, a small compressor must exist that turns a face's 1,024 sample points into 4 shape-words, and turns 4 shape-words back into points. It is trained first, by itself, and then frozen. It never generates anything. It is a translator between "points" and "shape-words", like a dictionary.</li>
     <li><strong>Snapping has a price.</strong> Turning free numbers into words from a list loses a little precision. A coordinate can only sit on one of 1,024 slots, so every position is slightly rounded. Most of the time that is fine. For very thin features it is not.</li>
     <li><strong>Two answers to the same question.</strong> How do you make an LLM-style writer produce geometry? <a href="#b-repler">B-repLer</a> kept the free numbers and paid with an extra flow-matching step for every face. AutoBrep snaps the numbers to a list and pays with rounding.</li>
-    <li><strong>Autocomplete comes for free.</strong> Because the model writes left to right, you can write the beginning yourself. Give it a few faces you already have, and it continues the stream from there. The faces you gave are never regenerated, so they stay exactly as they were. That is useful for designing a part that must fit an existing one, and it is a way to edit a B-rep: keep some faces, regenerate the rest.</li>
-    <li><strong>Connections are written inside the stream.</strong> AutoBrep weaves the connections into the same stream as the shapes, as a tag on each edge. Nothing is planned blind and nothing is passed between models. <a href="#hidigen">HiDiGen</a>, below, writes them as a separate table instead.</li>
+    <li><strong>Autocomplete comes for free.</strong> The model writes left to right, so the start of the row can be handed to it. "Giving faces first", just below, shows how.</li>
+    <li><strong>Connections are written inside the stream.</strong> <a href="#brepgen">BrepGen</a> never wrote down which faces share an edge, and had to find the pairs afterwards. Here the tag at the end of every edge is that fact. So when the row is finished, the list of who touches whom is finished too. <a href="#hidigen">HiDiGen</a>, below, writes the connections as a separate table instead.</li>
+    <li><strong>A tag is a claim, not a guarantee.</strong> The tag says "this edge joins face A and face B". The shapes are written separately, as boxes and shape-words, and nothing forces the two to agree. If the tags say that the top face and the front face share an edge, but the top face came out a little too short, there is a gap where that edge should be. Sewing closes a gap as thin as a hair. It cannot close a wide one, and then the result is not a valid solid. That is one reason why about 3 in 10 results still fail.</li>
   </ul>
+  <p id="autobrep-give-faces"><strong>Giving faces first.</strong> With nothing given, the model starts from an empty row and invents a whole part. It can also start from faces of yours. For that you need a part that already exists as a B-rep, for example a STEP file. You pick the faces to keep. A script takes each picked face, reads its box, samples its 32 × 32 points, and squeezes them into shape-words, exactly as for training. Those tokens are placed at the start of the row, as the first ripple, together with a box that says how much space the finished part may fill. Then the model writes on. Your faces are never regenerated, so they stay exactly as they were. That is useful for designing a part that must fit an existing one, and it is a way to edit a B-rep: keep some faces, regenerate the rest.</p>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/autobrep-autocomplete.svg" title="Open this figure by itself"><img src="assets/cad-papers/autobrep-autocomplete.svg" alt="Giving faces first. Two faces of a cube, Bottom and Front, are picked from a part the user already has and turned into tokens at the start of the row. The model writes the other four faces and their edges after them" width="600" height="653"></a>
+    <figcaption>The same cube when two faces are given first. The order was worked out by the same script.</figcaption>
+  </figure>
   <p>On the big real-parts collection (ABC, about 1.3 million solids):</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:4"><table class="learning-table">
     <thead><tr><th></th><th><a href="#brepgen">BrepGen</a></th><th><a href="https://arxiv.org/abs/2504.14257">HoLa</a></th><th>AutoBrep</th></tr></thead>
     <tbody>
       <tr><th>Valid solids</th><td>46.6%</td><td>54.8%</td><td>70.8%</td></tr>
       <tr><th>Variety (COV, higher is better)</th><td>67.41</td><td>67.80</td><td>71.49</td></tr>
       <tr><th>Time per part (lower is better)</th><td>1.25</td><td>1.68</td><td>0.46</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>More valid, more varied, and faster, with one model in place of six. It also reaches bigger parts: validity stays near 50% for solids of up to 100 faces, where the older methods stopped at about 50.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
       <tr><td>One model, trained in one go. No chain of mistakes.</td><td>About 3 in 10 are still not valid solids.</td></tr>
@@ -449,16 +494,21 @@
       <tr><td></td><td>Very costly to train: 64 top-end GPUs. You can run it, but not easily retrain it.</td></tr>
       <tr><td></td><td>No recipe, and no text input. It generates from nothing or from given faces.</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 
 <section id="brepgaussian" data-title="BrepGaussian">
   <h2 class="paper-title"><span class="paper-name">BrepGaussian</span> <span class="paper-tagline">From photos to a CAD solid, using Gaussian splats</span></h2>
-  <p class="cad-note paper-meta"><strong>Writes a B-rep</strong> · Convert · first posted Feb 2026, CVPR 2026 · <a href="https://arxiv.org/abs/2602.21105">arXiv:2602.21105</a><br>In: many photos of one object → Out: B-rep solid</p>
+  <dl class="paper-facts">
+    <div><dt>Input</dt><dd>Many photos of one object.</dd></div>
+    <div><dt>Output</dt><dd>A B-rep: its faces, edges, and corners. <a href="cad-papers.html#brep-shape">What a B-rep looks like</a>.</dd></div>
+    <div><dt>Task</dt><dd>Convert: rebuild a part that exists in another form.</dd></div>
+    <div><dt>First posted</dt><dd>Feb 2026 · CVPR 2026 · <a href="https://arxiv.org/abs/2602.21105">arXiv:2602.21105</a></dd></div>
+  </dl>
   <p><strong>The problem.</strong> The task is the same as <a href="cad-papers-recipe.html#cadrille">cadrille</a>'s: you have a real object and want its CAD model. Two things are different. The input is only photos, with no 3D scanner. And the output is a B-rep, with faces, edges, and corners directly and no "sketch, extrude" steps. <a href="#caddreamer">CADDreamer</a>, above, did this from one photo by imagining the hidden sides. Here nothing is imagined: about 50 real photos show every side. <a href="gaussian-splatting.html">Gaussian splatting</a> is very good at turning photos into 3D, but it gives a cloud of soft blobs. The cloud looks right from every angle, yet nothing in it says "this is a flat face" or "this is an edge". You cannot hand blobs to a factory.</p>
   <p><strong>The idea in one line.</strong> Teach every blob two extra facts about itself, "am I on an edge?" and "which face do I belong to?", then fit one exact surface to each group of blobs.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/pipeline-brepgaussian.svg" alt="Photos get 2D labels from an edge detector and SAM. Flat Gaussian disks are trained with an edge score, then with a face feature. Disk centers become labeled points, one surface is fitted per group, and the surfaces are cut where they cross and sewn into a B-rep." width="600" height="228">
+    <a class="figure-zoom" href="assets/cad-papers/pipeline-brepgaussian.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-brepgaussian.svg" alt="Photos get 2D labels from an edge detector and SAM. Flat Gaussian disks are trained with an edge score, then with a face feature. Disk centers become labeled points, one surface is fitted per group, and the surfaces are cut where they cross and sewn into a B-rep." width="600" height="228"></a>
     <figcaption>Fitted fresh for each object. The edges are computed where fitted surfaces cross.</figcaption>
   </figure>
   <h3>How it works</h3>
@@ -471,6 +521,12 @@
     <li><strong>Fit exact surfaces.</strong> For each group of points, find the plane, cylinder, or sphere that fits best.</li>
     <li><strong>Cut and sew.</strong> Where two fitted surfaces cross, the crossing line is the edge. Where edges meet, that is a corner. Trim each surface at its edges and sew everything into a closed solid.</li>
   </ol>
+  <p><strong>Where the labels come from.</strong> Step 0 runs two ready-made tools on every photo. An edge detector marks the pixels that look like an edge: that black-and-white picture is the <strong>edge label</strong>. SAM colours every region that looks like one surface: that is the <strong>face label</strong>. Nobody draws these labels, and they are not taken from the true CAD model. Only on plain photos with little texture, where the tools make mistakes, did the paper fix them by hand.</p>
+  <p><strong>The edge score is not a label.</strong> It is one number between 0 and 1 that is stored on every disk. It starts as a guess. Training changes it, little by little, until the scores drawn from each camera look like that photo's edge label. So the labels are the targets, made by tools, and the edge scores are what is learned from them.</p>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/brepgaussian-labels.svg" title="Open this figure by itself"><img src="assets/cad-papers/brepgaussian-labels.svg" alt="Where the labels come from. One photo of a block with a round post, the edge label an edge detector makes from it, and the face label a segmentation model makes from it, with one colour per face" width="600" height="311"></a>
+    <figcaption>What the two labels look like for one photo. The pictures were drawn by this book's own renderer to show the idea. They are not outputs of an edge detector or of SAM.</figcaption>
+  </figure>
   <p><strong>What a disk is.</strong> In normal 3D Gaussian splatting each blob is like a soft little egg floating in space, with thickness in every direction. Here each blob is like a soft little coin: round, flat, with no thickness. It lies flat on the object's surface like a sticker. Each coin stores where it is, which way it is tilted, how big it is, and its color.</p>
   <p><strong>Fitting and crossing work as in <a href="#caddreamer">CADDreamer</a>.</strong> Each surface is fitted with RANSAC, the vote-counting method shown in <a href="#caddreamer">CADDreamer's figure</a>, and each edge is the line where two fitted surfaces cross. The blobs marked as edge only say roughly where the edge starts and stops.</p>
   <p><strong>The edge is made once.</strong> Compare that with <a href="#brepgen">BrepGen</a>. There, two faces each bring their own copy of the shared edge, and the two copies must be matched afterwards. Here each face is fitted as an endless surface with no border, and one calculation gives the single line where two of them cross. It fits both faces by construction.</p>
@@ -479,13 +535,13 @@
   <p>L<sub>photo</sub> renders the disks from a camera and compares with the real photo. This is the normal Gaussian splatting loss. L<sub>edge</sub> renders the disks' edge scores from the same camera and compares with that photo's edge mask. The edge score is drawn on screen exactly the way color is drawn, by blending the disks along one line of sight. So "edge-ness" is treated as one more color channel.</p>
   <div class="cad-equation" aria-label="L equals the maximum of zero and d anchor same minus d anchor other plus m"><strong>L = max( 0 , d(anchor, same) − d(anchor, other) + m )</strong><span>step 2, the triplet loss: same-face disks must be closer than other-face disks, by a margin m</span></div>
   <p>Pick three disks: an anchor, one from the same face region, and one from a different face region. d is how different two features are. With m = 0.5:</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:4"><table class="learning-table">
     <thead><tr><th>d(anchor, same)</th><th>d(anchor, other)</th><th>same − other + m</th><th>Loss</th></tr></thead>
     <tbody>
       <tr><td>0.2</td><td>0.9</td><td>−0.2</td><td>0 (good, nothing to fix)</td></tr>
       <tr><td>0.2</td><td>0.4</td><td>+0.3</td><td>0.3 (too close to the wrong face, push apart)</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <h3>Details that are easy to miss</h3>
   <ul>
     <li><strong>Why not simply predict the face number?</strong> Because SAM's labels do not agree between photos. The top face might be "region 3" in photo 1 and "region 7" in photo 2, so there is no stable face number to predict. The triplet loss never asks "which number?". It only asks "are these two in the same region in this photo, yes or no?", and that question has the same answer in every photo. After training, disks that belong together have similar features, and you group them.</li>
@@ -493,7 +549,11 @@
     <li><strong>The whole method stands on the 2D labels.</strong> On plain, low-texture images the masks were fixed by hand, about three minutes per object. If the labels are wrong, the faces are wrong.</li>
   </ul>
   <p><strong>Two kinds of shape limit.</strong> <a href="cad-papers-recipe.html#cadrille">cadrille</a> and BrepGaussian are limited in different ways. cadrille is limited by its <em>moves</em>: draw a flat outline, pull it straight. BrepGaussian is limited by its <em>face types</em>: plane, cylinder, sphere.</p>
-  <table class="learning-table">
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/shape-limits.svg" title="Open this figure by itself"><img src="assets/cad-papers/shape-limits.svg" alt="Four example shapes and whether two methods can make them. Plate with a hole: both can. Ball: only BrepGaussian. Pyramid: awkward for cadrille, fine for BrepGaussian. Free curved skin: neither" width="600" height="276"></a>
+    <figcaption>The four shapes of the table below. Each was built in a <a href="cad-papers.html#cad-kernel">CAD kernel</a>, and the face types under each name were read from it.</figcaption>
+  </figure>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Shape</th><th><a href="cad-papers-recipe.html#cadrille">cadrille</a> (thinks in moves)</th><th>BrepGaussian (thinks in faces)</th></tr></thead>
     <tbody>
       <tr><th>Plate with a hole</th><td>Yes. Draw a rectangle and pull it up. Draw a circle and cut it down.</td><td>Yes. Six flat faces and one cylinder face for the hole wall.</td></tr>
@@ -501,10 +561,10 @@
       <tr><th>Pyramid</th><td>Awkward. A pyramid's walls lean in. You could slice a block with several tilted cuts, but it is a clumsy recipe and the model rarely finds it.</td><td>Yes. A leaning flat wall is still a plane.</td></tr>
       <tr><th>Free curved skin</th><td>No. No move makes it.</td><td>No. It is not a plane, a cylinder, or a sphere.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>For the last row you need the <a href="#brepgen">BrepGen</a> kind of approach, where a face can be any patch of points.</p>
   <p><strong>BrepGaussian and <a href="#caddreamer">CADDreamer</a> side by side.</strong></p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th></th><th><a href="#caddreamer">CADDreamer</a></th><th>BrepGaussian</th></tr></thead>
     <tbody>
       <tr><th>Photos needed</th><td>1</td><td>About 50</td></tr>
@@ -514,8 +574,8 @@
       <tr><th>Edges</th><td>Cross two fitted surfaces</td><td>Cross two fitted surfaces</td></tr>
       <tr><th>Trained on a dataset?</th><td>Yes, 29,000 models</td><td>No. It is fitted to each object.</td></tr>
     </tbody>
-  </table>
-  <table class="learning-table">
+  </table></div>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
       <tr><td>Needs only photos, no scanner.</td><td>Needs many of them. With 30 views or fewer the result was sparse and incomplete; 50 were needed.</td></tr>
@@ -523,36 +583,41 @@
       <tr><td>Edges come out sharp and exact, because they are computed from the faces.</td><td>The 2D labels are not fully automatic.</td></tr>
       <tr><td>The output is a real, closed B-rep.</td><td>No recipe. Like <a href="#brepgen">BrepGen</a>, you get the final solid, not the steps that built it.</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 
 <section id="hidigen" data-title="HiDiGen">
   <h2 class="paper-title"><span class="paper-name">HiDiGen</span> <span class="paper-tagline">Decide who touches whom first, then draw</span></h2>
-  <p class="cad-note paper-meta"><strong>Writes a B-rep</strong> · Generate · first posted Apr 2026 · <a href="https://arxiv.org/abs/2604.02847">arXiv:2604.02847</a><br>In: nothing (random code and noise) → Out: B-rep solid</p>
+  <dl class="paper-facts">
+    <div><dt>Input</dt><dd>Nothing (random code and noise).</dd></div>
+    <div><dt>Output</dt><dd>A B-rep: its faces, edges, and corners. <a href="cad-papers.html#brep-shape">What a B-rep looks like</a>.</dd></div>
+    <div><dt>Task</dt><dd>Generate: make a new part.</dd></div>
+    <div><dt>First posted</dt><dd>Apr 2026 · <a href="https://arxiv.org/abs/2604.02847">arXiv:2604.02847</a></dd></div>
+  </dl>
   <p><strong>The problem.</strong> <a href="#brepgen">BrepGen</a>'s weak point is that nobody tells the faces they are neighbors. <a href="#autobrep">AutoBrep</a> answered with tags inside one token stream. HiDiGen stays with diffusion and answers with an explicit plan. Among the diffusion methods there are three ways to handle the connections, and each can go wrong.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Method</th><th>How the connections are decided</th><th>What goes wrong</th></tr></thead>
     <tbody>
       <tr><th><a href="#brepgen">BrepGen</a></th><td>Not at all. Each face draws its own edges and hopes the twins match.</td><td>Twins do not match, and the solid leaks.</td></tr>
       <tr><th><a href="https://arxiv.org/abs/2503.13110">DTGBrepGen</a> (2025)</th><td>Decide the full "who touches whom" plan first, then draw all the shapes.</td><td>The plan is made blind, before any shape exists. It can be a plan that no real shape fits.</td></tr>
       <tr><th>HiDiGen</th><td>Plan a little, draw a little, plan more, draw more.</td><td>See the limits below.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>Think of building a house. In <a href="#brepgen">BrepGen</a> every builder makes one wall alone, and you hope the walls meet. In <a href="https://arxiv.org/abs/2503.13110">DTGBrepGen</a> an architect draws the whole floor plan without ever seeing the land. In HiDiGen you sketch the rooms, mark them out on the ground, then decide where the doors go, then build.</p>
   <p><strong>The idea in one line.</strong> Write the connections down as an explicit plan, and make plan and shape take turns: rough plan → rough shape → detailed plan → detailed shape.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/pipeline-hidigen.svg" alt="Six steps in two rounds. Round 1: plan the table of which faces touch, then draw face boxes, then edge curves. Round 2: plan which edges meet at which corners and their order around each face, then draw the face surfaces, then the corner points." width="600" height="277">
+    <a class="figure-zoom" href="assets/cad-papers/pipeline-hidigen.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-hidigen.svg" alt="Six steps in two rounds. Round 1: plan the table of which faces touch, then draw face boxes, then edge curves. Round 2: plan which edges meet at which corners and their order around each face, then draw the face surfaces, then the corner points." width="600" height="277"></a>
     <figcaption>Plan steps and shape steps take turns. Each step is given what the earlier steps made.</figcaption>
   </figure>
   <h3>How it works</h3>
   <p><strong>What a plan looks like.</strong> It is a table. Each number is how many edges two faces share.</p>
   <figure class="equation-figure">
-    <img src="assets/cad-papers/hidigen-table.svg" alt="Two tables of how many edges each pair of faces shares, for a cube and for a can" width="600" height="408">
-    <figcaption>The plan for a cube and for a can. The numbers were counted on solids built in a CAD kernel.</figcaption>
+    <a class="figure-zoom" href="assets/cad-papers/hidigen-table.svg" title="Open this figure by itself"><img src="assets/cad-papers/hidigen-table.svg" alt="Two tables of how many edges each pair of faces shares, for a cube and for a can" width="600" height="408"></a>
+    <figcaption>The plan for a cube and for a can. The numbers were counted on solids built in a <a href="cad-papers.html#cad-kernel">CAD kernel</a>, the math engine inside CAD software.</figcaption>
   </figure>
   <p>In the cube's table, Top and Front share one edge, so the entry is 1. Top and Bottom never touch, so it is 0. Count the 1s above the diagonal: there are 12, and a cube has 12 edges. So the table already contains every edge before any shape is drawn. Each 1 is one edge, and it belongs to exactly two faces from the start. <strong>There are no twins to match later, because each edge exists only once.</strong></p>
   <p>There are six steps, in two rounds. Six separate small networks do the work: two make plans and four make shapes.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:4"><table class="learning-table">
     <thead><tr><th>Step</th><th>Kind</th><th>What it makes</th><th>What it is given</th></tr></thead>
     <tbody>
       <tr><th>1</th><td>Plan</td><td>The table: who touches whom.</td><td>A random code, which it decodes.</td></tr>
@@ -562,9 +627,9 @@
       <tr><th>5</th><td>Shape</td><td>Face surfaces: the actual curved sheet of each face.</td><td>Noise, and almost everything made so far.</td></tr>
       <tr><th>6</th><td>Shape</td><td>Corner points.</td><td>Noise, and everything made so far.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>The same six steps as a walk-through for a can:</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Step</th><th>Who works</th><th>What comes out</th></tr></thead>
     <tbody>
       <tr><th>1</th><td>Table maker</td><td>"3 faces. Wall touches top lid: 1 edge. Wall touches bottom lid: 1 edge. Lids do not touch: 0."</td></tr>
@@ -574,7 +639,7 @@
       <tr><th>5</th><td>Diffusion for faces</td><td>The real surfaces: one rounded sheet and two flat sheets.</td></tr>
       <tr><th>6</th><td>Diffusion for corners</td><td>Corner points. A can has almost none.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>An edge curve here is four control points of a cubic B-spline, and a face surface is a 4 × 4 grid of control points, exactly the sheet in <a href="cad-equations.html#free-form">section 2.4.A</a>. So where <a href="#brepgen">BrepGen</a> stored a face as a compressed code, HiDiGen stores the sixteen control points directly.</p>
   <h3>The equations</h3>
   <p>There are three kinds of step and three losses.</p>
@@ -593,15 +658,15 @@
     <li><strong>The failure has moved.</strong> In <a href="#brepgen">BrepGen</a> the failure was "two copies of an edge disagree". Here that cannot happen. The failure now is "the plan says these faces share an edge, but the surfaces that were drawn do not actually pass through it". Plan and shape are tied together by telling the generator about the plan, not by a hard rule.</li>
   </ul>
   <p>The share of generated solids that are valid, meaning closed, with every edge shared by exactly two faces:</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:4"><table class="learning-table">
     <thead><tr><th>Dataset</th><th><a href="#brepgen">BrepGen</a> (no plan)</th><th><a href="https://arxiv.org/abs/2503.13110">DTGBrepGen</a> (blind plan)</th><th>HiDiGen (plan and draw in turns)</th></tr></thead>
     <tbody>
       <tr><th><a href="https://arxiv.org/abs/2105.09492">DeepCAD</a> (simple parts)</th><td>69.27%</td><td>73.27%</td><td>75.77%</td></tr>
       <tr><th>ABC (real, harder parts)</th><td>53.47%</td><td>63.53%</td><td>65.77%</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>The <a href="#brepgen">BrepGen</a> numbers come from this paper's own test setup, so they differ a little from the 62.9% in BrepGen's own paper. The comparison inside one table is what counts.</p>
-  <table class="learning-table">
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
       <tr><td>No twins. Every edge exists once and belongs to two faces from the start.</td><td>Still far from solved. On real parts about one in three is invalid.</td></tr>
@@ -610,6 +675,6 @@
       <tr><td>The best validity of the three.</td><td>It is not best on everything. Its variety score is not the highest on either dataset.</td></tr>
       <tr><td></td><td>No recipe, so no editable steps.</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </section>
 

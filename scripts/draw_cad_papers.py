@@ -272,6 +272,58 @@ def sd_plate_rims(p, hole=8.0, thick=10.0, f=3.0):
     return plate
 
 
+def sd_pyramid(p, half=22.0, top=36.0):
+    side = np.maximum(np.abs(p[..., 0]), np.abs(p[..., 1])) * top + p[..., 2] * half - top * half      # the four leaning faces
+    return np.maximum(side / math.hypot(top, half), -p[..., 2])
+
+
+SLICE_COUNT, SLICE_GAP = 10, 3.0
+
+
+def sd_slices(p):
+    """The plate with a hole cut into SLICE_COUNT flat slices, pulled apart so that every slice shows."""
+    thick = 10.0 / SLICE_COUNT
+    pitch = thick + SLICE_GAP
+    nearest = np.clip(np.round((p[..., 2] - thick / 2) / pitch), 0, SLICE_COUNT - 1)          # which slice this point is closest to
+    q = p - np.stack([np.zeros_like(nearest), np.zeros_like(nearest), nearest * pitch], axis=-1)   # fold every slice onto the lowest one
+    return np.maximum(sd_box(q, (-30, -20, 0), (30, 20, thick)), 8 - np.hypot(q[..., 0], q[..., 1]))
+
+
+def sd_cube(p):
+    return sd_box(p, (-20, -20, 0), (20, 20, 40))
+
+
+def sd_can(p):
+    return sd_post(p, 20, 0, 50)
+
+
+def paint_plate(point, normal):
+    """Face numbers for the plate with a hole: 0 top, 1 front, 2 right, 3 the wall of the hole."""
+    label = np.full(point.shape[:-1], 3)
+    label[normal[..., 0] > 0.9] = 2
+    label[normal[..., 1] < -0.9] = 1
+    label[normal[..., 2] > 0.9] = 0
+    label[(np.hypot(point[..., 0], point[..., 1]) < 8.4) & (normal[..., 2] < 0.9)] = 3
+    return label
+
+
+def halo(svg):
+    """The same text with a light rim, so that it reads on top of a picture."""
+    return svg.replace('<text ', '<text paint-order="stroke" stroke="#fffdfb" stroke-width="3.4" stroke-linejoin="round" ', 1)
+
+
+def paint_boss(point, normal):
+    """Face numbers for the block with a round post: 0 block top, 1 front, 2 right, 3 side of the post, 4 top of the post."""
+    label = np.full(point.shape[:-1], 3)
+    label[normal[..., 0] > 0.9] = 2
+    label[normal[..., 1] < -0.9] = 1
+    label[normal[..., 2] > 0.9] = 0
+    label[(normal[..., 2] > 0.9) & (point[..., 2] > 20)] = 4
+    label[(label == 2) & (np.hypot(point[..., 0], point[..., 1]) < 16) & (point[..., 2] > 10.5)] = 3
+    label[(label == 1) & (np.hypot(point[..., 0], point[..., 1]) < 16) & (point[..., 2] > 10.5)] = 3
+    return label
+
+
 SOLIDS = {  # distance function, bounding box, how careful the ray walk must be
     'plate-solid': (sd_plate, ((-30, -20, 0), (30, 20, 10)), 0.95),
     'plate': (sd_plate_with_hole, ((-30, -20, 0), (30, 20, 10)), 0.9),
@@ -284,6 +336,10 @@ SOLIDS = {  # distance function, bounding box, how careful the ray walk must be
     'chamfer': (sd_chamfer, ((-25, -18, 0), (25, 18, 24)), 0.9),
     'shell': (sd_shell, ((-25, -18, 0), (25, 18, 24)), 0.9),
     'plate-rims': (sd_plate_rims, ((-30, -20, 0), (30, 20, 10)), 0.8),
+    'pyramid': (sd_pyramid, ((-22, -22, 0), (22, 22, 36)), 0.9),
+    'slices': (sd_slices, ((-30, -20, 0), (30, 20, 10 + (SLICE_COUNT - 1) * SLICE_GAP)), 0.8),
+    'cube': (sd_cube, ((-20, -20, 0), (20, 20, 40)), 0.9),
+    'can': (sd_can, ((-20, -20, 0), (20, 20, 50)), 0.9),
 }
 VIEW_RIGHT = np.cross([0.0, 0.0, 1.0], TOWARD_VIEWER) / np.linalg.norm(np.cross([0.0, 0.0, 1.0], TOWARD_VIEWER))
 VIEW_UP = np.cross(TOWARD_VIEWER, VIEW_RIGHT)
@@ -298,8 +354,11 @@ def solid_volume(key, n=72):
     return float((sdf(grid) < 0).mean() * np.prod(hi - lo))
 
 
-def shade_solid(key, width, height, scale, centre, steps=96):
-    """Picture of a solid, (2·height, 2·width, 3) uint8. A world point q lands where view(q − centre, scale, tile centre) puts it."""
+def shade_solid(key, width, height, scale, centre, steps=96, paint=None, palette=None, mode='shade'):
+    """Picture of a solid, (2·height, 2·width, 3) uint8. A world point q lands where view(q − centre, scale, tile centre) puts it.
+
+    paint(point, normal) gives every visible point a face number and palette gives each number a colour.
+    mode 'shade' is a lit picture, 'regions' paints each face in one flat colour, 'edges' shows only the edge pixels."""
     sdf, (lo, hi), relax = SOLIDS[key]
     fine = 4                                                   # rays per displayed pixel, per axis; averaged down to 2
     gx = (np.arange(width * fine) + 0.5 - width * fine / 2) / (fine * scale)
@@ -319,7 +378,14 @@ def shade_solid(key, width, height, scale, centre, steps=96):
     light = np.array([-0.42, -0.58, 0.70])
     light /= np.linalg.norm(light)
     tone = 0.60 + 0.40 * np.clip(normal @ light, 0, 1)
-    image = np.where(hit[..., None], tone[..., None] * np.array([214, 226, 236.0]), np.array([254, 253, 251.0]))
+    base = np.array([214, 226, 236.0]) if paint is None else np.asarray(palette, float)[paint(point, normal)]
+    dark = np.array([30, 42, 51.0])
+    if mode == 'shade':
+        image = np.where(hit[..., None], tone[..., None] * base, np.array([254, 253, 251.0]))
+    elif mode == 'regions':
+        image = np.where(hit[..., None], base * np.ones(hit.shape + (3,)), dark)
+    else:
+        image = dark * np.ones(hit.shape + (3,))
     edge = np.zeros(hit.shape, bool)
     for axis in (0, 1):
         for shift in (1, -1):
@@ -332,16 +398,19 @@ def shade_solid(key, width, height, scale, centre, steps=96):
     for axis in (0, 1):
         for shift in (1, -1):
             wide |= np.roll(edge, shift, axis)
-    image[wide] = (62, 92, 118)
+    if mode == 'shade':
+        image[wide] = (62, 92, 118)
+    elif mode == 'edges':
+        image[wide] = (250, 250, 246)
     h, w = hit.shape
     small = image.reshape(h // 2, 2, w // 2, 2, 3).mean(axis=(1, 3))
     return np.clip(small, 0, 255).astype(np.uint8)
 
 
-def solid_tile(key, x, y, width, height, scale, centre=None):
+def solid_tile(key, x, y, width, height, scale, centre=None, **style):
     lo, hi = (np.asarray(v, float) for v in SOLIDS[key][1])
     centre = (lo + hi) / 2 if centre is None else centre
-    picture = shade_solid(key, width, height, scale, centre)
+    picture = shade_solid(key, width, height, scale, centre, **style)
     place = lambda q: view(np.asarray(q, float) - centre, scale, (x + width / 2, y + height / 2))[0]
     return f'<image x="{x:.1f}" y="{y:.1f}" width="{width}" height="{height}" href="{png_data_uri(picture)}"/>', place
 
@@ -782,6 +851,392 @@ def recipe_code(examples):
     return save('recipe-code.svg', 'The plate with a hole written as CadQuery code in three ways. A: plain code, two lines. B: code where a sentence about holes points at the two rims of the hole, which are then rounded. C: one line per round, with a picture of the build after each line', b, y + 18), {
         'plain': plain, 'pointer_lines': lines, 'sentence': pointer['sentence'], 'edges_picked': pointer['edges_picked'],
         'rounded_volume': {'picture_mm3': round(solid_volume('plate-rims'), 1), 'kernel_mm3': pointer['volume_mm3']}}
+
+
+# ---------------------------------------------------------------- the general shape of a recipe and of a B-rep
+KIND_STYLE = {'sketch': ('#fbf3df', GOLD), 'move': ('#e6f0ee', TEAL)}
+FACE_COLOURS = [(196, 216, 234), (242, 226, 188), (206, 230, 205), (240, 200, 190), (222, 208, 236)]       # one soft colour per face
+FACE_HEX = ['#c4d8ea', '#f2e2bc', '#cee6cd', '#f0c8be', '#ded0ec']
+
+
+def chip(x, y, label, kind, width=58):
+    fill, stroke = KIND_STYLE[kind]
+    return rect(x, y - 13, width, 19, fill, stroke, 1.3, 9) + text(x + width / 2, y + 1, label, 12.5, stroke, 'middle', True)
+
+
+def recipe_shape(examples):
+    parts = examples['recipe_shapes']
+    b = text(16, 28, 'Every recipe has this shape: a list of steps, run from top to bottom', 15.5, bold=True)
+    b += chip(16, 56, 'sketch', 'sketch') + text(82, 57, 'a flat drawing: where it is, what outline, how big', 13.5)
+    b += chip(16, 82, 'move', 'move') + text(82, 83, 'what to do with the drawing: which move, how far', 13.5)
+    y = 104
+    width, height = 150, 104
+    scale = fit_scale([part['id'] for part in parts], width, height, 8)
+    counts = {}
+    for part in parts:
+        b += seg((16, y), (W - 16, y), LINE, 1)
+        rows = len(part['steps'])
+        block = max(height + 30, 44 + rows * 25 + 26)
+        b += text(16, y + 26, part['name'], 14.5, bold=True)
+        for i, step in enumerate(part['steps']):
+            ty = y + 54 + i * 25
+            b += text(22, ty + 1, str(i + 1), 13, MUTED, 'middle', True) + chip(36, ty, step['kind'], step['kind']) + text(104, ty + 1, step['text'], 13.5)
+        b += text(16, y + 54 + rows * 25 + 4, f"{rows} steps, {part['numbers']} numbers", 13, MUTED)
+        image, _ = solid_tile(part['id'], W - 16 - width, y + (block - height) / 2, width, height, scale)
+        b += image + arrow([(W - 16 - width - 26, y + block / 2), (W - 16 - width - 4, y + block / 2)], MUTED, 1.8, head=6)
+        counts[part['id']] = {'steps': rows, 'numbers': part['numbers']}
+        y += block
+    b += seg((16, y), (W - 16, y), LINE, 1)
+    b += text(300, y + 24, 'Three different parts, one shape: sketches and moves in a list. Nothing else is written down.', 13, MUTED, 'middle')
+    return save('recipe-shape.svg', 'The general shape of a recipe. A recipe is a list of steps of two kinds, sketch and move. Three parts are shown with their lists: a plate with a hole in four steps, a ball in two, and a block with round edges in three', b, y + 40), {'parts': counts}
+
+
+def brep_shape(examples):
+    brep = examples['plate_brep']
+    d = examples['plate']['dimensions']
+    faces = {f['name']: f for f in brep['faces']}
+    b = text(16, 28, 'Every B-rep has this shape: three lists that point at each other', 15.5, bold=True)
+
+    # the plate, one colour per face
+    width, height, x0, y0 = 286, 176, 10, 44
+    scale = fit_scale(['plate'], width, height, 26)
+    centre = np.array([0.0, 0.0, d['thickness'] / 2])
+    image, place = solid_tile('plate', x0, y0, width, height, scale, centre, paint=paint_plate, palette=FACE_COLOURS)
+    b += image
+    L, Wd, T, R = d['length'] / 2, d['width'] / 2, d['thickness'], d['hole_radius']
+    edge = next(e for e in brep['edges'] if e['kind'] == 'LINE' and e['faces'] == ['top', 'front'])
+    edge['from'], edge['to'] = sorted([edge['from'], edge['to']])
+    a, c = place([edge['from']])[0], place([edge['to']])[0]
+    b += seg(tuple(a), tuple(c), GOLD, 4.2)
+    corner = max((k['at'] for k in brep['corners']), key=lambda q: float(np.dot(q, TOWARD_VIEWER)))          # the corner nearest to the viewer
+    cp = place([corner])[0]
+    b += dot(tuple(cp), 5.2)
+    labels = [  # text, point on the face, where the label sits, anchor
+        ('top face: flat', (-14, 9, T), (24, y0 + 8), 'start'),
+        ('wall of the hole: cylinder', (R * math.cos(2.2), R * math.sin(2.2), T * 0.45), (150, y0 + 8), 'start'),
+        ('front face: flat', (-24, -Wd, T * 0.3), (16, y0 + height + 4), 'start'),
+        ('right face: flat', (L, 10, T * 0.45), (x0 + width - 4, y0 + height + 4), 'end'),
+    ]
+    for label, on, (tx, ty), anchor in labels:
+        q = place([on])[0]
+        hook = (tx + (30 if anchor == 'start' else -30), ty + (5 if ty < y0 + 60 else -13))
+        b += seg(hook, tuple(q), INK, 1.0, None, 0.7) + dot(tuple(q), 2.2, INK) + text(tx, ty, label, 13, INK, anchor)
+    b += text(x0 + 8, y0 + height + 26, '3 more faces are behind: bottom, back, left.', 13, MUTED)
+    along = lambda s: (a[0] + s * (c[0] - a[0]), a[1] + s * (c[1] - a[1]))
+    b += halo(text(along(0.34)[0], along(0.34)[1] - 9, 'one edge', 13.5, GOLD, 'middle', True))
+    b += halo(text(cp[0] - 9, cp[1] + 22, 'one corner', 13.5, INK, 'end', True))
+
+    # the three lists
+    lx, lw = 306, 282
+    def listing(y, title, rows, more):
+        out = rect(lx, y, lw, 32 + sum(22 + 16 * (len(row) - 2) for row in rows) + 24, '#fbfaf6', LINE, 1.2, 8) + text(lx + 12, y + 21, title, 14.5, bold=True)
+        ry = y + 32
+        for swatch, first, *rest in rows:
+            out += swatch(lx + 12, ry + 4) + text(lx + 34, ry + 13, first, 13.5, INK)
+            for k, line in enumerate(rest):
+                out += text(lx + 34, ry + 30 + 16 * k, line, 13, MUTED)
+            ry += 22 + 16 * len(rest)
+        return out + text(lx + 12, ry + 13, more, 13, MUTED), ry + 24
+    square = lambda colour: (lambda x, y: rect(x, y, 14, 14, colour, '#8a877c', 1, 3))
+    line = lambda x, y: seg((x, y + 7), (x + 14, y + 7), GOLD, 4)
+    point = lambda x, y: dot((x + 7, y + 7), 4.6)
+    top, wall = faces['top'], faces['hole wall']
+    face_rows = [(square(FACE_HEX[0]), f"top: a plane, {top['says']}", f"border: {top['border_edges']} edges (4 straight, 1 round)"),
+                 (square(FACE_HEX[3]), f"wall of the hole: a cylinder, radius {R:g}", f"border: {wall['border_edges']} edges (both round)")]
+    fmt = lambda q: '(' + ', '.join(f'{v:g}'.replace('-', '−') for v in q) + ')'
+    edge_rows = [(line, 'a straight line', f"from {fmt(edge['from'])} to {fmt(edge['to'])}", f"joins 2 faces: {edge['faces'][0]} and {edge['faces'][1]}")]
+    corner_rows = [(point, f"a point, {fmt(corner)}", f"{next(k['edges_ending_here'] for k in brep['corners'] if k['at'] == corner)} edges end here")]
+    y = 44
+    part, y1 = listing(y, f"Faces: {brep['counts']['faces']}", face_rows, f"and {brep['counts']['faces'] - len(face_rows)} more faces, written the same way")
+    b += part
+    part, y2 = listing(y1 + 12, f"Edges: {brep['counts']['edges']}", edge_rows, f"and {brep['counts']['edges'] - 1} more edges")
+    b += part
+    part, y3 = listing(y2 + 12, f"Corners: {brep['counts']['corners']}", corner_rows, f"and {brep['counts']['corners'] - 1} more corners")
+    b += part
+
+    # the same three lists for other solids
+    y = max(y3, y0 + height + 40) + 18
+    b += seg((16, y), (W - 16, y), LINE, 1)
+    b += text(16, y + 24, 'Other solids, the same three lists', 14.5, bold=True)
+    cube, can = examples['touching']['cube'], examples['touching']['can']
+    others = [('plate', 'The plate', brep['counts']['faces'], brep['counts']['edges'], brep['counts']['corners']),
+              ('cube', 'Cube', len(cube['faces']), cube['edges_total'], 8),
+              ('can', 'Can', len(can['faces']), can['edges_total'], 0)]
+    tile_w, tile_h = 86, 74
+    tile_scale = fit_scale(['plate', 'cube', 'can'], tile_w, tile_h, 6)
+    for k, (key, name, n_faces, n_edges, n_corners) in enumerate(others):
+        x = 16 + k * 192
+        image, _ = solid_tile(key, x, y + 34, tile_w, tile_h, tile_scale)
+        b += image + text(x + tile_w + 6, y + 56, name, 13.5, bold=True)
+        for i, row in enumerate((f'{n_faces} faces', f'{n_edges} edges', f'{n_corners} corners')):
+            b += text(x + tile_w + 6, y + 74 + i * 16, row, 13, INK)
+    y += 34 + tile_h + 10
+    b += text(300, y + 14, 'No steps and no order. Every edge joins exactly two faces, so the skin is closed.', 13, MUTED, 'middle')
+    return save('brep-shape.svg', 'The general shape of a B-rep. The plate with a hole with each face in its own colour, one edge and one corner marked, next to three lists: 7 faces, 14 edges, 8 corners. Below, the same counts for a cube and a can', b, y + 30), {
+        'counts': brep['counts'], 'cube': [len(cube['faces']), cube['edges_total'], 8], 'can': [len(can['faces']), can['edges_total'], 0],
+        'volumes': {key: {'picture_mm3': round(solid_volume(key), 1)} for key in ('cube', 'can')}}
+
+
+# ---------------------------------------------------------------- two recipes, one solid
+def two_recipes(examples):
+    clumsy = examples['clumsy_recipe']
+    d = examples['plate']['dimensions']
+    n = clumsy['slices']
+    assert n == SLICE_COUNT
+    thick = d['thickness'] / n
+    b = text(16, 28, 'Two recipes that build exactly the same solid', 15.5, bold=True)
+    half = (W - 48) / 2
+    cols = [(16, f"Recipe A: {clumsy['one_cut']['steps']} moves", [('sketch', f"rectangle {d['length']:g} × {d['width']:g}"), ('move', f"extrude: pull it up {d['thickness']:g}"),
+                                                                    ('sketch', f"circle, radius {d['hole_radius']:g}"), ('move', 'extrude: cut it through')]),
+            (32 + half, f"Recipe B: {n} moves", [('sketch', f"plate outline with a hole, radius {d['hole_radius']:g}"), ('move', f"extrude: pull it up {thick:g}"),
+                                                 ('sketch', 'the same outline again, on top'), ('move', f"extrude: pull it up {thick:g}")])]
+    for x, title, steps in cols:
+        b += rect(x, 42, half, 158, '#fbfaf6', LINE, 1.2, 8) + text(x + 12, 64, title, 14.5, bold=True)
+        for i, (kind, words) in enumerate(steps):
+            ty = 90 + i * 24
+            b += chip(x + 12, ty, kind, kind, 52) + text(x + 72, ty + 1, words, 12.5)
+    b += text(32 + half + 12, 90 + 4 * 24 + 1, f'… and so on, {n} slices in all', 12.5, MUTED)
+    # pictures: the plate, and the plate as pulled-apart slices
+    y = 210
+    width, height = 190, 150
+    scale = fit_scale(['slices'], width, height, 8)
+    plate, _ = solid_tile('plate', 16 + (half - width) / 2, y + 26, width, height - 52, scale)
+    slices, _ = solid_tile('slices', 32 + half + (half - width) / 2, y, width, height, scale)
+    b += plate + slices
+    b += text(16 + half / 2, y + height + 10, 'one block, one cut', 13, INK, 'middle')
+    b += text(32 + half + half / 2, y + height + 10, f'{n} thin slices, pulled apart to show them', 13, INK, 'middle')
+    y += height + 26
+    b += rect(16, y, W - 32, 44, '#eef3f1', TEAL, 1.3, 8)
+    b += text(300, y + 19, 'Run in CAD software, both give the same solid', 14, TEAL, 'middle', True)
+    b += text(300, y + 36, f"volume {clumsy['one_cut']['volume_mm3']:,.3f} mm³ and {clumsy['stacked']['volume_mm3']:,.3f} mm³, overlap {100 * clumsy['overlap_iou']:.0f}%", 13, INK, 'middle')
+    y += 62
+    b += text(16, y + 6, f"Now edit: make the hole bigger, radius {d['hole_radius']:g} → 12", 14.5, bold=True)
+    box = lambda x, yy: rect(x, yy, 46, 22, '#fbf3df', GOLD, 1.3, 5) + text(x + 23, yy + 15.5, f"{d['hole_radius']:g} → 12", 12.5, GOLD, 'middle', True)
+    b += text(16, y + 38, 'Recipe A', 13.5, bold=True) + box(88, y + 22) + text(144, y + 38, f"{clumsy['one_cut']['numbers_to_change_for_a_bigger_hole']} number to change", 13.5)
+    b += text(16, y + 72, 'Recipe B', 13.5, bold=True)
+    for k in range(clumsy['stacked']['numbers_to_change_for_a_bigger_hole']):
+        b += box(88 + k * 50, y + 56)
+    y += 96
+    b += text(88, y, f"{clumsy['stacked']['numbers_to_change_for_a_bigger_hole']} numbers to change, one in every slice", 13.5)
+    b += text(300, y + 26, 'Both are right answers for this solid. Only Recipe A is easy to edit.', 13, MUTED, 'middle')
+    return save('two-recipes.svg', f'Two recipes for the plate with a hole. Recipe A sketches a rectangle, pulls it up, and cuts one circle. Recipe B stacks {n} thin ring-shaped slices. Both give the same solid, but a bigger hole means changing 1 number in A and {n} in B', b, y + 42), {
+        'slices': n, 'gap_in_picture': SLICE_GAP}
+
+
+# ---------------------------------------------------------------- AutoBrep: squeezing, the writing order, giving faces first
+def toy_compressor():
+    """A real, tiny compressor made for the figure: 1,024 points in, 4 words out of 1,000, and back.
+
+    It fits z = a·x² + b·y² + c·x·y + d·x to the points (the squeeze), snaps each of the 4 numbers to 1 of 1,000 values (the words),
+    and rebuilds the points from the words (the un-squeeze). AutoBrep's compressor is a trained network; this one only shows the job."""
+    u = np.linspace(-1, 1, 32)
+    x, y = np.meshgrid(u, u)
+    z = 0.34 * x ** 2 - 0.21 * y ** 2 + 0.17 * x * y + 0.09 * x + 0.03 * x ** 3                 # the face that goes in
+    basis = np.stack([x ** 2, y ** 2, x * y, x], axis=-1).reshape(-1, 4)
+    numbers = np.linalg.lstsq(basis, z.reshape(-1), rcond=None)[0]                                # squeeze: 1,024 heights become 4 numbers
+    words = np.clip(np.round((numbers + 0.5) * 999), 0, 999).astype(int)                          # snap each to 1 of 1,000 words
+    back = (basis @ (words / 999 - 0.5)).reshape(z.shape)                                         # un-squeeze: 4 words become 1,024 heights again
+    return x, y, z, words, back
+
+
+def autobrep_squeeze(examples):
+    x, y, z, words, back = toy_compressor()
+    error = float(np.abs(back - z).max())
+    b = text(16, 28, 'What the compressor does: squeeze, and un-squeeze', 15.5, bold=True)
+    scale, shown = 44, slice(None, None, 3)
+    def patch(cx, cy, heights, colour):
+        pts = np.stack([x, y, heights * 1.6], axis=-1)
+        out = ''
+        for row in list(pts[shown]) + list(np.transpose(pts, (1, 0, 2))[shown]):
+            out += poly([tuple(q) for q in view(row, scale, (cx, cy))[0]], colour, 0.9, None, opacity=0.55)
+        for q in view(pts[shown, shown].reshape(-1, 3), scale, (cx, cy))[0]:
+            out += dot(tuple(q), 1.7, colour)
+        return out
+    top = 138
+    b += patch(92, top + 6, z, BLUE) + patch(508, top + 6, back, TEAL)
+    b += text(92, 62, 'one face, as points', 13.5, INK, 'middle', True) + text(92, top + 76, f'{z.size:,} points (32 × 32)', 13, MUTED, 'middle')
+    b += text(508, 62, 'the face, back again', 13.5, INK, 'middle', True) + text(508, top + 76, f'{z.size:,} points', 13, MUTED, 'middle')
+    for k, word in enumerate(words):
+        bx = 222 + k * 40
+        b += rect(bx, top - 24, 36, 30, '#f6efdc', GOLD, 1.4, 6) + text(bx + 18, top - 4, str(word), 13.5, INK, 'middle', True)
+    b += text(300, 62, f'{len(words)} shape-words', 13.5, GOLD, 'middle', True)
+    b += text(300, top + 30, 'each word is 1 of 1,000', 13, MUTED, 'middle')
+    b += arrow([(172, top - 9), (214, top - 9)], MUTED, 2, head=7) + arrow([(386, top - 9), (428, top - 9)], MUTED, 2, head=7)
+    b += text(193, top - 20, 'squeeze', 13, INK, 'middle', True) + text(407, top - 34, 'un-', 13, INK, 'middle', True) + text(407, top - 20, 'squeeze', 13, INK, 'middle', True)
+    b += text(300, top + 100, f'After the round trip the points are almost the same: the largest difference is {error:.3f}, on a face 2 wide.', 13, MUTED, 'middle')
+    y = top + 116
+    b += seg((16, y), (W - 16, y), LINE, 1)
+    b += text(16, y + 26, 'Both directions are used, at different times', 14.5, bold=True)
+    rows = [('Training', 'real faces', 'squeeze', 'words', 'The big model reads these words and learns to write them.'),
+            ('Making a part', 'words the model wrote', 'un-squeeze', 'points', 'A smooth surface is then fitted through the points.')]
+    for i, (when, start, action, end, note) in enumerate(rows):
+        ry = y + 44 + i * 62
+        b += rect(16, ry, W - 32, 52, '#fbfaf6', LINE, 1.2, 8) + text(28, ry + 21, when, 13.5, bold=True)
+        b += text(150, ry + 21, start, 13.5) + arrow([(300, ry + 16), (330, ry + 16)], MUTED, 1.8, head=6) + text(340, ry + 21, action, 13.5, GOLD, bold=True)
+        b += arrow([(424, ry + 16), (454, ry + 16)], MUTED, 1.8, head=6) + text(464, ry + 21, end, 13.5)
+        b += text(150, ry + 41, note, 13, MUTED)
+    return save('autobrep-squeeze.svg', 'What squeezing means. A face given as 1,024 points is squeezed into 4 shape-words, and the 4 words are turned back into 1,024 points that are almost the same. Squeezing is used on real faces for training, and un-squeezing on the words the model writes', b, y + 44 + 2 * 62 + 4), {
+        'points': int(z.size), 'words': [int(w) for w in words], 'largest_error': round(error, 4)}
+
+
+RIPPLE_FILL = ['#cfe3df', '#f6efdc', '#e8e4f3']
+RIPPLE_STROKE = [TEAL, GOLD, '#7b6aa8']
+NET_SPOT = {'Bottom': (1, 2), 'Left': (0, 2), 'Right': (2, 2), 'Front': (1, 3), 'Back': (1, 1), 'Top': (1, 0)}     # the cube unfolded flat: column, row
+
+
+def cube_net(x, y, cell, order, mark=None):
+    """The six faces of the cube unfolded flat, coloured by ripple."""
+    ripple = {o['face']: o['ripple'] for o in order}
+    out = ''
+    for name, (col, row) in NET_SPOT.items():
+        fx, fy = x + col * cell, y + row * cell
+        strong = mark and name in mark
+        out += rect(fx, fy, cell, cell, RIPPLE_FILL[ripple[name]], RIPPLE_STROKE[ripple[name]], 2.6 if strong else 1.4, 2)
+        out += text(fx + cell / 2, fy + cell / 2 - 1, name, 12.5, INK, 'middle', True) + text(fx + cell / 2, fy + cell / 2 + 14, f'ripple {ripple[name]}', 12, MUTED, 'middle')
+    return out
+
+
+def stream_rows(y, order, numbers=True):
+    """One row per face, in writing order: the face, then the edges that can be written now, each with its tag."""
+    out = ''
+    for i, item in enumerate(order):
+        ry = y + i * 34
+        fill, stroke = RIPPLE_FILL[item['ripple']], RIPPLE_STROKE[item['ripple']]
+        out += text(26, ry + 16, str(i + 1), 13, MUTED, 'middle', True) if numbers else ''
+        out += rect(40, ry, 96, 26, fill, stroke, 1.5, 6) + text(88, ry + 17.5, f"face {item['face']}", 13, INK, 'middle', True)
+        for k, other in enumerate(item['edges_to']):
+            ex = 146 + k * 110
+            out += rect(ex, ry, 104, 26, '#fbfaf6', '#b7b5ac', 1.2, 6) + text(ex + 52, ry + 17.5, f'edge → {other}', 12.5, INK, 'middle')
+    return out
+
+
+def autobrep_stream(examples):
+    plan = examples['autobrep_order']
+    order = plan['order']
+    b = text(16, 28, 'How AutoBrep writes a cube, token by token', 15.5, bold=True)
+    cell = 54
+    b += cube_net(18, 46, cell, order)
+    notes = ['The cube, unfolded flat.', '', f"Writing starts at one face: {plan['start']}.", 'Then come all faces that touch it,', 'then the faces that touch those.',
+             f"Like ripples in water: {plan['ripples']} ripples here."]
+    for i, line in enumerate(notes):
+        b += text(200, 80 + i * 20, line, 13.5, INK if i else MUTED)
+    b += rect(200, 206, 388, 40, '#fbfaf6', LINE, 1.2, 8)
+    b += text(212, 223, f"A face is {plan['tokens_per_face']} tokens: 6 for its box, 4 shape-words.", 13)
+    b += text(212, 240, f"An edge is {plan['tokens_per_edge']} tokens: 6 for its box, 2 shape-words, 1 tag.", 13)
+    y = 46 + 4 * cell + 22
+    b += seg((16, y), (W - 16, y), LINE, 1)
+    b += text(16, y + 24, 'The row of tokens, read from top to bottom', 14.5, bold=True)
+    b += stream_rows(y + 38, order)
+    y += 38 + len(order) * 34 + 6
+    b += seg((16, y), (W - 16, y), LINE, 1)
+    lines = ['"edge → Bottom" is the tag. It says: this edge joins the face written just before it to the face Bottom.',
+             'An edge is written once, as soon as both of its faces have been written.',
+             f"{len(order)} faces × {plan['tokens_per_face']} + {plan['edges_written']} edges × {plan['tokens_per_edge']} = {plan['tokens_total']} tokens, and the whole cube is said."]
+    for i, line in enumerate(lines):
+        b += text(16, y + 22 + i * 19, line, 13, INK if i < 2 else MUTED)
+    return save('autobrep-stream.svg', 'The order in which AutoBrep writes a cube. The cube is unfolded flat and coloured by ripple: the bottom face first, then the four side faces, then the top. Below, one row per face shows the face followed by its edges, each edge tagged with the earlier face it joins', b, y + 22 + 3 * 19), {
+        'order': [o['face'] for o in order], 'edges_written': plan['edges_written'], 'tokens_total': plan['tokens_total']}
+
+
+def autobrep_autocomplete(examples):
+    plan = examples['autobrep_autocomplete']
+    order = plan['order']
+    given = [o for o in order if o['given']]
+    rest = [o for o in order if not o['given']]
+    b = text(16, 28, 'Giving faces first: you start the row, the model finishes it', 15.5, bold=True)
+    cell = 54
+    b += cube_net(18, 46, cell, order, mark=[o['face'] for o in given])
+    steps = [(0, '1. You already have a part, as a B-rep (a STEP file).'),
+             (0, f"2. You pick the faces to keep. Here: {' and '.join(o['face'] for o in given)}."),
+             (0, '3. A script turns each picked face into tokens:'),
+             (17, 'its box, and its points squeezed into shape-words.'),
+             (0, '4. Those tokens go at the start of the row.'),
+             (0, '5. The model writes on from there.'),
+             (17, 'Your tokens stay exactly as they are.')]
+    for i, (indent, line) in enumerate(steps):
+        b += text(200 + indent, 70 + i * 21, line, 13.5)
+    y = 46 + 4 * cell + 20
+    b += seg((16, y), (W - 16, y), LINE, 1)
+    y += 14
+    block = len(given) * 34 + 30
+    b += rect(16, y, W - 32, block, '#fffdf5', GOLD, 1.6, 8) + text(28, y + 20, 'You give these', 14, GOLD, bold=True)
+    b += stream_rows(y + 30, given, numbers=False)
+    for i, item in enumerate(given):
+        ex = 146 + len(item['edges_to']) * 110
+        b += rect(ex, y + 30 + i * 34, 184, 26, '#fffdf5', GOLD, 1.2, 6, '4 3') + text(ex + 92, y + 47.5 + i * 34, f"{item['open_edges']} edges still open", 12.5, GOLD, 'middle')
+    y += block + 10
+    block = len(rest) * 34 + 30
+    b += rect(16, y, W - 32, block, '#fbfaf6', '#b7b5ac', 1.4, 8) + text(28, y + 20, 'The model writes these', 14, INK, bold=True)
+    b += stream_rows(y + 30, rest, numbers=False)
+    y += block + 10
+    lines = ['"Still open" means: this edge of your face has no second face yet.', 'The model has to attach one of its new faces to it.',
+             'You also give a box: the space the finished part may fill.']
+    for i, line in enumerate(lines):
+        b += text(16, y + 16 + i * 19, line, 13, MUTED)
+    y += 19
+    return save('autobrep-autocomplete.svg', 'Giving faces first. Two faces of a cube, Bottom and Front, are picked from a part the user already has and turned into tokens at the start of the row. The model writes the other four faces and their edges after them', b, y + 16 + 2 * 19), {
+        'given': [o['face'] for o in given], 'written': [o['face'] for o in rest], 'open_edges': [o['open_edges'] for o in given]}
+
+
+# ---------------------------------------------------------------- which shapes each kind of method can make
+VERDICT = {'yes': ('yes', TEAL), 'no': ('no', '#b5533c'), 'awkward': ('awkward', GOLD)}
+LIMIT_SHAPES = [('plate', 'Plate with a hole'), ('ball', 'Ball or dome'), ('pyramid', 'Pyramid'), ('loft', 'Free curved skin')]
+SPLAT_FACES = {'PLANE', 'CYLINDER', 'SPHERE'}             # the face types BrepGaussian can fit
+
+
+def shape_limits(examples):
+    items = {item['id']: item for item in examples['move_examples']}
+    width, height, pitch = 138, 104, 146
+    scale = fit_scale([key for key, _ in LIMIT_SHAPES], width, height, 9)
+    b, verdicts, volumes = '', {}, {}
+    for k, (key, name) in enumerate(LIMIT_SHAPES):
+        item = items[key]
+        x = 12 + k * pitch
+        image, _ = solid_tile(key, x, 12, width, height, scale)
+        by_moves = 'yes' if item['group'] == 'can' else 'awkward' if set(item['face_types']) == {'PLANE'} else 'no'      # flat faces that lean: possible, with tilted cuts
+        by_faces = 'yes' if set(item['face_types']) <= SPLAT_FACES else 'no'
+        verdicts[key] = {'cadrille': by_moves, 'BrepGaussian': by_faces}
+        volumes[key] = {'picture_mm3': round(solid_volume(key), 1), 'kernel_mm3': item['volume_mm3']}
+        b += image + text(x + width / 2, 12 + height + 18, name, 14.5, INK, 'middle', True)
+        b += text(x + width / 2, 12 + height + 36, face_words(item['face_types']), 12.5, MUTED, 'middle')
+        for i, (who, verdict) in enumerate((('cadrille', by_moves), ('BrepGaussian', by_faces))):
+            word, colour = VERDICT[verdict]
+            ry = 12 + height + 50 + i * 28
+            b += rect(x + 4, ry, width - 8, 23, 'none', colour, 1.4, 11) + text(x + width / 2, ry + 16, f'{who}: {word}', 12.5, colour, 'middle', True)
+    y = 12 + height + 50 + 2 * 28 + 6
+    b += text(300, y + 14, 'cadrille can only sketch a flat outline and pull it straight.', 13, MUTED, 'middle')
+    b += text(300, y + 32, 'BrepGaussian can only fit planes, cylinders, and spheres.', 13, MUTED, 'middle')
+    y += 18
+    return save('shape-limits.svg', 'Four example shapes and whether two methods can make them. Plate with a hole: both can. Ball: only BrepGaussian. Pyramid: awkward for cadrille, fine for BrepGaussian. Free curved skin: neither', b, y + 30), {
+        'verdicts': verdicts, 'volumes': volumes}
+
+
+# ---------------------------------------------------------------- BrepGaussian: where the labels come from
+def brepgaussian_labels(examples):
+    width, height, pitch = 180, 128, 196
+    scale = fit_scale(['boss'], width, height, 10)
+    panels = [('One photo of the object', 'about 50 photos, from all sides', {}),
+              ('Edge label', 'made by an edge detector', {'mode': 'edges'}),
+              ('Face label', 'made by SAM (it finds regions)', {'mode': 'regions', 'paint': paint_boss, 'palette': FACE_COLOURS})]
+    b = ''
+    for k, (title, note, style) in enumerate(panels):
+        x = 12 + k * pitch
+        image, _ = solid_tile('boss', x, 36, width, height, scale, **style)
+        b += text(x + width / 2, 24, title, 14.5, INK, 'middle', True) + image + text(x + width / 2, 36 + height + 18, note, 13, MUTED, 'middle')
+        if k:
+            b += arrow([(x - 14, 36 + height / 2), (x + 2, 36 + height / 2)], MUTED, 1.8, head=6)
+    y = 36 + height + 34
+    b += seg((16, y), (W - 16, y), LINE, 1)
+    lines = [('The two labels are made by ready-made tools, one photo at a time.', INK, True),
+             ('Nobody draws them, and they do not come from the true CAD model.', INK, False),
+             ('On hard photos the paper fixed them by hand.', INK, False),
+             ('The edge score is something else: one number on each disk, which training adjusts until the', MUTED, False),
+             ('rendered scores look like the edge label in every photo.', MUTED, False)]
+    for i, (line, colour, bold) in enumerate(lines):
+        b += text(16, y + 22 + i * 19, line, 13, colour, bold=bold)
+    y += 19
+    return save('brepgaussian-labels.svg', 'Where the labels come from. One photo of a block with a round post, the edge label an edge detector makes from it, and the face label a segmentation model makes from it, with one colour per face', b, y + 22 + 4 * 19 - 4), {
+        'object': 'boss', 'faces_coloured': 5}
 
 
 # ---------------------------------------------------------------- how to read a STEP file
@@ -1462,6 +1917,14 @@ def main():
     add(recipe_dense(examples))
     add(recipe_code(examples))
     add(pointer_rims(examples))
+    add(recipe_shape(examples))
+    add(brep_shape(examples))
+    add(two_recipes(examples))
+    add(autobrep_squeeze(examples))
+    add(autobrep_stream(examples))
+    add(autobrep_autocomplete(examples))
+    add(shape_limits(examples))
+    add(brepgaussian_labels(examples))
     add(paper_map(data))
     add(timeline(data))
     for paper in data['papers']:

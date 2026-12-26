@@ -51,6 +51,54 @@
       "height": 420
     },
     {
+      "file": "recipe-shape.svg",
+      "title": "The general shape of a recipe. A recipe is a list of steps of two kinds, sketch and move. Three parts are shown with their lists: a plate with a hole in four steps, a ball in two, and a block with round edges in three",
+      "width": 600,
+      "height": 593
+    },
+    {
+      "file": "brep-shape.svg",
+      "title": "The general shape of a B-rep. The plate with a hole with each face in its own colour, one edge and one corner marked, next to three lists: 7 faces, 14 edges, 8 corners. Below, the same counts for a cube and a can",
+      "width": 600,
+      "height": 570
+    },
+    {
+      "file": "two-recipes.svg",
+      "title": "Two recipes for the plate with a hole. Recipe A sketches a rectangle, pulls it up, and cuts one circle. Recipe B stacks 10 thin ring-shaped slices. Both give the same solid, but a bigger hole means changing 1 number in A and 10 in B",
+      "width": 600,
+      "height": 586
+    },
+    {
+      "file": "autobrep-squeeze.svg",
+      "title": "What squeezing means. A face given as 1,024 points is squeezed into 4 shape-words, and the 4 words are turned back into 1,024 points that are almost the same. Squeezing is used on real faces for training, and un-squeezing on the words the model writes",
+      "width": 600,
+      "height": 426
+    },
+    {
+      "file": "autobrep-stream.svg",
+      "title": "The order in which AutoBrep writes a cube. The cube is unfolded flat and coloured by ripple: the bottom face first, then the four side faces, then the top. Below, one row per face shows the face followed by its edges, each edge tagged with the earlier face it joins",
+      "width": 600,
+      "height": 611
+    },
+    {
+      "file": "autobrep-autocomplete.svg",
+      "title": "Giving faces first. Two faces of a cube, Bottom and Front, are picked from a part the user already has and turned into tokens at the start of the row. The model writes the other four faces and their edges after them",
+      "width": 600,
+      "height": 653
+    },
+    {
+      "file": "shape-limits.svg",
+      "title": "Four example shapes and whether two methods can make them. Plate with a hole: both can. Ball: only BrepGaussian. Pyramid: awkward for cadrille, fine for BrepGaussian. Free curved skin: neither",
+      "width": 600,
+      "height": 276
+    },
+    {
+      "file": "brepgaussian-labels.svg",
+      "title": "Where the labels come from. One photo of a block with a round post, the edge label an edge detector makes from it, and the face label a segmentation model makes from it, with one colour per face",
+      "width": 600,
+      "height": 311
+    },
+    {
       "file": "map.svg",
       "title": "A grid that sorts the thirteen papers by what they write, a recipe or a B-rep, and by task: generate, edit, or convert. A last strip shows that a recipe becomes a B-rep automatically, while going back must be guessed",
       "width": 600,
@@ -364,8 +412,133 @@
     "pointer-rims.svg": {
       "sentence": "All circular holes on the surface.",
       "edges_picked": 2,
-      "edges_in_solid": 15,
+      "edges_in_solid": 14,
       "radius": 3.0
+    },
+    "recipe-shape.svg": {
+      "parts": {
+        "plate": {
+          "steps": 4,
+          "numbers": 4
+        },
+        "ball": {
+          "steps": 2,
+          "numbers": 2
+        },
+        "rounded": {
+          "steps": 3,
+          "numbers": 4
+        }
+      }
+    },
+    "brep-shape.svg": {
+      "counts": {
+        "faces": 7,
+        "edges": 14,
+        "corners": 8
+      },
+      "cube": [
+        6,
+        12,
+        8
+      ],
+      "can": [
+        3,
+        2,
+        0
+      ],
+      "volumes": {
+        "cube": {
+          "picture_mm3": 64000.0
+        },
+        "can": {
+          "picture_mm3": 62654.3
+        }
+      }
+    },
+    "two-recipes.svg": {
+      "slices": 10,
+      "gap_in_picture": 3.0
+    },
+    "autobrep-squeeze.svg": {
+      "points": 1024,
+      "words": [
+        839,
+        290,
+        669,
+        609
+      ],
+      "largest_error": 0.0109
+    },
+    "autobrep-stream.svg": {
+      "order": [
+        "Bottom",
+        "Left",
+        "Front",
+        "Back",
+        "Right",
+        "Top"
+      ],
+      "edges_written": 12,
+      "tokens_total": 168
+    },
+    "autobrep-autocomplete.svg": {
+      "given": [
+        "Bottom",
+        "Front"
+      ],
+      "written": [
+        "Left",
+        "Top",
+        "Back",
+        "Right"
+      ],
+      "open_edges": [
+        3,
+        3
+      ]
+    },
+    "shape-limits.svg": {
+      "verdicts": {
+        "plate": {
+          "cadrille": "yes",
+          "BrepGaussian": "yes"
+        },
+        "ball": {
+          "cadrille": "no",
+          "BrepGaussian": "yes"
+        },
+        "pyramid": {
+          "cadrille": "awkward",
+          "BrepGaussian": "yes"
+        },
+        "loft": {
+          "cadrille": "no",
+          "BrepGaussian": "no"
+        }
+      },
+      "volumes": {
+        "plate": {
+          "picture_mm3": 21981.5,
+          "kernel_mm3": 21989.381
+        },
+        "ball": {
+          "picture_mm3": 44585.8,
+          "kernel_mm3": 44602.238
+        },
+        "pyramid": {
+          "picture_mm3": 23241.0,
+          "kernel_mm3": 23232.0
+        },
+        "loft": {
+          "picture_mm3": 47269.7,
+          "kernel_mm3": 48812.558
+        }
+      }
+    },
+    "brepgaussian-labels.svg": {
+      "object": "boss",
+      "faces_coloured": 5
     },
     "map.svg": {
       "recipe/generate": [

@@ -23,6 +23,7 @@ draw_cad_papers.py (NumPy only) reads that file to draw the figures.
 """
 from pathlib import Path
 import json, re
+from collections import Counter
 import cadquery as cq
 from OCP.BRep import BRep_Tool
 from OCP.BRepAdaptor import BRepAdaptor_Surface
@@ -40,7 +41,7 @@ PLATE_RECIPE = [
 ]
 # A plate with two holes, for the linked and the typed recipe.
 TWO_HOLES = {'length': 80.0, 'width': 40.0, 'thickness': 8.0, 'hole_x': 20.0, 'radius_before': 4.0, 'radius_after': 6.0}
-SLICES = 40
+SLICES = 10        # the clumsy recipe: the same plate stacked from this many ring-shaped slices
 # Solids for the "sketch-and-extrude only" figure. Each one is built by running exactly these lines.
 MOVE_EXAMPLES = [
     {'id': 'plate', 'name': 'Plate with a hole', 'group': 'can', 'move': 'sketch + extrude', 'code': PLATE_RECIPE},
@@ -262,7 +263,7 @@ def recipe_formats(plate):
         'code': {'lines': PLATE_RECIPE},
         'pointer': {
             'lines': PLATE_RECIPE + [pointer_line], 'sentence': POINTER_SENTENCE, 'radius': RIM_FILLET,
-            'edges_in_solid': len(plate.Edges()), 'edges_picked': len(rims),
+            'edges_in_solid': summary(plate)['real_edges'], 'edges_picked': len(rims),
             'picked': sorted(({'kind': e.geomType(), 'height': round(e.Center().z, 3), 'radius': round(e.radius(), 3)} for e in rims), key=lambda r: r['height']),
             'faces_before': len(plate.Faces()), 'faces_after': len(rounded.Faces()), 'face_types': face_types(rounded),
             'volume_mm3': round(rounded.Volume(), 3), 'is_valid': bool(rounded.isValid()),
@@ -321,6 +322,125 @@ def step_summary(path):
             'hole_wall': [{'role': role, 'number': n, 'line': f'#{n} = {entries[n]};'} for role, n in chain]}
 
 
+# ---- the general shape of a recipe: three parts, each as a short list of steps ----
+RECIPE_SHAPES = [   # each step is a sketch (a flat drawing) or a move (what to do with it); the numbers must be the ones in the code
+    {'id': 'plate', 'name': 'Plate with a hole', 'steps': [
+        ('sketch', 'rectangle 60 × 40, on the ground'), ('move', 'extrude: pull it up 10'),
+        ('sketch', 'circle, radius 8, on the top face'), ('move', 'extrude: cut it through')]},
+    {'id': 'ball', 'name': 'Ball', 'steps': [
+        ('sketch', 'half circle, radius 22, on a wall plane'), ('move', 'revolve: spin it 360° around its flat side')]},
+    {'id': 'rounded', 'name': 'Block with round edges', 'steps': [
+        ('sketch', 'rectangle 50 × 36, on the ground'), ('move', 'extrude: pull it up 24'), ('move', 'fillet: round all edges, radius 6')]},
+]
+
+
+def recipe_shapes():
+    codes = {item['id']: ' '.join(item['code']) for item in MOVE_EXAMPLES}
+    out = []
+    for part in RECIPE_SHAPES:
+        solid = run(next(item['code'] for item in MOVE_EXAMPLES if item['id'] == part['id']))
+        numbers = [n for _, text in part['steps'] for n in re.findall(r'\d+', text)]
+        for n in numbers:                                       # every number in the friendly steps is in the code that built the solid
+            assert re.search(rf'(?<![\d.]){n}(?![\d.])', codes[part['id']]), (part['id'], n)
+        out.append({'id': part['id'], 'name': part['name'], 'steps': [{'kind': kind, 'text': text} for kind, text in part['steps']],
+                    'numbers': len(numbers), 'faces': len(solid.Faces()), 'volume_mm3': round(solid.Volume(), 3)})
+    return out
+
+
+# ---- the general shape of a B-rep: the plate as three lists that point at each other ----
+def plate_face_name(face):
+    if face.geomType() == 'CYLINDER':
+        return 'hole wall'
+    n = face.normalAt()
+    for axis, plus, minus in ((n.z, 'top', 'bottom'), (n.y, 'back', 'front'), (n.x, 'right', 'left')):
+        if abs(axis) > 0.5:
+            return plus if axis > 0 else minus
+
+
+def plate_brep(plate):
+    p = PLATE
+    faces = []
+    for face in plate.Faces():
+        name = plate_face_name(face)
+        real = [e for e in face.Edges() if not (face.geomType() == 'CYLINDER' and e.geomType() == 'LINE')]      # leave out the seam of the hole wall
+        if face.geomType() == 'CYLINDER':
+            says = f"radius {p['hole_radius']:g}, axis straight up through the middle"
+        else:
+            c = face.Center()
+            axis, value = {'top': ('z', c.z), 'bottom': ('z', c.z), 'front': ('y', c.y), 'back': ('y', c.y), 'left': ('x', c.x), 'right': ('x', c.x)}[name]
+            says = f'{axis} = {value:g}'
+        faces.append({'name': name, 'kind': face.geomType(), 'says': says, 'border_edges': len(real),
+                      'border_kinds': dict(Counter(e.geomType() for e in real))})
+    order = ['top', 'front', 'right', 'hole wall', 'bottom', 'back', 'left']
+    faces.sort(key=lambda f: order.index(f['name']))
+    edges = []
+    for edge in plate.Edges():
+        owners = sorted((plate_face_name(f) for f in plate.Faces() if any(edge.isSame(e) for e in f.Edges())), key=order.index)
+        if len(set(owners)) < 2:
+            continue                                            # the seam: it lies inside one face and is not a border between two
+        record = {'kind': edge.geomType(), 'faces': owners}
+        if edge.geomType() == 'CIRCLE':
+            record.update({'radius': round(edge.radius(), 3), 'height': round(edge.Center().z, 3)})
+        else:
+            record.update({'from': r3(edge.startPoint().toTuple()), 'to': r3(edge.endPoint().toTuple())})
+        edges.append(record)
+    corners = sorted({tuple(r3(v.toTuple())) for e in plate.Edges() if e.geomType() == 'LINE' for v in e.Vertices()
+                      if abs(abs(v.X) - p['length'] / 2) < 1e-6 and abs(abs(v.Y) - p['width'] / 2) < 1e-6})
+    meet = {c: sum(1 for e in edges if e['kind'] == 'LINE' and (tuple(e['from']) == c or tuple(e['to']) == c)) for c in corners}
+    return {'faces': faces, 'edges': edges, 'corners': [{'at': list(c), 'edges_ending_here': meet[c]} for c in corners],
+            'every_edge_joins_two_faces': all(len(e['faces']) == 2 for e in edges),
+            'counts': {'faces': len(faces), 'edges': len(edges), 'corners': len(corners)}}
+
+
+# ---- a pyramid, built face by face: a shape that is easy as a B-rep and awkward as sketch-and-extrude ----
+PYRAMID = {'base': 44.0, 'height': 36.0}
+
+
+def pyramid_example():
+    half, top = PYRAMID['base'] / 2, PYRAMID['height']
+    base = [(-half, -half, 0), (half, -half, 0), (half, half, 0), (-half, half, 0)]
+    apex = (0, 0, top)
+    loops = [base[::-1]] + [[base[k], base[(k + 1) % 4], apex] for k in range(4)]
+    faces = [cq.Face.makeFromWires(cq.Wire.makePolygon([cq.Vector(*q) for q in loop], close=True)) for loop in loops]
+    solid = cq.Solid.makeSolid(cq.Shell.makeShell(faces))
+    box = solid.BoundingBox()
+    return {'id': 'pyramid', 'name': 'Pyramid', 'group': 'shape', 'move': 'built face by face',
+            'code': ['five flat faces: a square base 44 × 44 and four leaning triangles that meet at height 36'],
+            'face_types': face_types(solid), 'faces': len(solid.Faces()), 'volume_mm3': round(abs(solid.Volume()), 3), 'is_valid': bool(solid.isValid()),
+            'bounding_box': [r3([box.xmin, box.ymin, box.zmin]), r3([box.xmax, box.ymax, box.zmax])]}
+
+
+# ---- the order in which AutoBrep writes a cube: in ripples outward from the bottom face ----
+def autobrep_order(cube, given=()):
+    faces = cube.Faces()
+    names = [cube_name(f) for f in faces]
+    boxes = {}
+    for name, face in zip(names, faces):
+        b = face.BoundingBox()
+        boxes[name] = r3([b.xmin, b.ymin, b.zmin, b.xmax, b.ymax, b.zmax])
+    touches = {a: [b for b, fb in zip(names, faces) if b != a and any(ea.isSame(eb) for ea in fa.Edges() for eb in fb.Edges())] for a, fa in zip(names, faces)}
+    start = min(names, key=lambda n: (boxes[n][2] + boxes[n][5], boxes[n]))          # the lowest face: the bottom
+    first = list(given) or [start]                                                   # faces given by the user are written first, as ripple 0
+    level, seen, order, frontier = {name: 0 for name in first}, list(first), [], list(first)
+    while frontier:
+        nxt = []
+        for name in frontier:
+            for other in touches[name]:
+                if other not in level:
+                    level[other] = level[name] + 1
+                    nxt.append(other)
+        frontier = sorted(set(nxt), key=lambda n: boxes[n])                          # inside one ripple: sorted by where the face's box is
+        seen += frontier
+    for name in seen:                                                                # an edge is written once, right after the second of its two faces
+        earlier = [other for other in seen[:seen.index(name)] if other in touches[name]]
+        order.append({'face': name, 'ripple': level[name], 'box': boxes[name], 'edges_to': earlier, 'given': name in given,
+                      'open_edges': len([other for other in touches[name] if other not in given]) if name in given else 0})
+    tokens = {'face': 10, 'edge': 9}
+    return {'start': start, 'order': order, 'ripples': max(level.values()) + 1, 'edges_written': sum(len(o['edges_to']) for o in order),
+            'tokens_per_face': tokens['face'], 'tokens_per_edge': tokens['edge'],
+            'tokens_total': tokens['face'] * len(order) + tokens['edge'] * sum(len(o['edges_to']) for o in order)}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     scope = {'cq': cq}
@@ -372,7 +492,11 @@ def main():
         'clumsy_recipe': clumsy,
         'plate_step': plate_step,
         'recipe_steps': recipe_steps(),
-        'move_examples': move_examples(),
+        'move_examples': move_examples() + [pyramid_example()],
+        'recipe_shapes': recipe_shapes(),
+        'plate_brep': plate_brep(plate),
+        'autobrep_order': autobrep_order(cube),
+        'autobrep_autocomplete': autobrep_order(cube, given=('Bottom', 'Front')),
         'recipe_formats': recipe_formats(plate),
     }
     (OUT / 'examples.json').write_text(json.dumps(data, indent=2) + '\n')
@@ -387,6 +511,11 @@ def main():
         print('  ', item['line'])
     for item in data['move_examples']:
         print('  ', item['id'], item['face_types'], item['volume_mm3'], item['is_valid'], item['bounding_box'])
+    print('plate as a B-rep:', data['plate_brep']['counts'], [(f['name'], f['kind'], f['says'], f['border_edges']) for f in data['plate_brep']['faces']])
+    print('pyramid:', {k: data['move_examples'][-1][k] for k in ('face_types', 'faces', 'volume_mm3', 'is_valid')})
+    print('AutoBrep order:', [(o['face'], o['ripple'], o['edges_to']) for o in data['autobrep_order']['order']], data['autobrep_order']['tokens_total'])
+    print('AutoBrep, two faces given:', [(o['face'], o['ripple'], o['edges_to'], o['given'], o['open_edges']) for o in data['autobrep_autocomplete']['order']])
+    print('recipe shapes:', [(r['id'], len(r['steps']), r['numbers'], r['faces']) for r in data['recipe_shapes']])
     formats = data['recipe_formats']
     for part in formats['dense']['parts']:
         print('  ', part['text'])

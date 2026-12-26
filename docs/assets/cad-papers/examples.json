@@ -3340,15 +3340,15 @@
     "same_solid_before": true
   },
   "clumsy_recipe": {
-    "slices": 40,
+    "slices": 10,
     "one_cut": {
       "steps": 2,
       "numbers_to_change_for_a_bigger_hole": 1,
       "volume_mm3": 21989.381
     },
     "stacked": {
-      "steps": 40,
-      "numbers_to_change_for_a_bigger_hole": 40,
+      "steps": 10,
+      "numbers_to_change_for_a_bigger_hole": 10,
       "volume_mm3": 21989.381
     },
     "overlap_iou": 1.0
@@ -3688,8 +3688,699 @@
           24.0
         ]
       ]
+    },
+    {
+      "id": "pyramid",
+      "name": "Pyramid",
+      "group": "shape",
+      "move": "built face by face",
+      "code": [
+        "five flat faces: a square base 44 \u00d7 44 and four leaning triangles that meet at height 36"
+      ],
+      "face_types": {
+        "PLANE": 5
+      },
+      "faces": 5,
+      "volume_mm3": 23232.0,
+      "is_valid": true,
+      "bounding_box": [
+        [
+          -22.0,
+          -22.0,
+          0.0
+        ],
+        [
+          22.0,
+          22.0,
+          36.0
+        ]
+      ]
     }
   ],
+  "recipe_shapes": [
+    {
+      "id": "plate",
+      "name": "Plate with a hole",
+      "steps": [
+        {
+          "kind": "sketch",
+          "text": "rectangle 60 \u00d7 40, on the ground"
+        },
+        {
+          "kind": "move",
+          "text": "extrude: pull it up 10"
+        },
+        {
+          "kind": "sketch",
+          "text": "circle, radius 8, on the top face"
+        },
+        {
+          "kind": "move",
+          "text": "extrude: cut it through"
+        }
+      ],
+      "numbers": 4,
+      "faces": 7,
+      "volume_mm3": 21989.381
+    },
+    {
+      "id": "ball",
+      "name": "Ball",
+      "steps": [
+        {
+          "kind": "sketch",
+          "text": "half circle, radius 22, on a wall plane"
+        },
+        {
+          "kind": "move",
+          "text": "revolve: spin it 360\u00b0 around its flat side"
+        }
+      ],
+      "numbers": 2,
+      "faces": 1,
+      "volume_mm3": 44602.238
+    },
+    {
+      "id": "rounded",
+      "name": "Block with round edges",
+      "steps": [
+        {
+          "kind": "sketch",
+          "text": "rectangle 50 \u00d7 36, on the ground"
+        },
+        {
+          "kind": "move",
+          "text": "extrude: pull it up 24"
+        },
+        {
+          "kind": "move",
+          "text": "fillet: round all edges, radius 6"
+        }
+      ],
+      "numbers": 4,
+      "faces": 26,
+      "volume_mm3": 40089.982
+    }
+  ],
+  "plate_brep": {
+    "faces": [
+      {
+        "name": "top",
+        "kind": "PLANE",
+        "says": "z = 10",
+        "border_edges": 5,
+        "border_kinds": {
+          "LINE": 4,
+          "CIRCLE": 1
+        }
+      },
+      {
+        "name": "front",
+        "kind": "PLANE",
+        "says": "y = -20",
+        "border_edges": 4,
+        "border_kinds": {
+          "LINE": 4
+        }
+      },
+      {
+        "name": "right",
+        "kind": "PLANE",
+        "says": "x = 30",
+        "border_edges": 4,
+        "border_kinds": {
+          "LINE": 4
+        }
+      },
+      {
+        "name": "hole wall",
+        "kind": "CYLINDER",
+        "says": "radius 8, axis straight up through the middle",
+        "border_edges": 2,
+        "border_kinds": {
+          "CIRCLE": 2
+        }
+      },
+      {
+        "name": "bottom",
+        "kind": "PLANE",
+        "says": "z = 0",
+        "border_edges": 5,
+        "border_kinds": {
+          "LINE": 4,
+          "CIRCLE": 1
+        }
+      },
+      {
+        "name": "back",
+        "kind": "PLANE",
+        "says": "y = 20",
+        "border_edges": 4,
+        "border_kinds": {
+          "LINE": 4
+        }
+      },
+      {
+        "name": "left",
+        "kind": "PLANE",
+        "says": "x = -30",
+        "border_edges": 4,
+        "border_kinds": {
+          "LINE": 4
+        }
+      }
+    ],
+    "edges": [
+      {
+        "kind": "LINE",
+        "faces": [
+          "front",
+          "left"
+        ],
+        "from": [
+          -30.0,
+          -20.0,
+          10.0
+        ],
+        "to": [
+          -30.0,
+          -20.0,
+          0.0
+        ]
+      },
+      {
+        "kind": "LINE",
+        "faces": [
+          "front",
+          "right"
+        ],
+        "from": [
+          30.0,
+          -20.0,
+          0.0
+        ],
+        "to": [
+          30.0,
+          -20.0,
+          10.0
+        ]
+      },
+      {
+        "kind": "LINE",
+        "faces": [
+          "front",
+          "bottom"
+        ],
+        "from": [
+          -30.0,
+          -20.0,
+          0.0
+        ],
+        "to": [
+          30.0,
+          -20.0,
+          0.0
+        ]
+      },
+      {
+        "kind": "LINE",
+        "faces": [
+          "top",
+          "front"
+        ],
+        "from": [
+          30.0,
+          -20.0,
+          10.0
+        ],
+        "to": [
+          -30.0,
+          -20.0,
+          10.0
+        ]
+      },
+      {
+        "kind": "LINE",
+        "faces": [
+          "top",
+          "right"
+        ],
+        "from": [
+          30.0,
+          -20.0,
+          10.0
+        ],
+        "to": [
+          30.0,
+          20.0,
+          10.0
+        ]
+      },
+      {
+        "kind": "LINE",
+        "faces": [
+          "top",
+          "back"
+        ],
+        "from": [
+          30.0,
+          20.0,
+          10.0
+        ],
+        "to": [
+          -30.0,
+          20.0,
+          10.0
+        ]
+      },
+      {
+        "kind": "LINE",
+        "faces": [
+          "top",
+          "left"
+        ],
+        "from": [
+          -30.0,
+          20.0,
+          10.0
+        ],
+        "to": [
+          -30.0,
+          -20.0,
+          10.0
+        ]
+      },
+      {
+        "kind": "CIRCLE",
+        "faces": [
+          "top",
+          "hole wall"
+        ],
+        "radius": 8.0,
+        "height": 10.0
+      },
+      {
+        "kind": "CIRCLE",
+        "faces": [
+          "hole wall",
+          "bottom"
+        ],
+        "radius": 8.0,
+        "height": 0.0
+      },
+      {
+        "kind": "LINE",
+        "faces": [
+          "right",
+          "back"
+        ],
+        "from": [
+          30.0,
+          20.0,
+          10.0
+        ],
+        "to": [
+          30.0,
+          20.0,
+          0.0
+        ]
+      },
+      {
+        "kind": "LINE",
+        "faces": [
+          "back",
+          "left"
+        ],
+        "from": [
+          -30.0,
+          20.0,
+          0.0
+        ],
+        "to": [
+          -30.0,
+          20.0,
+          10.0
+        ]
+      },
+      {
+        "kind": "LINE",
+        "faces": [
+          "bottom",
+          "back"
+        ],
+        "from": [
+          30.0,
+          20.0,
+          0.0
+        ],
+        "to": [
+          -30.0,
+          20.0,
+          0.0
+        ]
+      },
+      {
+        "kind": "LINE",
+        "faces": [
+          "right",
+          "bottom"
+        ],
+        "from": [
+          30.0,
+          20.0,
+          0.0
+        ],
+        "to": [
+          30.0,
+          -20.0,
+          0.0
+        ]
+      },
+      {
+        "kind": "LINE",
+        "faces": [
+          "bottom",
+          "left"
+        ],
+        "from": [
+          -30.0,
+          -20.0,
+          0.0
+        ],
+        "to": [
+          -30.0,
+          20.0,
+          0.0
+        ]
+      }
+    ],
+    "corners": [
+      {
+        "at": [
+          -30.0,
+          -20.0,
+          0.0
+        ],
+        "edges_ending_here": 3
+      },
+      {
+        "at": [
+          -30.0,
+          -20.0,
+          10.0
+        ],
+        "edges_ending_here": 3
+      },
+      {
+        "at": [
+          -30.0,
+          20.0,
+          0.0
+        ],
+        "edges_ending_here": 3
+      },
+      {
+        "at": [
+          -30.0,
+          20.0,
+          10.0
+        ],
+        "edges_ending_here": 3
+      },
+      {
+        "at": [
+          30.0,
+          -20.0,
+          0.0
+        ],
+        "edges_ending_here": 3
+      },
+      {
+        "at": [
+          30.0,
+          -20.0,
+          10.0
+        ],
+        "edges_ending_here": 3
+      },
+      {
+        "at": [
+          30.0,
+          20.0,
+          0.0
+        ],
+        "edges_ending_here": 3
+      },
+      {
+        "at": [
+          30.0,
+          20.0,
+          10.0
+        ],
+        "edges_ending_here": 3
+      }
+    ],
+    "every_edge_joins_two_faces": true,
+    "counts": {
+      "faces": 7,
+      "edges": 14,
+      "corners": 8
+    }
+  },
+  "autobrep_order": {
+    "start": "Bottom",
+    "order": [
+      {
+        "face": "Bottom",
+        "ripple": 0,
+        "box": [
+          -20.0,
+          -20.0,
+          -20.0,
+          20.0,
+          20.0,
+          -20.0
+        ],
+        "edges_to": [],
+        "given": false,
+        "open_edges": 0
+      },
+      {
+        "face": "Left",
+        "ripple": 1,
+        "box": [
+          -20.0,
+          -20.0,
+          -20.0,
+          -20.0,
+          20.0,
+          20.0
+        ],
+        "edges_to": [
+          "Bottom"
+        ],
+        "given": false,
+        "open_edges": 0
+      },
+      {
+        "face": "Front",
+        "ripple": 1,
+        "box": [
+          -20.0,
+          -20.0,
+          -20.0,
+          20.0,
+          -20.0,
+          20.0
+        ],
+        "edges_to": [
+          "Bottom",
+          "Left"
+        ],
+        "given": false,
+        "open_edges": 0
+      },
+      {
+        "face": "Back",
+        "ripple": 1,
+        "box": [
+          -20.0,
+          20.0,
+          -20.0,
+          20.0,
+          20.0,
+          20.0
+        ],
+        "edges_to": [
+          "Bottom",
+          "Left"
+        ],
+        "given": false,
+        "open_edges": 0
+      },
+      {
+        "face": "Right",
+        "ripple": 1,
+        "box": [
+          20.0,
+          -20.0,
+          -20.0,
+          20.0,
+          20.0,
+          20.0
+        ],
+        "edges_to": [
+          "Bottom",
+          "Front",
+          "Back"
+        ],
+        "given": false,
+        "open_edges": 0
+      },
+      {
+        "face": "Top",
+        "ripple": 2,
+        "box": [
+          -20.0,
+          -20.0,
+          20.0,
+          20.0,
+          20.0,
+          20.0
+        ],
+        "edges_to": [
+          "Left",
+          "Front",
+          "Back",
+          "Right"
+        ],
+        "given": false,
+        "open_edges": 0
+      }
+    ],
+    "ripples": 3,
+    "edges_written": 12,
+    "tokens_per_face": 10,
+    "tokens_per_edge": 9,
+    "tokens_total": 168
+  },
+  "autobrep_autocomplete": {
+    "start": "Bottom",
+    "order": [
+      {
+        "face": "Bottom",
+        "ripple": 0,
+        "box": [
+          -20.0,
+          -20.0,
+          -20.0,
+          20.0,
+          20.0,
+          -20.0
+        ],
+        "edges_to": [],
+        "given": true,
+        "open_edges": 3
+      },
+      {
+        "face": "Front",
+        "ripple": 0,
+        "box": [
+          -20.0,
+          -20.0,
+          -20.0,
+          20.0,
+          -20.0,
+          20.0
+        ],
+        "edges_to": [
+          "Bottom"
+        ],
+        "given": true,
+        "open_edges": 3
+      },
+      {
+        "face": "Left",
+        "ripple": 1,
+        "box": [
+          -20.0,
+          -20.0,
+          -20.0,
+          -20.0,
+          20.0,
+          20.0
+        ],
+        "edges_to": [
+          "Bottom",
+          "Front"
+        ],
+        "given": false,
+        "open_edges": 0
+      },
+      {
+        "face": "Top",
+        "ripple": 1,
+        "box": [
+          -20.0,
+          -20.0,
+          20.0,
+          20.0,
+          20.0,
+          20.0
+        ],
+        "edges_to": [
+          "Front",
+          "Left"
+        ],
+        "given": false,
+        "open_edges": 0
+      },
+      {
+        "face": "Back",
+        "ripple": 1,
+        "box": [
+          -20.0,
+          20.0,
+          -20.0,
+          20.0,
+          20.0,
+          20.0
+        ],
+        "edges_to": [
+          "Bottom",
+          "Left",
+          "Top"
+        ],
+        "given": false,
+        "open_edges": 0
+      },
+      {
+        "face": "Right",
+        "ripple": 1,
+        "box": [
+          20.0,
+          -20.0,
+          -20.0,
+          20.0,
+          20.0,
+          20.0
+        ],
+        "edges_to": [
+          "Bottom",
+          "Front",
+          "Top",
+          "Back"
+        ],
+        "given": false,
+        "open_edges": 0
+      }
+    ],
+    "ripples": 2,
+    "edges_written": 12,
+    "tokens_per_face": 10,
+    "tokens_per_edge": 9,
+    "tokens_total": 168
+  },
   "recipe_formats": {
     "unit_mm": 30.0,
     "grid_steps": 64,
@@ -3878,7 +4569,7 @@
       ],
       "sentence": "All circular holes on the surface.",
       "radius": 3.0,
-      "edges_in_solid": 15,
+      "edges_in_solid": 14,
       "edges_picked": 2,
       "picked": [
         {

@@ -44,10 +44,14 @@ for paper in data['papers']:
         continue
     positions.append(match.start())
     section = unescape(match.group(1))
-    need(f'first posted {when(paper["arxiv"])}', f'{paper["name"]} date', section)
+    need(f'<dt>First posted</dt><dd>{when(paper["arxiv"])}', f'{paper["name"]} date', section)
+    need('<dt>Input</dt><dd>' + paper['input'][0].upper() + paper['input'][1:], f'{paper["name"]} input', section)
+    need('<dt>Output</dt><dd>' + paper['output'][0].upper() + paper['output'][1:], f'{paper["name"]} output', section)
     if paper['venue']:
         need(paper['venue'], f'{paper["name"]} venue', section)
-    need('Writes a recipe' if paper['form'] == 'recipe' else 'Writes a B-rep', f'{paper["name"]} form', section)
+    need('What a recipe looks like</a>' if paper['form'] == 'recipe' else 'What a B-rep looks like</a>', f'{paper["name"]} form', section)
+    if ('recipe' in paper['output'].lower()) != (paper['form'] == 'recipe') or ('b-rep' in paper['output'].lower()) != (paper['form'] == 'brep'):
+        problems.append(f'{paper["name"]}: the output line does not name its form')
     need(f'pipeline-{paper["id"]}.svg', f'{paper["name"]} pipeline figure', section)
     link = f'https://arxiv.org/abs/{paper["arxiv_id"]}'
     need(f'<td><a href="{link}">{when(paper["arxiv"])}</a></td>', f'{paper["name"]} date in the summary table')
@@ -133,7 +137,7 @@ def same_solid(volumes, name):
 for item in examples['move_examples']:
     if not item['is_valid']:
         problems.append(f"move example {item['id']} is not a valid solid")
-    if item['group'] == 'named':                 # drawn only in the figure that names every move
+    if item['group'] in ('named', 'shape'):      # drawn only in the figure that names every move, or in the figure of shape limits
         continue
     simple = set(item['face_types']) <= {'PLANE', 'CYLINDER'}
     if (item['group'] == 'can') != simple:
@@ -184,6 +188,47 @@ if ''.join(line.strip() for line in code['pointer_lines'][-3:]).replace('),radiu
     problems.append('the word-pointer line in the figure is not the generated one')
 if [r['line'] for r in formats['rounds']] != examples['plate']['recipe'][1:] or [r['faces'] for r in formats['rounds']] != [6, 7]:
     problems.append('the one-move-per-round example no longer follows the plate recipe')
+# the general shapes, and the figures added for the readers' questions
+brep = examples['plate_brep']
+if brep['counts'] != {'faces': 7, 'edges': 14, 'corners': 8} or not brep['every_edge_joins_two_faces']:
+    problems.append('the plate B-rep no longer has 7 faces, 14 edges, 8 corners with every edge between two faces')
+if manifest['parameters']['brep-shape.svg']['counts'] != brep['counts']:
+    problems.append('the B-rep figure does not show the counts of the solid')
+for part in examples['recipe_shapes']:
+    if manifest['parameters']['recipe-shape.svg']['parts'][part['id']] != {'steps': len(part['steps']), 'numbers': part['numbers']}:
+        problems.append(f"the recipe figure does not match the steps of {part['id']}")
+need('every edge joins exactly two faces', 'the closing rule of a B-rep')
+need('id="recipe-shape"', 'the general shape of a recipe'); need('id="brep-shape"', 'the general shape of a B-rep'); need('id="cad-kernel"', 'what a CAD kernel is')
+clumsy = examples['clumsy_recipe']
+if clumsy['overlap_iou'] != 1.0 or clumsy['one_cut']['volume_mm3'] != clumsy['stacked']['volume_mm3'] or manifest['parameters']['two-recipes.svg']['slices'] != clumsy['slices']:
+    problems.append('the two recipes no longer build the same solid, or the figure shows another number of slices')
+order = examples['autobrep_order']
+written = [o['face'] for o in order['order']]
+if written[0] != 'Bottom' or written[-1] != 'Top' or order['edges_written'] != examples['touching']['cube']['edges_total'] or order['tokens_total'] != 6 * 10 + 12 * 9:
+    problems.append('the AutoBrep writing order for the cube changed')
+for k, item in enumerate(order['order']):                      # an edge appears only after both of its faces
+    if any(other not in written[:k] for other in item['edges_to']):
+        problems.append('an edge in the AutoBrep order is written before both of its faces')
+if manifest['parameters']['autobrep-stream.svg']['order'] != written:
+    problems.append('the AutoBrep figure does not show the computed order')
+given = examples['autobrep_autocomplete']
+if [o['face'] for o in given['order'] if o['given']] != manifest['parameters']['autobrep-autocomplete.svg']['given'] or given['edges_written'] != 12:
+    problems.append('the give-faces-first figure does not match the computed order')
+squeeze = manifest['parameters']['autobrep-squeeze.svg']
+if squeeze['points'] != 1024 or len(squeeze['words']) != 4 or any(not 0 <= w <= 999 for w in squeeze['words']) or not 0 < squeeze['largest_error'] < 0.05:
+    problems.append('the toy compressor no longer turns 1,024 points into 4 words and back with a small error')
+limits = manifest['parameters']['shape-limits.svg']
+for name, volumes in limits['volumes'].items():
+    same_solid(volumes, name)
+table = {'plate': ('Yes', 'Yes'), 'ball': ('No', 'Yes'), 'pyramid': ('Awkward', 'Yes'), 'loft': ('No', 'No')}       # the first word of each cell in the page's table
+for name, (by_moves, by_faces) in table.items():
+    if (limits['verdicts'][name]['cadrille'], limits['verdicts'][name]['BrepGaussian']) != (by_moves.lower(), by_faces.lower()):
+        problems.append(f'the shape-limit figure and the table disagree about {name}')
+for label, (by_moves, by_faces) in zip(('Plate with a hole', 'Ball or dome', 'Pyramid', 'Free curved skin'), table.values()):
+    if not re.search(rf'<tr><th>{label}</th><td>{by_moves}\b.*?</td><td>{by_faces}\b', page, re.S):
+        problems.append(f'the shape-limit table row for {label} changed')
+if 'The assembling step is not spelled out' in page:
+    problems.append('the assembling bullet is back')
 recipe_page = unescape(sources['cad-papers-recipe.html'])
 table_at = recipe_page.index('id="recipe-table"')
 for entry, explained_as in (('Dense text of numbers and end markers', 'The first way is dense text.'), ('Plain CadQuery code', '<strong>Plain CadQuery code</strong>'),
