@@ -159,6 +159,58 @@ def pipeline(paper):
     return save(f"pipeline-{paper['id']}.svg", f"{paper['name']} pipeline. {spec['alt']}", b, y + 24)
 
 
+# ---------------------------------------------------------------- Part 4: the papers about editing, by what goes in and what comes out
+KIND = {'trained': (GOLD, 'trains its own model'), 'prompted': (TEAL, 'no training: a prompted model, rules, and a CAD kernel'), 'benchmark': (BLUE, 'a dataset and a test')}
+
+
+def editing_map(data):
+    papers, groups = data['editing_papers'], data['editing_groups']
+    b, y = '', 14
+    name_x, in_x, in_w, gap = 28, 250, 148, 30
+    out_x = in_x + in_w + gap
+    out_w = W - 16 - out_x
+    b += text(in_x + in_w / 2, y + 12, 'what you give it', 13, MUTED, 'middle', True) + text(out_x + out_w / 2, y + 12, 'what comes back', 13, MUTED, 'middle', True)
+    y += 24
+    cells = {}
+    for g, group in enumerate(groups):
+        b += rect(16, y, W - 32, 30, '#f1efe8', LINE, 1, 5) + text(name_x, y + 20.5, f"{g + 1}. {group['title']}", 15, INK, bold=True)
+        y += 40
+        members = [p for p in papers if p['group'] == group['id']]
+        cells[group['id']] = [p['name'] for p in members]
+        for p in members:
+            name = wrap(p['name'], 25)
+            gets, gives = wrap(p['gets'], 20), wrap(p['gives'], 21)
+            height = max(16 * len(name) + 18, 16 * max(len(gets), len(gives)) + 14)
+            color, _ = KIND[p['kind']]
+            b += rect(16, y + 7, 8, 8, PAPER, INK, 1.6, 1) if p['kind'] == 'benchmark' else dot((20, y + 11), 4, color)
+            ty = y + 15
+            for line in name:
+                b += text(name_x, ty, line, 14, INK, bold=True)
+                ty += 16
+            b += text(name_x, ty + 1, when(p['arxiv']), 12.5, MUTED)
+            for x, w, lines, role in ((in_x, in_w, gets, 'input'), (out_x, out_w, gives, 'output')):
+                fill, stroke, _ = ROLE[role]
+                b += rect(x, y, w, height, fill, stroke, 1.3, 5)
+                ly = y + (height - 16 * len(lines)) / 2 + 12.5
+                for line in lines:
+                    b += text(x + w / 2, ly, line, 13, INK, 'middle')
+                    ly += 16
+            b += arrow([(in_x + in_w + 4, y + height / 2), (out_x - 4, y + height / 2)], MUTED)
+            y += height + 10
+        y += 6
+    b += seg((16, y), (W - 16, y), LINE, 1)
+    y += 20
+    for kind in ('trained', 'prompted', 'benchmark'):
+        if any(p['kind'] == kind for p in papers):
+            color, label = KIND[kind]
+            b += (rect(18, y - 8, 8, 8, PAPER, INK, 1.6, 1) if kind == 'benchmark' else dot((22, y - 4), 4, color)) + text(32, y, label, 13, MUTED)
+            y += 19
+    title = ('Nine papers about editing a CAD part, in three groups, each with what you give it and what comes back. '
+             + ' '.join(f"{group['title']}: " + ', '.join(f"{p['name']} ({p['gets']} to {p['gives']})" for p in papers if p['group'] == group['id']) + '.' for group in groups))
+    return save('editing-map.svg', title, b, y + 2), {'groups': cells, 'kinds': {p['name']: p['kind'] for p in papers}}
+
+
+
 # ---------------------------------------------------------------- the two forms of one part
 def forms(examples):
     plate = examples['plate']
@@ -1929,10 +1981,17 @@ def main():
     add(timeline(data))
     for paper in data['papers']:
         add(pipeline(paper))
+    add(editing_map(data))
+    for paper in data['editing_papers']:
+        add(pipeline(paper))
     for fn in (brepgen_tree, cadrille_advantage, fillet_chamfer, loft_sweep, nurbs_weights, nurbs_local, autobrep_tokens, caddreamer_maps, edge_from_faces, caddreamer_snap):
         add(fn())
     add(hidigen_table(examples))
     add(linked_vs_typed(examples))
+    import draw_cad_editing                              # worked pictures for Part 4 and for the reference page
+    for fn in draw_cad_editing.FIGURES:
+        add(fn())
+    parameters['slider-demo.html'] = draw_cad_editing.slider_demo()
     triplet = [{'d_same': a, 'd_other': c, 'margin': 0.5, 'loss': round(max(0.0, a - c + 0.5), 6)} for a, c in ((0.2, 0.9), (0.2, 0.4))]
     manifest = {'generator': 'scripts/draw_cad_papers.py',
                 'note': 'Teaching diagrams for the CAD papers page. Pipelines, map and timeline are drawn from scripts/cad_papers.json. Worked examples are computed in the script; kernel facts come from examples.json.',

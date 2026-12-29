@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that the CAD papers pages (2.4.B and its three parts) agree with their generated data.
+"""Check that the CAD papers pages (2.4.B, its four parts, and its reference page) agree with their generated data.
 
 Run after export_cad_papers_examples.py and draw_cad_papers.py. It compares the
 page with cad_papers.json (dates, grouping), with the figure manifest (every
@@ -13,7 +13,7 @@ import json, re, sys
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'book/assets/cad-papers'
-PAGES = ['cad-papers.html', 'cad-papers-recipe.html', 'cad-papers-brep.html', 'cad-papers-moving.html']
+PAGES = ['cad-papers.html', 'cad-papers-recipe.html', 'cad-papers-brep.html', 'cad-papers-moving.html', 'cad-papers-editing.html', 'cad-papers-words.html']
 sources = {name: (ROOT / 'book/chapters' / name).read_text() for name in PAGES}
 raw = '\n'.join(sources.values())
 page = unescape(raw)
@@ -62,7 +62,7 @@ for paper in data['papers']:
     if section.count('<h3>The equations</h3>') != 1 or 'in simple words</h3>' in section:
         problems.append(f'{paper["name"]}: the equations part is not headed "The equations"')
     # another paper named in a paragraph, list item, table cell, or caption is a link at least once there
-    names = [other['name'] for other in data['papers'] if other['id'] != paper['id']] + ['Text2CAD', 'CAD-Recode', 'DeepCAD', 'SkexGen', 'Hnc-CAD', 'Point2CAD', 'DTGBrepGen', 'HoLa', 'CAD-Llama']
+    names = [other['name'] for other in data['papers'] + data['editing_papers'] if other['id'] != paper['id']] + ['Text2CAD', 'CAD-Recode', 'DeepCAD', 'SkexGen', 'Hnc-CAD', 'Point2CAD', 'DTGBrepGen', 'HoLa', 'CAD-Llama']
     for block in re.findall(r'<(?:p|li|td|th|figcaption)\b[^>]*>(.*?)</(?:p|li|td|th|figcaption)>', re.sub(r'<(pre|code)\b.*?</\1>', '', section, flags=re.S), re.S):
         for name in names:
             if re.search(rf'(?<![A-Za-z0-9-]){re.escape(name)}(?![A-Za-z0-9])', re.sub(r'<[^>]+>', ' ', block)) and f'>{name}</a>' not in block:
@@ -258,6 +258,154 @@ if manifest['parameters']['nurbs-weights.svg']['max_distance_error_from_unit_cir
 if manifest['parameters']['caddreamer-snap.svg']['after_deg'] != [90.0, 90.0, 60.0]:
     problems.append('tidy-up example changed')
 
+# ---------------- Part 4: the papers about editing
+EDITING_PAGE = sources['cad-papers-editing.html']
+editing, groups = data['editing_papers'], data['editing_groups']
+bib_text = (ROOT / 'book/references.bib').read_text()
+bib_by_arxiv = {eprint: key for key, eprint in re.findall(r'@\w+\{([^,\s]+),(?:(?!\n@).)*?eprint\s*=\s*\{([^}]+)\}', bib_text, re.S)}
+bib_by_url = {url: key for key, url in re.findall(r'@\w+\{([^,\s]+),(?:(?!\n@).)*?url\s*=\s*\{([^}]+)\}', bib_text, re.S)}
+spots = []
+for paper in editing:
+    match = re.search(rf'<section id="{re.escape(paper["id"])}" data-title="[^"]*">(.*?)</section>', EDITING_PAGE, re.S)
+    if not match:
+        problems.append(f'Part 4 has no section for {paper["name"]}')
+        continue
+    spots.append(match.start())
+    section = unescape(match.group(1))
+    name = paper['name']
+    need(f'<span class="paper-name">{name}</span>', f'{name} name in its heading', section)
+    need('<dt>Input</dt><dd>' + paper['input'][0].upper() + paper['input'][1:], f'{name} input', section)
+    need('<dt>Output</dt><dd>' + paper['output'][0].upper() + paper['output'][1:], f'{name} output', section)
+    need(f'<dt>First posted</dt><dd>{when(paper["arxiv"])}', f'{name} date', section)
+    need('<dt>Our test</dt><dd>' + paper['test'], f'{name} test line', section)
+    need(f'pipeline-{paper["id"]}.svg', f'{name} pipeline figure', section)
+    if paper['venue']:
+        need(paper['venue'], f'{name} venue', section)
+    if paper['arxiv_id']:
+        need(f'<a href="https://arxiv.org/abs/{paper["arxiv_id"]}">arXiv:{paper["arxiv_id"]}</a>', f'{name} arXiv link', section)
+        if paper['arxiv_id'][:4] != paper['arxiv'][2:4] + paper['arxiv'][5:]:
+            problems.append(f'{name}: the arXiv number does not belong to the month it was first posted')
+        key = bib_by_arxiv.get(paper['arxiv_id'])
+    else:
+        need(f'<a href="{paper["url"]}">', f'{name} link', section)
+        key = bib_by_url.get(paper['url'])
+    if not key:
+        problems.append(f'{name} has no entry in references.bib')
+    elif '{{cite:' + key + '}}' not in section:
+        problems.append(f'{name}: its section does not cite it')
+    if section.count('<h3>The equations</h3>') != 1 or section.count('<h3>How it works</h3>') != 1 or section.count('<h3>Details that are easy to miss</h3>') != 1:
+        problems.append(f'{name}: the section does not have the three usual parts')
+    if '<thead><tr><th>Good</th><th>Limit</th></tr></thead>' not in section:
+        problems.append(f'{name}: no table of good points and limits')
+    others = [other['name'] for other in data['papers'] + editing if other['id'] != paper['id']] + ['Text2CAD', 'DeepCAD', 'CAD-Llama']
+    for part in re.findall(r'<(?:p|li|td|th|figcaption)\b[^>]*>(.*?)</(?:p|li|td|th|figcaption)>', re.sub(r'<(pre|code)\b.*?</\1>', '', section, flags=re.S), re.S):
+        for other in others:
+            if re.search(rf'(?<![A-Za-z0-9-]){re.escape(other)}(?![A-Za-z0-9])', re.sub(r'<[^>]+>', ' ', part)) and f'>{other}</a>' not in part:
+                problems.append(f'{name}: {other} is mentioned without a link')
+if spots != sorted(spots):
+    problems.append('Part 4: paper sections are not in the order of cad_papers.json')
+order = [g['id'] for g in groups]
+if [p['group'] for p in editing] != sorted((p['group'] for p in editing), key=order.index):
+    problems.append('Part 4: papers are not grouped in the order of editing_groups')
+for g in groups:
+    stamps = [p['arxiv'] for p in editing if p['group'] == g['id']]
+    if stamps != sorted(stamps):
+        problems.append(f'Part 4: the papers of "{g["title"]}" are not in the order they appeared')
+    if f'<section id="{g["id"]}"' not in EDITING_PAGE:
+        problems.append(f'Part 4 has no opening for the group "{g["title"]}"')
+drawn = manifest['parameters']['editing-map.svg']
+if drawn['groups'] != {g['id']: [p['name'] for p in editing if p['group'] == g['id']] for g in groups}:
+    problems.append('the Part 4 map does not show the papers of cad_papers.json')
+at_a_glance = re.search(r'<thead><tr><th>Paper</th><th>First posted</th><th>Works on</th>.*?</table>', EDITING_PAGE, re.S)
+if not at_a_glance or [unescape(re.sub(r'<[^>]+>', '', n)) for n in re.findall(r'<tr><th>(.*?)</th>', at_a_glance.group(0))][1:] != [p['name'] for p in editing]:
+    problems.append('Part 4: the table under the map does not list the nine papers in order')
+count_word = {9: 'Nine'}[len(editing)]
+need(f'{count_word} papers about changing a part that already exists', 'Part 4 lead')
+
+manifest_titles = {f['file']: f['title'] for f in manifest['figures']}
+# ---------------- worked pictures of Part 4 and the reference page: numbers in the text are the numbers in the generated data
+WORDS_PAGE = sources['cad-papers-words.html']
+drawn = manifest['parameters']
+slide = drawn['sliders.svg']
+touch = f"{slide['limits']['touch']:.2f}"
+for words, what in ((f"would open from {slide['low']:.1f} to {slide['high']:.1f}", 'the range of the example slider'), (f'= {touch} the holes touch', 'where the example holes touch'),
+                    (f"Stopped at {drawn['slider-demo.html']['stop']:.1f}", 'the stop of the slider that can be dragged'), (f"would touch each other", 'the note of the slider that can be dragged')):
+    need(words, what, EDITING_PAGE)
+if abs(slide['stop'] - slide['limits']['touch']) > 1e-9 or not slide['low'] < slide['today'] < slide['stop'] < slide['high']:
+    problems.append('the example slider: the smallest limit should be where the holes touch, inside the range')
+tokens = drawn['brep-tokens.svg']
+need(f"{tokens['grid_points_on_top_face']} lie on the face, and {100 - tokens['grid_points_on_top_face']} fall in the hole", 'grid points on the top face', EDITING_PAGE)
+need(f"has {len(tokens['faces'])} faces, so it becomes {len(tokens['faces'])} tokens", 'faces and tokens of the plate', EDITING_PAGE)
+if len(tokens['faces']) != examples['plate_brep']['counts']['faces']:
+    problems.append('brep-tokens.svg: the number of faces is not the number the kernel counted')
+for name, _, builds, overlap, distance in drawn['llm4cad-experiments.svg']['levels']:
+    need(f'<tr><th>{name}</th><td>{builds}%</td><td>{overlap}</td><td>{distance}</td></tr>', f'LLM4CAD-Editor {name} row', EDITING_PAGE)
+brep = drawn['general-brep.svg']
+if [brep['faces'], brep['edges'], brep['corners']] != [examples['plate_brep']['counts'][k] for k in ('faces', 'edges', 'corners')]:
+    problems.append('general-brep.svg: counts differ from the kernel')
+rib = drawn['dip-rib.svg']
+if rib['gap'] != rib['base_before'] - rib['base_after']:
+    problems.append('dip-rib.svg: the gap is not the change of the base height')
+pin = drawn['relicad-pin.svg']
+if not pin['breaks_out'] or pin['moved_up'] != 10:
+    problems.append('relicad-pin.svg: the pin should move by 10 and break out of the round end when nothing follows it')
+script_lines = [line.split('#')[0].rstrip() for line in (ROOT / 'scripts/cad_script_example.py').read_text().split('part = (')[1].split('\n)')[0].splitlines() if line.split('#')[0].strip()]
+page_code = unescape(re.search(r'<pre class="urdf-code"><code>import cadquery as cq(.*?)</code></pre>', EDITING_PAGE, re.S).group(1))
+page_lines = [line.split('#')[0].rstrip() for line in page_code.split('part = (')[1].split('\n)')[0].splitlines() if line.split('#')[0].strip()]
+if script_lines != page_lines:
+    problems.append('the CAD script printed in the LLM4CAD-Editor section is not scripts/cad_script_example.py')
+table, plate_size = drawn['recipe-table.svg'], examples['plate']['dimensions']
+if table['plate'] != [plate_size['length'], plate_size['width'], plate_size['thickness']] or table['hole_across'] != 2 * plate_size['hole_radius']:
+    problems.append('recipe-table.svg is not drawn with the sizes of the plate that the kernel built')
+for wanted, what in ((f'In "{table["circle"]}"', 'the numbers of the Circle row'), (f'The plate is {table["plate"][0]:g} by {table["plate"][1]:g}', 'the size of the plate in the table'),
+                     (f'So the hole is {table["hole_across"]:g} across', 'the width of the hole'), (f'pushed up: {table["plate"][2]:g}.', 'the depth of the extrude row')):
+    need(wanted, what, EDITING_PAGE)
+if drawn['equal-rule.svg']['today'] != 5.0 or not drawn['equal-rule.svg']['dragged'] > drawn['equal-rule.svg']['today']:
+    problems.append('equal-rule.svg: the two holes must start equal and one must be dragged wider')
+need('id="dip-who-decides"', 'the table of who decides what in the rule step of DIP-CAD', EDITING_PAGE)
+need('id="why-not-a-click"', 'the paragraph on letting a person click a link', EDITING_PAGE)
+need('id="why-not-a-rule"', 'the paragraph on why a fixed rule cannot link equal values', EDITING_PAGE)
+rocker = drawn['rocker-example.svg']
+for name in ('hub', 'fork_boss', 'bore', 'counterbore', 'boss', 'fork_hole', 'small_hole', 'pattern_circle'):
+    need(f'diameter {rocker[name]:g}', f'the {name} diameter of the drawn rocker, in the list of what the kernel finds', EDITING_PAGE)
+need(f"a distance of {rocker['axis_distance']:g} between two axes", 'the axis distance of the drawn rocker', EDITING_PAGE)
+need('The body, the heights, and the place of each feature are made up', 'the sentence that says the drawn rocker is not the paper\'s part', EDITING_PAGE)
+in_out = drawn['static-in-out.svg']
+if not in_out['today'] < in_out['wider'] < in_out['stop'] or in_out['today'] != drawn['slider-demo.html'].get('today', in_out['today']):
+    problems.append('static-in-out.svg: the second slider setting is not inside the range of the slider')
+need(f"With the hole radius moved from {in_out['today']:.1f} to {in_out['wider']:.1f}", 'the two slider settings of the in-and-out picture', EDITING_PAGE)
+need('The output is not a STEP file.', 'the sentence that says what the output of the Static paper is', EDITING_PAGE)
+game = drawn['writing-task.svg']
+if game['face_tokens'] != examples['plate']['faces']:
+    problems.append('writing-task.svg: the number of face tokens is not the number of faces of the plate')
+for wanted, what in ((f"<code>{game['line']}</code>", 'the line of code at which the writing task is shown'), (f"{game['line']}{game['answer']})", 'the same line in the code box of BrepCoder'),
+                     (f"the right next piece is known: <code>{game['answer']}</code>", 'the right next piece in the writing task'), (f"it becomes {game['face_tokens']} tokens", 'the number of face tokens')):
+    need(wanted, what, EDITING_PAGE)
+steps, kernel_script = drawn['script-steps.svg'], examples['script_example']
+if steps['lines'] != [line.strip() for line in script_lines] or [line['code'] for line in kernel_script['lines']] != steps['lines']:
+    problems.append('script-steps.svg: the lines drawn are not the lines of scripts/cad_script_example.py; run export_cad_papers_examples.py and draw_cad_papers.py again')
+if [steps['radius'], steps['height'], steps['faces_after_revolve'], steps['faces_after_fillet'], steps['fillet']] != [kernel_script['revolve']['radius'], kernel_script['revolve']['height'], kernel_script['revolve']['faces'], kernel_script['fillet']['faces'], kernel_script['fillet']['radius']]:
+    problems.append('script-steps.svg: sizes or face counts differ from what the kernel computed')
+if not (kernel_script['outline']['closed'] and kernel_script['outline']['kernel_corners_match'] and kernel_script['revolve']['is_valid'] and kernel_script['fillet']['is_valid']) or kernel_script['fillet']['new_faces'] != {'TORUS': 1}:
+    problems.append('the example script does not build what the page says: a closed outline, a valid cylinder, and one new curved face after the fillet')
+if drawn['named-faces.svg'] != {k: steps[k] for k in ('radius', 'height', 'fillet')}:
+    problems.append('named-faces.svg is not drawn with the sizes of the example script')
+for wanted, what in ((f"a valid solid with {steps['faces_after_fillet']} faces", 'the face count of the finished example part'), (f"with radius {steps['fillet']:g}", 'the fillet radius of the example script'),
+                     (f'"The edge at height {steps["height"]:g}."', 'the height of the example part in the table of ways to point'), ('"Script" means recipe.', 'the sentence that says a script is a recipe')):
+    need(wanted, what, EDITING_PAGE)
+for section_id in ('general-shapes', 'recipe-general', 'recipe-layers', 'brep-general', 'valid-two-ways', 'forms-in-detail', 'cad-kernel', 'recipe-shape', 'brep-shape', 'step-file', 'input-forms',
+                   'picture-dictionary', 'rules-words', 'moves-words', 'words', 'word-slider', 'word-script', 'gap-links', 'which-is-the-kernel', 'fusion-360', 'open-problems', 'kernel-enough'):
+    if f'id="{section_id}"' not in WORDS_PAGE:
+        problems.append(f'the reference page has no anchor "{section_id}"')
+for word in [name for group in drawn['rules-dictionary.svg']['words'].values() for name in group] + drawn['more-moves.svg']['words']:
+    if word not in manifest_titles.get('rules-dictionary.svg', '') + manifest_titles.get('more-moves.svg', ''):
+        problems.append(f'picture dictionary: "{word}" is not described in the picture text')
+for page, text_ in sources.items():
+    if '<!--CHG' in text_ or '<!--/CHG' in text_:
+        problems.append(f'{page}: a change mark was left in the page')
+if 'id="try-a-slider"' not in EDITING_PAGE or 'type="range"' not in EDITING_PAGE or EDITING_PAGE.count('data-o="1" ') != drawn['slider-demo.html']['holes'] + 1:
+    problems.append('Part 4: the slider that can be dragged is missing')
+
 # every paper is cited in its own section and in the summary table, and every arXiv link to a work
 # that is in the reference file is cited on the page that links to it
 bib = (ROOT / 'book/references.bib').read_text()
@@ -279,4 +427,4 @@ for name, html in sources.items():
 
 if problems:
     sys.exit('cad-papers page check failed:\n- ' + '\n- '.join(problems))
-print(f'cad-papers page: {len(data["papers"])} papers, {len(manifest["figures"])} figures, and all quoted values match the generated data')
+print(f'cad-papers page: {len(data["papers"])} papers and {len(data["editing_papers"])} editing papers, {len(manifest["figures"])} figures, and all quoted values match the generated data')

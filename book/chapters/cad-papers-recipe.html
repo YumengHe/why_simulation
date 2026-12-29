@@ -9,13 +9,13 @@
 
 <section id="recipe-overview" data-title="What to watch for">
   <h2>What to watch for</h2>
-  <p>Six papers, in the order they appeared. All of them output a recipe: a list of steps for CAD software to run (see <a href="cad-papers.html#recipe-shape">the general shape of a recipe</a>). That is still true when a paper says "CAD program" or "CadQuery code". Code is one way to write a recipe down. Watch two things as you read: <strong>how the model learns</strong>, by copying or by trying, and <strong>which moves it knows</strong>. The papers also differ in <strong>how the recipe is written down</strong>. A table at the end of this section puts the six side by side. The two parts before it explain the words that the table uses.</p>
+  <p>Six papers, in the order they appeared. All of them output a recipe: a list of steps for CAD software to run (see <a href="cad-papers-words.html#recipe-shape">the general shape of a recipe</a>). That is still true when a paper says "CAD program" or "CadQuery code". Code is one way to write a recipe down. Watch two things as you read: <strong>how the model learns</strong>, by copying or by trying, and <strong>which moves it knows</strong>. The papers also differ in <strong>how the recipe is written down</strong>. A table at the end of this section puts the six side by side. The two parts before it explain the words that the table uses.</p>
 
   <h3 id="move-names">The moves, by name</h3>
   <p>A move is one kind of step in a recipe. Seven names come up again and again in these papers.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/moves-named.svg" title="Open this figure by itself"><img src="assets/cad-papers/moves-named.svg" alt="Seven moves by name, each with a small solid built with it: extrude, revolve, fillet, chamfer, shell, loft, and sweep. A tag under each move says which of the six recipe papers know it" width="600" height="410"></a>
-    <figcaption>Seven moves, each with a small solid built with it in a <a href="cad-papers.html#cad-kernel">CAD kernel</a>. The call under each name is copied from the line that built the solid.</figcaption>
+    <figcaption>Seven moves, each with a small solid built with it in a <a href="cad-papers-words.html#cad-kernel">CAD kernel</a>. The call under each name is copied from the line that built the solid.</figcaption>
   </figure>
   <p>Each small solid was built with the move named under it. "Sketch and extrude only" means that a model knows just the first move. <a href="#futurecad">FutureCAD</a> knows six: sketch, extrude, and the next four in the picture. <a href="#cadena">CADENA</a> knows ten: the seven in the picture, plus hole, a straight cut, and gear.</p>
 
@@ -61,7 +61,7 @@
   <h2 class="paper-title"><span class="paper-name">FlexCAD</span> <span class="paper-tagline">Point at any part, and the model redraws just that part</span></h2>
   <dl class="paper-facts">
     <div><dt>Input</dt><dd>A recipe + &quot;this part here&quot;.</dd></div>
-    <div><dt>Output</dt><dd>The recipe with that part redrawn, as dense text. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
+    <div><dt>Output</dt><dd>The recipe with that part redrawn, as dense text. <a href="cad-papers-words.html#recipe-shape">What a recipe looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Edit: change a part that already exists.</dd></div>
     <div><dt>First posted</dt><dd>Nov 2024 · ICLR 2025 · <a href="https://arxiv.org/abs/2411.05823">arXiv:2411.05823</a>{{cite:zhang2025flexcadunifiedversatilecontrollable}}</dd></div>
     <div><dt>Our test</dt><dd><a href="cad-task-results-recipe.html#flexcad">226 of 300 tries (75%) gave a usable solid</a>.</dd></div>
@@ -142,7 +142,7 @@ blank the pull:    rectangle 60 × 40 | circle r = 8 | [extrusion mask]
   <h2 class="paper-title"><span class="paper-name">CADFusion</span> <span class="paper-tagline">Let the model look at what it drew</span></h2>
   <dl class="paper-facts">
     <div><dt>Input</dt><dd>Text.</dd></div>
-    <div><dt>Output</dt><dd>A recipe that uses sketch and extrude only, as dense text. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
+    <div><dt>Output</dt><dd>A recipe that uses sketch and extrude only, as dense text. <a href="cad-papers-words.html#recipe-shape">What a recipe looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Generate: make a new part.</dd></div>
     <div><dt>First posted</dt><dd>Jan 2025 · ICML 2025 · <a href="https://arxiv.org/abs/2501.19054">arXiv:2501.19054</a>{{cite:wang2025texttocadgenerationinfusingvisual}}</dd></div>
     <div><dt>Our test</dt><dd><a href="cad-task-results-recipe.html#cadfusion">427 of 500 tries (85%) gave a usable solid</a>.</dd></div>
@@ -224,7 +224,7 @@ blank the pull:    rectangle 60 × 40 | circle r = 8 | [extrusion mask]
   <h2 class="paper-title"><span class="paper-name">CAD-Editor</span> <span class="paper-tagline">Change a CAD part by telling it what to change</span></h2>
   <dl class="paper-facts">
     <div><dt>Input</dt><dd>A recipe + a sentence.</dd></div>
-    <div><dt>Output</dt><dd>The edited recipe, as dense text. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
+    <div><dt>Output</dt><dd>The edited recipe, as dense text. <a href="cad-papers-words.html#recipe-shape">What a recipe looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Edit: change a part that already exists.</dd></div>
     <div><dt>First posted</dt><dd>Feb 2025 · ICML 2025 · <a href="https://arxiv.org/abs/2502.03997">arXiv:2502.03997</a>{{cite:yuan2025cadeditorlocatetheninfillframeworkautomated}}</dd></div>
     <div><dt>Our test</dt><dd><a href="cad-task-results-recipe.html#cad-editor">94 of 100 tries (94%) gave a usable solid</a>.</dd></div>
@@ -300,7 +300,7 @@ cut,31,42,31,31,31,1,0,0,0,1,0,0,0,1,16,31,31 &lt;extrude_end&gt;</code></pre>
   <h2 class="paper-title"><span class="paper-name">cadrille</span> <span class="paper-tagline">Turn a scan, photos, or text into CAD code, and learn by trying</span></h2>
   <dl class="paper-facts">
     <div><dt>Input</dt><dd>Points, photos, or text.</dd></div>
-    <div><dt>Output</dt><dd>A recipe, written as CadQuery Python code. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
+    <div><dt>Output</dt><dd>A recipe, written as CadQuery Python code. <a href="cad-papers-words.html#recipe-shape">What a recipe looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Convert: rebuild a part that exists in another form.</dd></div>
     <div><dt>First posted</dt><dd>May 2025 · ICLR 2026 · <a href="https://arxiv.org/abs/2505.22914">arXiv:2505.22914</a>{{cite:kolodiazhnyi2026cadrillemultimodalcadreconstruction}}</dd></div>
     <div><dt>Our test</dt><dd><a href="cad-task-results-recipe.html#cadrille">488 of 500 tries (98%) gave a usable solid</a>.</dd></div>
@@ -368,7 +368,7 @@ r = r.faces("&gt;Z").workplane().circle(8).cutThruAll()</code></pre>
       <tr><td>The reinforcement stage needs only shapes, not recipes.</td><td>Real scans are still far from solved: about 68% overlap.</td></tr>
       <tr><td>Code almost never crashes after the reinforcement stage.</td><td>Still sketch-and-extrude only. A part with rounded edges or free curves cannot be written.</td></tr>
       <tr><td>The output is readable, editable Python.</td><td>High overlap does not mean the recipe a human would write. A hole might be built as a strange stack of shapes that only happens to match.</td></tr>
-      <tr><td></td><td>The reinforcement stage is expensive: every training step runs many recipes in a <a href="cad-papers.html#cad-kernel">CAD kernel</a>.</td></tr>
+      <tr><td></td><td>The reinforcement stage is expensive: every training step runs many recipes in a <a href="cad-papers-words.html#cad-kernel">CAD kernel</a>.</td></tr>
     </tbody>
   </table></div>
   <p>The fourth limit matters for editing. The reward only checks the final shape. It never asks whether the recipe is clean and sensible to edit. <a href="cad-papers-moving.html#chapter-start">Part 3</a> comes back to this.</p>
@@ -378,7 +378,7 @@ r = r.faces("&gt;Z").workplane().circle(8).cutThruAll()</code></pre>
   <h2 class="paper-title"><span class="paper-name">FutureCAD</span> <span class="paper-tagline">A recipe that can say &quot;round those edges&quot;</span></h2>
   <dl class="paper-facts">
     <div><dt>Input</dt><dd>Text.</dd></div>
-    <div><dt>Output</dt><dd>A recipe, written as CadQuery code with six kinds of move. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
+    <div><dt>Output</dt><dd>A recipe, written as CadQuery code with six kinds of move. <a href="cad-papers-words.html#recipe-shape">What a recipe looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Generate: make a new part.</dd></div>
     <div><dt>First posted</dt><dd>Mar 2026 · ICML 2026 · <a href="https://arxiv.org/abs/2603.11831">arXiv:2603.11831</a>{{cite:li2026highfidelitycadgenerationllmdriven}}</dd></div>
     <div><dt>Our test</dt><dd><a href="cad-task-results-recipe.html#futurecad">190 of 200 tries (95%) gave a usable solid</a>.</dd></div>
@@ -428,7 +428,7 @@ r = r.filletQ(cq.Query("All circular holes on the surface."), radius=3)</code></
   <p><strong>From "holes" to edges.</strong> A fillet rounds edges, yet the sentence talks about holes. That is how people point: at features, not at edges. A designer says "round off the holes". What really gets rounded is the <strong>rim</strong> of each hole: the circle-shaped edge where the wall of the hole meets a flat face. This plate has one hole, and the hole has two rims, one on the top face and one on the bottom face. So here the sentence means two edges out of the 14 that the plate has. Getting from the word "holes" to exactly these edges is BRepGround's whole job.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/pointer-rims.svg" title="Open this figure by itself"><img src="assets/cad-papers/pointer-rims.svg" alt="How a sentence about holes becomes edges. Three pictures of the plate: before the fillet, with the two rims of the hole marked, and after the rims are rounded. Below, the plate cut through the middle before and after" width="600" height="420"></a>
-    <figcaption>From a sentence about holes to two edges. The solids were built in a <a href="cad-papers.html#cad-kernel">CAD kernel</a>, and the drawing script picked the two rims, which is the job the paper gives to BRepGround.</figcaption>
+    <figcaption>From a sentence about holes to two edges. The solids were built in a <a href="cad-papers-words.html#cad-kernel">CAD kernel</a>, and the drawing script picked the two rims, which is the job the paper gives to BRepGround.</figcaption>
   </figure>
   <p><strong>Running the recipe.</strong></p>
   <ol>
@@ -481,7 +481,7 @@ r = r.filletQ(cq.Query("All circular holes on the surface."), radius=3)</code></
   <h2 class="paper-title"><span class="paper-name">CADENA</span> <span class="paper-tagline">Rebuild a part one move at a time, looking after every move</span></h2>
   <dl class="paper-facts">
     <div><dt>Input</dt><dd>A mesh of the part.</dd></div>
-    <div><dt>Output</dt><dd>A recipe, written as CadQuery code with ten kinds of move. <a href="cad-papers.html#recipe-shape">What a recipe looks like</a>.</dd></div>
+    <div><dt>Output</dt><dd>A recipe, written as CadQuery code with ten kinds of move. <a href="cad-papers-words.html#recipe-shape">What a recipe looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Convert: rebuild a part that exists in another form.</dd></div>
     <div><dt>First posted</dt><dd>Aug 2026 · <a href="https://arxiv.org/abs/2608.00799">arXiv:2608.00799</a>{{cite:kabisov2026cadenastepwisecadreverse}}</dd></div>
     <div><dt>Our test</dt><dd><a href="cad-task-results-recipe.html#cadena">190 of 200 tries (95%) gave a usable solid</a>.</dd></div>

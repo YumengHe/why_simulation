@@ -189,6 +189,66 @@
       "height": 277
     },
     {
+      "file": "editing-map.svg",
+      "title": "Nine papers about editing a CAD part, in three groups, each with what you give it and what comes back. Change a recipe by text: PR-CAD (recipe + sentence to new recipe), LLM4CAD-Editor (script + sentence to edited script), CAD-Refiner (text, picture, or recipe + sentence to recipe). Start from a finished solid: BrepCoder (B-rep to recipe as code), From Static Models to Editable CAD (finished solid to sliders). Write the links, and test them: Aligning Constraint Generation (sketch shapes to sketch rules), HistCAD (recipe + rules to edit score), ReliCAD (text, or model + sentence to recipe with rules), DIP-CAD (one picture to recipe with rules).",
+      "width": 600,
+      "height": 707
+    },
+    {
+      "file": "pipeline-pr-cad.svg",
+      "title": "PR-CAD pipeline. Two rows. Training: DeepCAD recipes have a move or a loop removed to make add and delete pairs, then the model copies answers and 1,000 reasoning chains, then it is trained by trying and scoring with a shape reward. In use: the current recipe and a sentence go to PR-CAD, which writes a whole new recipe, the CAD kernel builds it, the user looks, and the next sentence starts the next turn.",
+      "width": 600,
+      "height": 317
+    },
+    {
+      "file": "pipeline-llm4cad-editor.svg",
+      "title": "LLM4CAD-Editor pipeline. Two rows. Making training data: 107,994 scripts have a number changed or a line deleted by rules, giving 13,262 before and after pairs, and a vision-language model writes the request at three levels, giving 35,139 requests. Editing: a script and a request go to a fine-tuned Qwen3 32B, which writes the edited script.",
+      "width": 600,
+      "height": 280
+    },
+    {
+      "file": "pipeline-cad-refiner.svg",
+      "title": "CAD-Refiner pipeline. Two rows. Reading the request: text, a picture, or an old recipe with a request goes to CAD Insighter, a prompted vision-language model, which writes a tree of the part, and encoders turn the tree, the text, the request, and the old recipe into vectors. Writing the recipe: a four-layer decoder writes the recipe, and during training the CAD Checker builds it in a kernel and makes the loss heavier when it finds a fault.",
+      "width": 600,
+      "height": 324
+    },
+    {
+      "file": "pipeline-brepcoder.svg",
+      "title": "BrepCoder pipeline. Two rows. Phase 1: a B-rep, as faces and which faces touch, goes through UV-Net and a graph network to give one token per face, and this encoder is trained by matching each B-rep with its own code and by writing that code. Phase 2: the frozen encoder, a three-layer projector, and Qwen2.5 1.5B turn the face tokens and a task prompt into Python-like CAD code.",
+      "width": 600,
+      "height": 289
+    },
+    {
+      "file": "pipeline-static-to-editable.svg",
+      "title": "From Static Models to Editable CAD pipeline. Two rows. Read the solid: a STEP solid is read by the CAD kernel, which lists holes, patterns, symmetry, and distances, and a prompted LLM labels each dimension OPENED, FIXED, or MIRROR. Build and test: fixed, hand-written steps write the definition with sliders and limits taken from the kernel, the result is rebuilt and tested, fixes come from a closed list, and the output is a Grasshopper definition.",
+      "width": 600,
+      "height": 326
+    },
+    {
+      "file": "pipeline-constraint-alignment.svg",
+      "title": "Aligning Constraint Generation pipeline. Two rows. The model: the shapes of a sketch are given to Vitruvion, a transformer with pointers, which writes rules and dimensions as types and pointers with no numbers. Alignment training: the model writes 8 answers per sketch, the Fusion sketch solver judges each one, and a reward built from the verdict pushes good answers up.",
+      "width": 600,
+      "height": 287
+    },
+    {
+      "file": "pipeline-histcad.svg",
+      "title": "HistCAD pipeline. Two rows. The dataset: 180,495 histories from DeepCAD, the Fusion 360 Gallery, and industry, where each sketch keeps its rules, 3,476,914 constraints of 19 types. The test: a history with one set of rules has one dimension changed, the solver rebuilds it, three checks are made, target, valid, and kept, and the score is the share of edits that pass all three.",
+      "width": 600,
+      "height": 280
+    },
+    {
+      "file": "pipeline-relicad.svg",
+      "title": "ReliCAD pipeline. Two rows. Understand: a sentence, or a model with an edit request, becomes an intent list of features, sizes, and rules, then a modeling plan with an order and dependencies. Build, check, repair: the plan becomes API calls, Fusion 360 runs them, three checks are made, and a failure sends the work back to repair the list, the plan, or the calls, up to three times.",
+      "width": 600,
+      "height": 298
+    },
+    {
+      "file": "pipeline-dip-cad.svg",
+      "title": "DIP-CAD pipeline. Two rows, repeated for each step of the build. Plan one step: the target picture and the model so far, with its edges labeled, go to a prompted vision-language model that picks the next command and then draws the sketch. Constrain, run, judge: rules are added in a fixed order, FreeCAD runs the step, the model judges a preview, and an accepted step is added to the FreeCAD file.",
+      "width": 600,
+      "height": 303
+    },
+    {
       "file": "brepgen-tree.svg",
       "title": "Left: two faces share one edge. Right: BrepGen stores that edge as two copies, one under each face, and merges them afterwards",
       "width": 600,
@@ -259,6 +319,192 @@
       "title": "A plate with two holes built from a linked recipe and from a typed recipe. Today both give the same solid. After hole 1 is changed, only the linked recipe keeps the holes equal",
       "width": 600,
       "height": 382
+    },
+    {
+      "file": "sliders.svg",
+      "title": "A flange with eight holes, seen from above, at three positions of one slider: hole radius 3.0, 5.0, and 6.12. The slider runs from 3.0 to 7.0, and a red stop at 6.12 marks where the holes would touch each other.",
+      "width": 600,
+      "height": 423
+    },
+    {
+      "file": "static-in-out.svg",
+      "title": "What goes in and what comes out. In: a STEP file, one finished solid with no sliders and no recipe. Out: a Grasshopper definition, drawn as a slider named radius that is wired to the boxes circle, cut holes, and part. Run it: with the radius at 5.0 the definition gives the input part again, and with the radius at 6.0 it gives a new variant with wider holes. Each of these solids can be saved as a STEP file.",
+      "width": 600,
+      "height": 292
+    },
+    {
+      "file": "rocker-example.svg",
+      "title": "A rocker drawn for these notes from the list of round features that the paper gives for its rocker. It is a flat lever. At one end sit two bosses of diameter 50, one on top and one below, with a hole of diameter 19 through them that is widened to diameter 24 at both ends, and 4 holes of diameter 6.5 on a circle of diameter 60.2 around it. In the middle sits a large boss of diameter 60 with two blind holes of diameter 6.5. The other end is a fork with two arms, a boss of diameter 40 on each arm, and a hole of diameter 15 through each. The two axes are 180 apart. The body, the heights, and the positions are made up, so the real rocker looks different.",
+      "width": 600,
+      "height": 808
+    },
+    {
+      "file": "equal-rule.svg",
+      "title": "Why \"equal today, so link them\" cannot be a fixed rule. The solid today is a plate with two holes, both of radius 5, and the rule links them. Case A: the two holes are bolt holes of one pattern. The radius is dragged to 7, the rule gives 7 and 7, and that is right, because both must match. Case B: one is a bolt hole and the other is a cable hole. The bolt hole is dragged to 7, the rule again gives 7 and 7, and that is wrong: 7 and 5 were wanted. Today both cases are the same solid, so a fixed rule must answer the same for both.",
+      "width": 600,
+      "height": 350
+    },
+    {
+      "file": "three-pictures.svg",
+      "title": "The same flange drawn three ways: a shaded picture, a picture with the front half cut away so that the holes show their depth, and a flat outline seen from above.",
+      "width": 600,
+      "height": 236
+    },
+    {
+      "file": "static-walkthrough.svg",
+      "title": "From Static Models to Editable CAD on a plate with two holes, in five steps. The solid has no recipe. The CAD kernel measures the plate and the two holes. The language model labels each dimension: hole 1 radius OPENED, hole 2 radius MIRROR of hole 1, plate length OPENED, width and thickness FIXED. Rules write a definition in which one slider for the hole radius is wired to both circles and one slider sets the plate length. The definition is then run at hole radius 3, 5, and 7, and each result must build.",
+      "width": 600,
+      "height": 1019
+    },
+    {
+      "file": "pr-cad-turns.svg",
+      "title": "Three turns with PR-CAD on one part. Turn 1 makes a plate 60 by 40 by 10. Turn 2 adds a round hole of radius 8 through the middle. Turn 3 makes the hole radius 3 smaller, so it becomes 5.",
+      "width": 600,
+      "height": 320
+    },
+    {
+      "file": "script-steps.svg",
+      "title": "The script, one picture per line. cq.Workplane(\"XZ\"): A drawing needs a flat sheet to lie on. \"XZ\" is the upright sheet that holds the X axis and the Z axis. Nothing is drawn yet. .polyline([(0, 0), (20, 0), (20, 50), (0, 50)]).close(): polyline joins the 4 points with 3 lines (blue). close() adds the last line, back to the start (gold dashes). The outline is a rectangle, 20 wide and 50 high. .revolve(360, (0, 0, 0), (0, 1, 0)): Spin the outline one full turn (360) around an axis. The two points give the axis: the left side of the outline. Result: a cylinder with 3 faces. .faces(\">Z\").edges(): Nothing is built here. faces(\">Z\") picks the face that lies highest: the flat top (gold). edges() takes its border: 1 circle (red). The next move works on it. .fillet(5): A fillet rounds off a sharp edge. The corner between the top and the side wall becomes a curved strip of radius 5 (red). The part now has 4 faces.",
+      "width": 600,
+      "height": 840
+    },
+    {
+      "file": "named-faces.svg",
+      "title": "A cylinder made by one revolve step. The flat sketch is spun around an axis. The flat top face it leaves is named revolve_1.top_cap(). The edge to fillet is the rim of that top cap. Then the fillet runs. Before, seen from the side, the rim is a sharp corner. After, a quarter circle of radius 5 takes the place of the corner. In 3D the rounded strip is a new, curved face.",
+      "width": 600,
+      "height": 508
+    },
+    {
+      "file": "name-vs-coordinate.svg",
+      "title": "A cylinder seen from the side, before and after its height changes from 50 to 30. A reference by coordinates, the face at height 50, points at empty space after the edit. A reference by name, the top cap of revolve 1, still points at the top face.",
+      "width": 600,
+      "height": 406
+    },
+    {
+      "file": "llm4cad-experiments.svg",
+      "title": "How LLM4CAD-Editor is tested. A request and an old script go to the tuned model, which writes a new script. The script is run in a CAD kernel. If it builds, the solid is compared with a reference solid. Parameter requests: 96.3% build, overlap 0.935, edit distance 0.176. Operation requests: 93.3% build, overlap 0.871, edit distance 0.579. Functional requests: 90.9% build, overlap 0.708, edit distance 2.859.",
+      "width": 600,
+      "height": 424
+    },
+    {
+      "file": "cad-refiner-tree.svg",
+      "title": "The tree that CAD Insighter would write for a plate with one hole. CAD model, then sketch-extrude 1, which has a sketch and an extrude. The sketch has face 1. Face 1 has loop 1, the outline, made of four lines, and loop 2, the hole, made of one circle.",
+      "width": 600,
+      "height": 356
+    },
+    {
+      "file": "cad-refiner-inside.svg",
+      "title": "Inside CAD-Refiner. Four separate networks read the tree, the words, the kind of request, and the old recipe: GraphGPS, DistilBERT, one small layer, and a recipe encoder. Their outputs go to one decoder with four layers, which writes the recipe as commands and numbers.",
+      "width": 600,
+      "height": 322
+    },
+    {
+      "file": "recipe-table.svg",
+      "title": "The recipe of a plate with a hole as a table in the DeepCAD format, one command per row: start a loop, four lines, start a loop, one circle, one extrude, and the end. A small drawing shows what the numbers mean. The plate is 60 by 40, measured from the corner (0, 0). In the Circle row, x 30, y 20, r 8, the center of the circle is 30 to the right and 20 up, and the radius is 8. A CAD kernel runs the table and gives the solid.",
+      "width": 600,
+      "height": 454
+    },
+    {
+      "file": "cad-refiner-fails.svg",
+      "title": "Three ways a recipe from CAD-Refiner can fail. A piece lands in the wrong place: a post that should stand on a plate floats above it and to one side. A loop does not close, so there is no face to extrude. A loop crosses itself, so inside and outside are unclear.",
+      "width": 600,
+      "height": 238
+    },
+    {
+      "file": "brep-tokens.svg",
+      "title": "How BrepCoder reads a plate with one hole. Each face becomes a grid of 10 by 10 points. On the top face 92 points lie on the face and 8 fall in the hole. The 7 faces form a graph with 14 links, one for every pair of faces that share an edge. The result is 7 tokens of 256 numbers, one per face.",
+      "width": 600,
+      "height": 390
+    },
+    {
+      "file": "writing-task.svg",
+      "title": "The writing task of BrepCoder as a guessing game, on the plate with a hole. The model always sees the part as 7 face tokens, and the start of the right code. It must guess the next piece. First, an easy piece: after \"loop0 =\" the right piece is Loop(), and the code so far is enough to guess it. Second, a number, early in training: after \"loop1.Circle(center=(30, 20), radius=\" the right piece is 8, but the model gives it a low chance, because the code so far does not say 8. Third, the same number late in training: the model gives 8 a high chance, because the face tokens now carry the size of the hole. The chances are made up for this picture.",
+      "width": 600,
+      "height": 540
+    },
+    {
+      "file": "brepcoder-phase2.svg",
+      "title": "Phase 2 of BrepCoder. A projector with three layers changes each of the 7 face tokens from 256 numbers to 640, then 1,024, then 1,536 numbers, the size of a word inside Qwen2.5. The language model reads the 7 face vectors first and then the task prompt in words, and writes the code one token after another.",
+      "width": 600,
+      "height": 394
+    },
+    {
+      "file": "sketch-layers.svg",
+      "title": "The three layers of one recipe step. Layer 1, shapes: four lines and one circle with their coordinates. Layer 2, rules: the sides are flat or upright, the circle sits in the middle, and the sizes are 60, 40, and radius 8. Layer 3, the move: extrude 10 pulls the drawing into a solid.",
+      "width": 600,
+      "height": 335
+    },
+    {
+      "file": "histcad-edit.svg",
+      "title": "One sketch, a rectangle 60 by 40 with a hole in the middle, edited in two versions. With all true rules, widening it to 78 gives a wider rectangle with the hole still in the middle. With only the rule that ends are joined, one side leans and the hole is no longer in the middle. Both reach the width 78 and both still build, but only the first keeps the other relations.",
+      "width": 600,
+      "height": 470
+    },
+    {
+      "file": "rules-dictionary.svg",
+      "title": "A picture dictionary of sketch words, one small drawing per word. Shapes you draw: line (a straight piece), circle (a full round), arc (a piece of a circle), ellipse (a stretched circle), free curve (a smooth bend); Relations between shapes: horizontal (lies flat), vertical (stands upright), parallel (same direction), perpendicular (at a right angle), equal (same size), tangent (just touches), normal (at 90\u00b0 to a curve), coincident (two points are one), concentric (same center), fixed (cannot move); Sizes (dimensions): distance (how far apart), angle (how far turned), radius (center to rim), diameter (rim to rim).",
+      "width": 600,
+      "height": 528
+    },
+    {
+      "file": "more-moves.svg",
+      "title": "Eight more words for moves, each with a small solid. new body: The new piece stays a separate solid. join: The new piece is glued onto the old solid. cut: The new piece is taken out of the old solid. intersect: Only what lies inside both pieces is kept. pocket: A cut that stops inside the solid. groove: A revolve that cuts: a ring is taken out. helical sweep: Drag a sketch along a screw line: a spring. thread: A screw line on a rod or inside a hole.",
+      "width": 600,
+      "height": 460
+    },
+    {
+      "file": "move-names.svg",
+      "title": "Six names that CAD programs use for moves, each with a small solid. pocket: An extrude that cuts and stops inside. groove: A revolve that cuts: a ring is taken out. pad, boss: An extrude that adds. A boss is often round. shaft: A revolve that adds: a round, stepped bar. through hole, blind hole: Round cuts, also called bores. One goes through, one stops. counterbore: A wider, shallow hole on top of a hole, for a bolt head.",
+      "width": 600,
+      "height": 452
+    },
+    {
+      "file": "kernel-layers.svg",
+      "title": "Which one is the kernel? CadQuery, FreeCAD, and a paper's own program are ways to say what to build. None of them is a kernel. All three pass their geometry jobs down to OpenCASCADE, the CAD kernel, which builds faces, cuts, rounds, and checks that the solid is closed. The result is the solid, a B-rep, saved as a STEP file.",
+      "width": 600,
+      "height": 356
+    },
+    {
+      "file": "relicad-pin.svg",
+      "title": "A lever with a pivot pin, before and after the pin is moved up by 10. With rules, the round end keeps the same center as the pin and the two sides stay tangent to it, so the whole end follows. Without rules, only the pin hole moves, and it breaks out of the round end.",
+      "width": 600,
+      "height": 284
+    },
+    {
+      "file": "dip-rib.svg",
+      "title": "A block with a rib, seen from the side, in two versions that look the same today. When the base is made lower, from 20 to 12, the tied rib follows the base. The typed rib stays at height 20 and hangs in the air, with a gap of 8.",
+      "width": 600,
+      "height": 358
+    },
+    {
+      "file": "dip-rule-order.svg",
+      "title": "The sketch of a rib gets its rules in a fixed order. First the rough drawing. Step 1 ties its foot to the top edge of the base, which already exists. Step 2 adds rules inside the sketch: ends meet and the short side is upright. Step 3 types sizes only for what is still loose: height 30 and length 40.",
+      "width": 600,
+      "height": 324
+    },
+    {
+      "file": "dip-walkthrough.svg",
+      "title": "One step of DIP-CAD, on a block that needs a rib. The target picture shows the block with the rib. The model so far is the block alone, with its nine visible edges numbered. In stage 1 the model answers: add by extrude, with a sketch on the front face that refers to edge 1. In stage 2 it draws a triangle on the picture. Rules are added in order: the foot lies along edge 1, then ends meet and the short side is upright, then height 30 and length 40. In stage 3 the preview shows the new rib in green and the model accepts it.",
+      "width": 600,
+      "height": 424
+    },
+    {
+      "file": "pipeline-dip-cad-test.svg",
+      "title": "The edit test of DIP-CAD pipeline. Three rows. The model that DIP-CAD built: every extrude depth in its recipe is multiplied by 1.1 and FreeCAD rebuilds it, which gives the edited model or a failure. The true part: every extrude depth in its recipe is multiplied by 1.1, and this edited true part is stored in the dataset. The score: did the model rebuild, and how much do the two edited solids overlap.",
+      "width": 600,
+      "height": 354
+    },
+    {
+      "file": "general-recipe.svg",
+      "title": "The general shape of a recipe, as a tree. recipe: a list of steps, in order. step: as many as the part needs. sketch: a flat drawing. plane: where it is drawn. shapes: loops of lines, arcs, circles. rules: optional: relations and sizes. move: what happens to the drawing. kind: extrude, revolve, fillet, .... numbers: depth, angle, radius. acts on: a sketch, or faces and edges. Example, a plate with a hole. Step 1: on the ground, a rectangle 60 by 40, extrude 10. Step 2: on the top face, a circle of radius 8, cut through.",
+      "width": 600,
+      "height": 454
+    },
+    {
+      "file": "general-brep.svg",
+      "title": "The general shape of a B-rep, as a tree. solid: one closed skin. face: one smooth piece of the skin. surface: the endless sheet it lies on. loop: a ring of edges where it stops. edge: shared with one neighbor face. curve: the endless line it lies on. corners: its two end points. Example, the plate with a hole: 7 faces, 14 edges, 8 corners. Its top face lies on the plane z = 10 and has two loops, the outline and the rim of the hole.",
+      "width": 600,
+      "height": 395
     }
   ],
   "parameters": {
@@ -595,6 +841,45 @@
     "pipeline-autobrep.svg": {},
     "pipeline-brepgaussian.svg": {},
     "pipeline-hidigen.svg": {},
+    "editing-map.svg": {
+      "groups": {
+        "edit-recipe": [
+          "PR-CAD",
+          "LLM4CAD-Editor",
+          "CAD-Refiner"
+        ],
+        "from-solid": [
+          "BrepCoder",
+          "From Static Models to Editable CAD"
+        ],
+        "keep-links": [
+          "Aligning Constraint Generation",
+          "HistCAD",
+          "ReliCAD",
+          "DIP-CAD"
+        ]
+      },
+      "kinds": {
+        "PR-CAD": "trained",
+        "LLM4CAD-Editor": "trained",
+        "CAD-Refiner": "trained",
+        "BrepCoder": "trained",
+        "From Static Models to Editable CAD": "prompted",
+        "Aligning Constraint Generation": "trained",
+        "HistCAD": "benchmark",
+        "ReliCAD": "prompted",
+        "DIP-CAD": "prompted"
+      }
+    },
+    "pipeline-pr-cad.svg": {},
+    "pipeline-llm4cad-editor.svg": {},
+    "pipeline-cad-refiner.svg": {},
+    "pipeline-brepcoder.svg": {},
+    "pipeline-static-to-editable.svg": {},
+    "pipeline-constraint-alignment.svg": {},
+    "pipeline-histcad.svg": {},
+    "pipeline-relicad.svg": {},
+    "pipeline-dip-cad.svg": {},
     "brepgen-tree.svg": {},
     "cadrille-advantage.svg": {
       "iou": [
@@ -707,6 +992,346 @@
         ]
       },
       "same_solid_before": true
+    },
+    "sliders.svg": {
+      "today": 5.0,
+      "low": 3.0,
+      "high": 7.0,
+      "limits": {
+        "touch": 6.1229349178414365,
+        "bore": 10.0,
+        "rim": 14.0
+      },
+      "stop": 6.1229349178414365
+    },
+    "static-in-out.svg": {
+      "today": 5.0,
+      "wider": 6.0,
+      "stop": 6.12
+    },
+    "rocker-example.svg": {
+      "axis_distance": 180.0,
+      "hub": 60.0,
+      "fork_boss": 40.0,
+      "bore": 19.0,
+      "counterbore": 24.0,
+      "boss": 50.0,
+      "fork_hole": 15.0,
+      "small_hole": 6.5,
+      "pattern_circle": 60.2,
+      "pattern_count": 4
+    },
+    "equal-rule.svg": {
+      "today": 5.0,
+      "dragged": 7.0
+    },
+    "three-pictures.svg": {},
+    "static-walkthrough.svg": {
+      "labels": [
+        [
+          "hole 1 radius",
+          "5",
+          "OPENED",
+          "a bolt hole: a likely thing to change"
+        ],
+        [
+          "hole 2 radius",
+          "5",
+          "MIRROR(hole 1)",
+          "same bolts, so the same size"
+        ],
+        [
+          "plate length",
+          "60",
+          "OPENED",
+          "an overall size"
+        ],
+        [
+          "plate width",
+          "40",
+          "FIXED",
+          "fits its neighbor part"
+        ],
+        [
+          "thickness",
+          "10",
+          "FIXED",
+          "the thickness of the sheet"
+        ]
+      ]
+    },
+    "pr-cad-turns.svg": {},
+    "script-steps.svg": {
+      "lines": [
+        "cq.Workplane(\"XZ\")",
+        ".polyline([(0, 0), (20, 0), (20, 50), (0, 50)]).close()",
+        ".revolve(360, (0, 0, 0), (0, 1, 0))",
+        ".faces(\">Z\").edges()",
+        ".fillet(5)"
+      ],
+      "radius": 20.0,
+      "height": 50.0,
+      "fillet": 5.0,
+      "faces_after_revolve": 3,
+      "faces_after_fillet": 4,
+      "edges_picked": 1,
+      "selector": ">Z"
+    },
+    "named-faces.svg": {
+      "radius": 20.0,
+      "height": 50.0,
+      "fillet": 5.0
+    },
+    "name-vs-coordinate.svg": {},
+    "llm4cad-experiments.svg": {
+      "levels": [
+        [
+          "Parameter",
+          "one number",
+          96.3,
+          0.935,
+          0.176
+        ],
+        [
+          "Operation",
+          "one move",
+          93.3,
+          0.871,
+          0.579
+        ],
+        [
+          "Functional",
+          "what the part should do",
+          90.9,
+          0.708,
+          2.859
+        ]
+      ]
+    },
+    "cad-refiner-tree.svg": {},
+    "cad-refiner-inside.svg": {},
+    "recipe-table.svg": {
+      "rows": [
+        [
+          "SOL",
+          "start a loop",
+          ""
+        ],
+        [
+          "Line",
+          "to",
+          "x 60, y 0"
+        ],
+        [
+          "Line",
+          "to",
+          "x 60, y 40"
+        ],
+        [
+          "Line",
+          "to",
+          "x 0, y 40"
+        ],
+        [
+          "Line",
+          "to",
+          "x 0, y 0"
+        ],
+        [
+          "SOL",
+          "start a loop",
+          ""
+        ],
+        [
+          "Circle",
+          "center, radius",
+          "x 30, y 20, r 8"
+        ],
+        [
+          "Extrude",
+          "plane, depth, kind",
+          "ground, 10, new body"
+        ],
+        [
+          "EOS",
+          "the end",
+          ""
+        ]
+      ],
+      "circle": "x 30, y 20, r 8",
+      "plate": [
+        60.0,
+        40.0,
+        10.0
+      ],
+      "hole_across": 16.0
+    },
+    "cad-refiner-fails.svg": {},
+    "brep-tokens.svg": {
+      "faces": [
+        "Top",
+        "Bottom",
+        "Front",
+        "Right",
+        "Back",
+        "Left",
+        "Hole"
+      ],
+      "links": 14,
+      "grid_points_on_top_face": 92
+    },
+    "writing-task.svg": {
+      "line": "loop1.Circle(center=(30, 20), radius=",
+      "answer": "8",
+      "face_tokens": 7,
+      "easy": [
+        "loop0 =",
+        "Loop()"
+      ],
+      "chances_are_made_up": true
+    },
+    "brepcoder-phase2.svg": {},
+    "sketch-layers.svg": {},
+    "histcad-edit.svg": {
+      "width_before": 60,
+      "width_after": 78.0
+    },
+    "rules-dictionary.svg": {
+      "words": {
+        "Shapes you draw": [
+          "line",
+          "circle",
+          "arc",
+          "ellipse",
+          "free curve"
+        ],
+        "Relations between shapes": [
+          "horizontal",
+          "vertical",
+          "parallel",
+          "perpendicular",
+          "equal",
+          "tangent",
+          "normal",
+          "coincident",
+          "concentric",
+          "fixed"
+        ],
+        "Sizes (dimensions)": [
+          "distance",
+          "angle",
+          "radius",
+          "diameter"
+        ]
+      }
+    },
+    "more-moves.svg": {
+      "words": [
+        "new body",
+        "join",
+        "cut",
+        "intersect",
+        "pocket",
+        "groove",
+        "helical sweep",
+        "thread"
+      ]
+    },
+    "move-names.svg": {
+      "words": [
+        "pocket",
+        "groove",
+        "pad, boss",
+        "shaft",
+        "through hole, blind hole",
+        "counterbore"
+      ]
+    },
+    "kernel-layers.svg": {
+      "kernel": "OpenCASCADE",
+      "not_kernels": [
+        "CadQuery",
+        "FreeCAD"
+      ]
+    },
+    "relicad-pin.svg": {
+      "moved_up": 10.0,
+      "boss_radius": 14.0,
+      "pin_radius": 6.0,
+      "breaks_out": true
+    },
+    "dip-rib.svg": {
+      "base_before": 20,
+      "base_after": 12.0,
+      "gap": 8.0
+    },
+    "dip-rule-order.svg": {},
+    "dip-walkthrough.svg": {},
+    "pipeline-dip-cad-test.svg": {},
+    "general-recipe.svg": {
+      "rows": [
+        [
+          0,
+          "recipe",
+          "a list of steps, in order"
+        ],
+        [
+          1,
+          "step",
+          "as many as the part needs"
+        ],
+        [
+          2,
+          "sketch",
+          "a flat drawing"
+        ],
+        [
+          3,
+          "plane",
+          "where it is drawn"
+        ],
+        [
+          3,
+          "shapes",
+          "loops of lines, arcs, circles"
+        ],
+        [
+          3,
+          "rules",
+          "optional: relations and sizes"
+        ],
+        [
+          2,
+          "move",
+          "what happens to the drawing"
+        ],
+        [
+          3,
+          "kind",
+          "extrude, revolve, fillet, ..."
+        ],
+        [
+          3,
+          "numbers",
+          "depth, angle, radius"
+        ],
+        [
+          3,
+          "acts on",
+          "a sketch, or faces and edges"
+        ]
+      ]
+    },
+    "general-brep.svg": {
+      "faces": 7,
+      "edges": 14,
+      "corners": 8
+    },
+    "slider-demo.html": {
+      "file": "slider-demo.html",
+      "stop": 6.1,
+      "drawn_in_3d": true,
+      "holes": 8
     }
   },
   "triplet_example": [

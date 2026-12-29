@@ -14,6 +14,7 @@ solid, not a part of the shared cabinet:
 - the plate after each step of its recipe;
 - three solids built with sketch and extrude only, and four that need another move,
   plus a chamfered block and a hollow box for the figure that names every move;
+- the short script of the LLM4CAD-Editor section (scripts/cad_script_example.py), run one line at a time;
 - the plate written the way each recipe paper writes it: as dense text on a 64-step grid
   (and read back from that text), as plain code, with a word-pointer (a sentence that
   means the two rims of the hole, which are then rounded), and one move per round.
@@ -441,6 +442,50 @@ def autobrep_order(cube, given=()):
             'tokens_total': tokens['face'] * len(order) + tokens['edge'] * sum(len(o['edges_to']) for o in order)}
 
 
+def script_example():
+    """The script that the LLM4CAD-Editor section prints (scripts/cad_script_example.py), run one line at a time.
+
+    Every entry is what the kernel holds after that line, so the figure of the script shows states that were really computed."""
+    import ast
+    source = (Path(__file__).resolve().parent / 'cad_script_example.py').read_text()
+    lines, note = [], ''
+    for raw in source.split('part = (')[1].split('\n)')[0].splitlines():
+        if raw.strip().startswith('#'):
+            note = raw.strip()[1:].strip()
+        elif raw.strip():
+            lines.append({'code': raw.strip(), 'note': note})
+    chain = [line['code'] for line in lines]
+    calls = {node.func.attr: [ast.literal_eval(arg) for arg in node.args]
+             for node in ast.walk(ast.parse(''.join(chain), mode='eval')) if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)}
+    run = lambda count, more='': eval(''.join(chain[:count]) + more, {'cq': cq})
+    box = lambda shape: r3([getattr(shape.BoundingBox(), k) for k in ('xmin', 'ymin', 'zmin', 'xmax', 'ymax', 'zmax')])
+    plane = run(1).plane
+    to_world = lambda q: r3(plane.toWorldCoords(tuple(q)).toTuple())
+    points = [list(q) for q in calls['polyline'][0]]
+    wire = run(2).ctx.pendingWires[0]
+    wire_corners = sorted(r3(v.toTuple()) for v in wire.Vertices())
+    spun = run(3).val()
+    pick_faces = chain[3][:chain[3].index('.edges()')]
+    top_faces, rim = run(3, pick_faces).vals(), run(4).vals()
+    done = run(5).val()
+    top_after = max((f for f in done.Faces() if f.geomType() == 'PLANE'), key=lambda f: f.Center().z)
+    wall_after = next(f for f in done.Faces() if f.geomType() == 'CYLINDER')
+    before, after = face_types(spun), face_types(done)
+    return {
+        'file': 'scripts/cad_script_example.py', 'lines': lines,
+        'plane': {'name': calls['Workplane'][0], 'origin': r3(plane.origin.toTuple()), 'x_dir': r3(plane.xDir.toTuple()), 'y_dir': r3(plane.yDir.toTuple()), 'normal': r3(plane.zDir.toTuple())},
+        'outline': {'points': points, 'world': [to_world(q) for q in points], 'closed': bool(wire.IsClosed()), 'kernel_corners_match': wire_corners == sorted(to_world(q) for q in points),
+                    'lines_drawn': len(points) - 1, 'lines_after_close': len(wire.Edges())},
+        'revolve': {'angle': calls['revolve'][0], 'axis': [list(calls['revolve'][1]), list(calls['revolve'][2])], 'axis_world': [to_world(calls['revolve'][1][:2]), to_world(calls['revolve'][2][:2])],
+                    'radius': box(spun)[3], 'height': round(box(spun)[5] - box(spun)[2], 3), 'bounding_box': box(spun), **summary(spun)},
+        'pick': {'selector': calls['faces'][0], 'faces_picked': len(top_faces), 'face_kind': top_faces[0].geomType(), 'face_height': round(top_faces[0].Center().z, 3),
+                 'edges_picked': len(rim), 'edge_kind': rim[0].geomType(), 'edge_radius': round(rim[0].radius(), 3), 'edge_height': round(rim[0].Center().z, 3)},
+        'fillet': {'radius': calls['fillet'][0], 'faces_before': len(spun.Faces()), 'new_faces': {k: after[k] - before.get(k, 0) for k in after if after[k] != before.get(k, 0)},
+                   'top_radius_after': round(max(e.radius() for e in top_after.Edges() if e.geomType() == 'CIRCLE'), 3), 'wall_top_after': round(wall_after.BoundingBox().zmax, 3),
+                   'volume_removed_mm3': round(spun.Volume() - done.Volume(), 3), 'bounding_box': box(done), **summary(done)},
+    }
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     scope = {'cq': cq}
@@ -498,6 +543,7 @@ def main():
         'autobrep_order': autobrep_order(cube),
         'autobrep_autocomplete': autobrep_order(cube, given=('Bottom', 'Front')),
         'recipe_formats': recipe_formats(plate),
+        'script_example': script_example(),
     }
     (OUT / 'examples.json').write_text(json.dumps(data, indent=2) + '\n')
     plate_info = {k: data['plate'][k] for k in ('faces', 'face_types', 'real_edges', 'seam_edges', 'points_stored', 'volume_mm3', 'is_valid')}
@@ -522,6 +568,9 @@ def main():
     print('dense text read back:', formats['dense']['read_back_mm'], formats['dense']['read_back_volume_mm3'])
     print('pointer:', {k: formats['pointer'][k] for k in ('edges_in_solid', 'edges_picked', 'picked', 'faces_before', 'faces_after', 'face_types', 'volume_mm3', 'is_valid')})
     print('recipe steps:', [(s['call'], s['solid'] and s['solid']['faces']) for s in data['recipe_steps']])
+    script = data['script_example']
+    print('script example:', script['plane']['name'], script['outline']['points'], 'closed', script['outline']['closed'], '| revolve', script['revolve']['face_types'],
+          '| pick', script['pick'], '| fillet', script['fillet']['face_types'], script['fillet']['is_valid'])
 
 
 if __name__ == '__main__':

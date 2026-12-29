@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference: words and shapes · Why Simulation?</title>
+  <meta name="description" content="A reference page for the CAD papers: the general shape of a recipe and of a B-rep, a picture for every sketch rule and every move, the words and CAD programs that the papers name, and what is still unsolved.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/book.css?v=63cba9c66967">
+  <script src="assets/book.js?v=63cba9c66967" defer></script>
+  <script src="assets/articulation.js?v=63cba9c66967" defer></script>
+  <script src="assets/frames.js?v=63cba9c66967" defer></script>
+
+</head>
+<body data-review-additions="false">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside id="sidebar" class="sidebar" aria-label="Book contents">
+    <a class="book-name" href="overview.html">Why Simulation?</a>
+    <span class="book-version" aria-label="Book version">v0.1.0</span>
+    <nav aria-label="Chapters"><ol class="chapter-list"><li><a class="chapter-link" href="overview.html#chapter-start">Overview</a></li><li><a class="chapter-link draft-addition" href="llm-vlm-vla.html#chapter-start"><span class="nav-number">1.</span>LLM, VLM and VLA</a></li><li class="chapter-group"><a class="chapter-group-title" href="3d-generation.html#chapter-start"><span class="nav-number">2.</span>3D representations</a><ol class="chapter-children"><li><a class="chapter-link" href="3d-generation.html#chapter-start"><span class="nav-number">2.1</span>What is a 3D representation?</a></li><li><a class="chapter-link" href="meshes.html#chapter-start"><span class="nav-number">2.2</span>Mesh</a></li><li><a class="chapter-link" href="point-clouds.html#chapter-start"><span class="nav-number">2.3</span>Point cloud</a></li><li><a class="chapter-link" href="cad.html#chapter-start"><span class="nav-number">2.4</span>CAD</a><ol class="chapter-subpages chapter-nested"><li><a class="chapter-link" href="cad-equations.html#chapter-start"><span class="nav-number">2.4.A</span>Shape equations in CAD</a></li><li><a class="chapter-link" href="cad-papers.html#chapter-start"><span class="nav-number">2.4.B</span>Papers</a><ol class="chapter-subpages chapter-nested"><li><a class="chapter-link" href="cad-papers-recipe.html#chapter-start"><span class="nav-number">2.4.B.1</span>Part 1: recipe papers</a></li><li><a class="chapter-link" href="cad-papers-brep.html#chapter-start"><span class="nav-number">2.4.B.2</span>Part 2: B-rep papers</a></li><li><a class="chapter-link" href="cad-papers-moving.html#chapter-start"><span class="nav-number">2.4.B.3</span>Part 3: between the two</a></li><li><a class="chapter-link" href="cad-papers-editing.html#chapter-start"><span class="nav-number">2.4.B.4</span>Part 4: editing papers</a></li><li><a class="chapter-link" href="#chapter-start"><span class="nav-number">2.4.B.5</span>Reference: words and shapes</a></li></ol></li><li><a class="chapter-link" href="cad-task-results.html#chapter-start"><span class="nav-number">2.4.C</span>Task results</a><ol class="chapter-subpages chapter-nested"><li><a class="chapter-link" href="cad-task-results-recipe.html#chapter-start"><span class="nav-number">2.4.C.1</span>Part 1: recipe results</a></li><li><a class="chapter-link" href="cad-task-results-brep.html#chapter-start"><span class="nav-number">2.4.C.2</span>Part 2: B-rep results</a></li></ol></li></ol></li><li><a class="chapter-link" href="nerf.html#chapter-start"><span class="nav-number">2.5</span>NeRF and radiance fields</a></li><li><a class="chapter-link" href="gaussian-splatting.html#chapter-start"><span class="nav-number">2.6</span>3DGS / 4DGS</a></li><li><a class="chapter-link" href="representation-conversion.html#chapter-start"><span class="nav-number">2.7</span>Representation conversion</a></li><li><a class="chapter-link" href="3d-software.html#chapter-start"><span class="nav-number">2.8</span>Software</a></li></ol></li><li class="chapter-group"><a class="chapter-group-title" href="articulated-objects.html#chapter-start"><span class="nav-number">3.</span>Articulated objects</a><ol class="chapter-children"><li><a class="chapter-link" href="articulated-objects.html#chapter-start"><span class="nav-number">3.1</span>Parts, joints, and motion</a></li><li><a class="chapter-link" href="visual-to-simulation.html#chapter-start"><span class="nav-number">3.2</span>From 3D shape to a movable object</a></li><li><a class="chapter-link" href="frames-and-urdf.html#chapter-start"><span class="nav-number">3.3</span>Frames, orientation &amp; URDF</a></li><li><a class="chapter-link" href="reading-urdf.html#chapter-start"><span class="nav-number">3.4</span>Reading a URDF file</a></li><li><a class="chapter-link" href="changing-urdf.html#chapter-start"><span class="nav-number">3.5</span>Changing a URDF</a></li><li><a class="chapter-link" href="automatic-articulation.html#chapter-start"><span class="nav-number">3.6</span>Automatically build articulated models</a></li></ol></li><li class="chapter-group"><a class="chapter-group-title" href="animation-and-simulation.html#chapter-start"><span class="nav-number">4.</span>Simulation</a><ol class="chapter-children"><li><a class="chapter-link" href="animation-and-simulation.html#chapter-start"><span class="nav-number">4.1</span>From animation to simulation</a></li><li><a class="chapter-link" href="preparing-simulation.html#chapter-start"><span class="nav-number">4.2</span>Preparing a simulation model</a></li><li><a class="chapter-link" href="mujoco-experiments.html#chapter-start"><span class="nav-number">4.3</span>MuJoCo experiments</a></li><li><a class="chapter-link" href="robot-interaction.html#chapter-start"><span class="nav-number">4.4</span>Robot interaction and control</a></li><li><a class="chapter-link" href="simulation-platforms.html#chapter-start"><span class="nav-number">4.5</span>From physics engines to robot learning tasks</a></li></ol></li></ol></nav>
+    <div class="sidebar-links">
+      <a href="https://heyumeng.com/ArticulateArena-web/">ArticulateArena ↗</a>
+      <a href="https://github.com/YumengHe/why_simulation">Code ↗</a>
+    </div>
+  </aside>
+  <div class="book-body">
+    <header class="toolbar">
+      <div class="toolbar-left">
+        <button id="menu-toggle" class="icon-button" type="button" aria-label="Toggle contents" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button id="search-toggle" class="icon-button" type="button" aria-label="Search the book" aria-controls="book-search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      </div>
+      <a href="overview.html" class="toolbar-title">Why Simulation?</a>
+      <button id="print" class="icon-button" type="button" aria-label="Print this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6Z"/><path d="M17 11h1"/></svg></button>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="book-search" class="search-panel" hidden>
+        <label for="search-input">Search the book</label>
+        <div class="search-input-row"><input id="search-input" type="search" placeholder="Try “joint” or “drawer”" autocomplete="off"><button id="search-close" class="text-button" type="button">Close</button></div>
+        <p id="search-status" role="status"></p>
+        <ul id="search-results"></ul>
+      </div>
+      <article><header class="chapter-header" id="chapter-start">
+  <h1><span class="chapter-number">2.4.B.5</span> Reference: the two forms, the words, and what is still open</h1>
+  <p class="lead">A page to come back to. The general shape of a recipe and of a B-rep, a picture for every rule and every move, the words and CAD programs that the papers name, and a list of what is still unsolved.</p>
+</header>
+
+<nav class="representation-index" aria-label="On this page">
+  <a href="#general-shapes">The two forms</a> <a href="#forms-in-detail">In detail</a> <a href="#input-forms">Kinds of input</a> <a href="#picture-dictionary">Picture dictionary</a> <a href="#words">Words and CAD programs</a> <a href="#open-problems">Open problems</a> <a href="#gap-links">Who decides the links?</a> <a href="#kernel-enough">Is a kernel enough?</a>
+</nav>
+
+<section id="general-shapes" data-title="The general shape of a recipe and of a B-rep">
+  <h2>The general shape of a recipe and of a B-rep</h2>
+  <p>A CAD part can be written down in two forms. Every paper in these notes reads or writes one of them, and most confusion about the papers comes from mixing the two. This section gives the general shape of each: which pieces it always has, and how the pieces nest.</p>
+  <h3 id="recipe-general">A recipe: a list of instructions</h3>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/general-recipe.svg" title="Open this figure by itself"><img src="assets/cad-papers/general-recipe.svg" alt="The general shape of a recipe, as a tree. recipe: a list of steps, in order. step: as many as the part needs. sketch: a flat drawing. plane: where it is drawn. shapes: loops of lines, arcs, circles. rules: optional: relations and sizes. move: what happens to the drawing. kind: extrude, revolve, fillet, .... numbers: depth, angle, radius. acts on: a sketch, or faces and edges. Example, a plate with a hole. Step 1: on the ground, a rectangle 60 by 40, extrude 10. Step 2: on the top face, a circle of radius 8, cut through." width="600" height="454"></a>
+    <figcaption>Left: the pieces that every recipe has, and how they nest. Right: the plate with a hole, filled in.</figcaption>
+  </figure>
+  <p>Read the tree from the top. A <strong>recipe</strong> is a list of <strong>steps</strong>, in order. A step has two halves. The <strong>sketch</strong> is a flat drawing: it sits on a plane, it is made of shapes that close into loops, and it may carry rules. The <strong>move</strong> says what to do with the drawing: which kind of move, with which numbers, and on what.</p>
+  <p>Every recipe in these notes has this shape, whatever it looks like on the page. Some papers write it as a table of numbers, some as text, and some as code. <a href="#recipe-shape">The detailed section below</a> shows the same recipe in each style.</p>
+  <ul>
+    <li><strong>A recipe is not a solid.</strong> It is text. To see the part, a <a href="#cad-kernel">CAD kernel</a> has to run the steps. A recipe <strong>builds</strong> when the kernel can run every step without an error.</li>
+    <li><strong>A recipe is easy to edit.</strong> Change the 10 to a 15 and run it again. That is the whole reason people want recipes.</li>
+    <li><strong>A recipe is only as rich as its list of moves.</strong> If the only moves are sketch and extrude, no recipe can describe a rounded edge. <a href="#moves-words">The picture dictionary</a> shows the moves by name.</li>
+  </ul>
+  <h3 id="recipe-layers">The three layers inside one step</h3>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/sketch-layers.svg" title="Open this figure by itself"><img src="assets/cad-papers/sketch-layers.svg" alt="The three layers of one recipe step. Layer 1, shapes: four lines and one circle with their coordinates. Layer 2, rules: the sides are flat or upright, the circle sits in the middle, and the sizes are 60, 40, and radius 8. Layer 3, the move: extrude 10 pulls the drawing into a solid." width="600" height="335"></a>
+    <figcaption>One recipe step has three layers. In these notes, "rules" always means layer 2.</figcaption>
+  </figure>
+  <p>The word <strong>rules</strong> comes up all through Part 4, so it needs one fixed meaning. A step has three layers. Layer 1 is the shapes of the sketch, with their coordinates. Layer 2 is the rules of the sketch: relations between the shapes, such as "this side is upright" or "the circle sits in the middle", and sizes, such as "this side is 60 long". Papers call them constraints. Layer 3 is the move.</p>
+  <p>Shapes and moves are not rules. Most recipes that models write have layers 1 and 3 only, and they build the right solid today. Layer 2 is what makes a later change behave: when one size changes, a <strong>solver</strong> moves the other shapes until every rule is true again. A rule that ties two numbers together, such as "these two holes are equal", is what Part 3 calls a <a href="cad-papers-moving.html#links">link</a>.</p>
+  <h3 id="brep-general">A B-rep: the finished solid</h3>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/general-brep.svg" title="Open this figure by itself"><img src="assets/cad-papers/general-brep.svg" alt="The general shape of a B-rep, as a tree. solid: one closed skin. face: one smooth piece of the skin. surface: the endless sheet it lies on. loop: a ring of edges where it stops. edge: shared with one neighbor face. curve: the endless line it lies on. corners: its two end points. Example, the plate with a hole: 7 faces, 14 edges, 8 corners. Its top face lies on the plane z = 10 and has two loops, the outline and the rim of the hole." width="600" height="395"></a>
+    <figcaption>Left: the pieces that every B-rep has, and how they nest. Right: the same plate. The counts were read from a <a href="#cad-kernel">CAD kernel</a>.</figcaption>
+  </figure>
+  <p>A <strong>B-rep</strong> is the result, not the instructions. It is the skin of the solid, cut into <strong>faces</strong>. Every face lies on a <strong>surface</strong>, an endless sheet with an exact equation, such as a plane or a cylinder. The face is only a piece of that sheet, so it also needs <strong>loops</strong> that say where it stops: one outer loop, and one more for every hole in the face. A loop is a ring of <strong>edges</strong>. Every edge lies on a <strong>curve</strong>, has two <strong>corners</strong>, and is shared with exactly one neighbor face. That last point is what makes the skin closed.</p>
+  <ul>
+    <li><strong>A B-rep is a solid.</strong> Nothing has to be run. It is <strong>valid</strong> when its skin is closed: every edge joins exactly two faces, and nothing leaks.</li>
+    <li><strong>A B-rep can hold any shape.</strong> A face can lie on a free-form surface that no simple move would make.</li>
+    <li><strong>A B-rep has no numbers to change.</strong> It has no steps and no "radius = 8" that you could set to 10. The 8 is still in there, inside the equation of one face. But nothing says that this face is a hole, or that its size matters, or what the designer meant.</li>
+  </ul>
+  <h3 id="valid-two-ways">"It works" means two different things</h3>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th></th><th>A recipe</th><th>A B-rep</th></tr></thead>
+    <tbody>
+      <tr><th>What it is</th><td>Instructions.</td><td>The result.</td></tr>
+      <tr><th>"It works" means</th><td>It <strong>builds</strong>: the kernel can run every step.</td><td>It is <strong>valid</strong>: the skin is closed.</td></tr>
+      <tr><th>How you check</th><td>Run it in a <a href="#cad-kernel">CAD kernel</a>.</td><td>Ask a <a href="#cad-kernel">CAD kernel</a> to inspect it.</td></tr>
+      <tr><th>What can go wrong</th><td>A step refers to a face that is not there. A sketch does not close. A cut removes everything.</td><td>Two faces do not meet. An edge belongs to one face only. Faces cut through each other.</td></tr>
+    </tbody>
+  </table></div>
+  <p>When a recipe builds, the kernel hands back a B-rep. So a paper that writes recipes reports how often its recipes build, and a paper that writes B-reps reports how often its solids are valid. Both are asking the same last question: is there a usable solid at the end?</p>
+</section>
+
+<section id="forms-in-detail" data-title="The two forms in detail">
+  <h2>The two forms in detail</h2>
+  <p>The same two forms again, slowly, with the plate with a hole as the example all the way through.</p>
+  <h3 id="cad-kernel">CAD software and its kernel</h3>
+  <p class="no-autolink"><strong>CAD software</strong> is the program an engineer uses to design parts, such as SolidWorks, Fusion 360, or FreeCAD. Inside it sits a <strong>CAD kernel</strong>: the math engine that does the geometry. The kernel takes one step of a recipe, such as "cut this circle through", and works out the exact new faces, edges, and corners. It can also answer questions about a solid: how many faces it has, what its volume is, whether its skin is closed. Well-known kernels are Parasolid, ACIS, and OpenCascade. CadQuery, the Python library behind the examples on these pages, is a thin layer on top of OpenCascade. So when a caption says a solid was "built in a CAD kernel", it means that this math engine really constructed the solid, and the numbers were read from it and not typed by hand.</p>
+
+  <h3 id="recipe-shape">The general shape of a recipe</h3>
+  <p>Whatever the part is, a recipe always looks the same: <strong>a list of steps, run from top to bottom</strong>. Every step is one of two kinds.</p>
+  <ul>
+    <li>A <strong>sketch</strong> is a flat drawing. It says where the drawing sits, what outline it has, and how big it is. A sketch alone adds no solid.</li>
+    <li>A <strong>move</strong> says what to do with the drawing: pull it up, cut it out, spin it around, round the edges. It carries one or two numbers.</li>
+  </ul>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/recipe-shape.svg" title="Open this figure by itself"><img src="assets/cad-papers/recipe-shape.svg" alt="The general shape of a recipe. A recipe is a list of steps of two kinds, sketch and move. Three parts are shown with their lists: a plate with a hole in four steps, a ball in two, and a block with round edges in three" width="600" height="593"></a>
+    <figcaption>Three parts and their recipes. The numbers in the steps are the numbers in the code that built each solid in a <a href="#cad-kernel">CAD kernel</a>.</figcaption>
+  </figure>
+  <p>That is the whole shape. A recipe holds no faces and no edges. It holds only the steps, and CAD software works out the faces by running them. A longer list makes a more complex part. When a paper's output is "a recipe", this list is what the model writes. It may be written as dense text or as code, see <a href="cad-papers-recipe.html#recipe-formats">four ways to write the same recipe</a>, but it is always this list.</p>
+
+  <h3>A recipe is a small program</h3>
+  <p>Here is the recipe of the plate twice: as four friendly lines, and as real code for the CadQuery library.</p>
+<pre class="urdf-code"><code>sketch:  rectangle 60 × 40
+extrude: up 10
+sketch:  circle, radius 8, at the center of the top
+extrude: cut through
+
+import cadquery as cq
+r = cq.Workplane("XY").rect(60, 40).extrude(10)
+r = r.faces("&gt;Z").workplane().circle(8).cutThruAll()</code></pre>
+  <p>The four friendly lines and the two lines of code say the same thing. <strong>Both are the recipe.</strong> Code is simply the form that CAD software can run, so "CadQuery code" and "CadQuery program" in the paper sections always mean a recipe.</p>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/recipe-steps.svg" title="Open this figure by itself"><img src="assets/cad-papers/recipe-steps.svg" alt="The plate recipe in four pictures: a rectangle is sketched, pulled up into a plate, a circle is sketched on top, and the circle is cut through" width="600" height="236"></a>
+    <figcaption>The recipe, one step at a time. Gold marks a sketch. The face counts were read from a <a href="#cad-kernel">CAD kernel</a> after each step.</figcaption>
+  </figure>
+  <p>A sketch only draws a flat outline. It adds no solid. An extrude turns the outline into solid material, or cuts it out of what is already there.</p>
+  <p><code>rect</code>, <code>circle</code>, and <code>extrude</code> are <strong>building functions</strong>: each one means "do this action", and the numbers are what you pass in. They are not the surface functions S(u, v) of section 2.4.A. A model that writes a recipe never writes a surface equation. It writes <code>circle</code> and then a cut, and the kernel works out that this makes a true cylinder face. The exactness comes out of the kernel.</p>
+  <h3>What "sketch-and-extrude only" means</h3>
+  <p>Many recipe papers know only two moves: draw a flat outline (sketch), and pull it straight (extrude). That limits which faces can ever appear in the solid.</p>
+  <ul>
+    <li>Extrude a straight line and you get a flat face.</li>
+    <li>Extrude a circle or an arc and you get a cylinder face.</li>
+    <li>That is about all. No ball, which needs <em>revolve</em>. No rounded edge, which needs <em>fillet</em>. No bent pipe, which needs <em>sweep</em>. No free curved surface.</li>
+  </ul>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/moves.svg" title="Open this figure by itself"><img src="assets/cad-papers/moves.svg" alt="Seven small solids. Three can be built with sketch and extrude only: a plate with a hole, an L-shaped bracket, and a block with a round post. Four cannot: a ball, a block with rounded edges, a bent pipe, and a free curved skin" width="600" height="500"></a>
+    <figcaption>Top: three solids that need only sketch and extrude. Bottom: four solids that need another move.</figcaption>
+  </figure>
+  <p>Look at the face lists in the top row: every face is flat or a cylinder. Each solid in the bottom row has a kind of face that the two moves cannot make. The move that does make it is named under the picture.</p>
+  <p>This is not a limit of CAD. CAD software has all those moves. It is a limit of two practical things. The first is the data: <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a><sup class="citation">[<a href="#ref-wu2021deepcaddeepgenerativenetwork">1</a>]</sup> contains only sketch and extrude, and a model can only learn what its data shows. The second is the pointing problem: "round this edge" has to name an edge that only exists after the earlier steps are run. Part 1 ends with two papers that go beyond the two moves.</p>
+  <h3 id="brep-shape">The general shape of a B-rep</h3>
+  <p>A B-rep has no steps at all. It describes the finished skin of the part with <strong>three lists that point at each other</strong>.</p>
+  <ul>
+    <li><strong>Faces.</strong> Each face is one piece of surface. It stores what kind of surface it is (a plane, a cylinder, a free curved sheet), the numbers of that surface, and which edges are its border.</li>
+    <li><strong>Edges.</strong> Each edge is one piece of curve where two faces meet. It stores what kind of curve it is, where it starts and ends, and the two faces it joins.</li>
+    <li><strong>Corners.</strong> Each corner is one point where edges end.</li>
+  </ul>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/brep-shape.svg" title="Open this figure by itself"><img src="assets/cad-papers/brep-shape.svg" alt="The general shape of a B-rep. The plate with a hole with each face in its own colour, one edge and one corner marked, next to three lists: 7 faces, 14 edges, 8 corners. Below, the same counts for a cube and a can" width="600" height="570"></a>
+    <figcaption>The plate with a hole as a B-rep. The counts, the equations, and the coordinates were read from the solid that a <a href="#cad-kernel">CAD kernel</a> built.</figcaption>
+  </figure>
+  <p>The lists have no order. Any face can be written first. What makes them a solid is that the pointers are complete: <strong>every edge joins exactly two faces</strong>, so the skin has no gap in it. When a paper's output is "a B-rep", these three lists are what the model has to produce. Making all the borders meet is the hard part, and each paper in Part 2 does it in its own way.</p>
+
+  <h3 id="step-file">A B-rep is saved as a STEP file</h3>
+  <p>A B-rep lives inside CAD software. To save it, or to send it to another program, it is written to a file. The most common format is <strong>STEP</strong>, with file names that end in <code>.step</code> or <code>.stp</code>. A STEP file is plain text that you can open in any text editor. It lists every face, edge, and corner of the solid as a numbered line. The plate with a hole becomes 438 numbered lines.</p>
+  <p><strong>How to read one line.</strong> This is the line for the wall of the hole:</p>
+<pre class="urdf-code"><code>#237 = CYLINDRICAL_SURFACE('',#238,8.);</code></pre>
+  <ul>
+    <li><code>#237</code> at the start is the line's own number. Think of it as the line's name.</li>
+    <li><code>CYLINDRICAL_SURFACE</code> says what the line describes: a cylinder surface.</li>
+    <li>The brackets hold its details, separated by commas. <code>''</code> is a name that was left empty. <code>8.</code> is a plain value: the radius is 8.</li>
+    <li><code>#238</code> inside the brackets is not a value. It is a pointer. It means "for this detail, read line #238". So line #237 does not say where the cylinder sits. It only names the line that does.</li>
+  </ul>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/step-file.svg" title="Open this figure by itself"><img src="assets/cad-papers/step-file.svg" alt="How to read a STEP file. Top: one line split into its pieces. Bottom: four lines that point to each other, next to the plate whose hole they describe" width="600" height="450"></a>
+    <figcaption>Top: one line of the STEP file, split into its pieces. Bottom: the four lines that describe the wall of the hole, and the same things marked on the plate. All lines are copied from the file a <a href="#cad-kernel">CAD kernel</a> wrote.</figcaption>
+  </figure>
+  <p><strong>Follow the pointers.</strong> Line #237 sends you to line #238. Line #238 is a position, and it sends you on to two more lines: #239, a point, and #240, a direction. Read together, the four lines say: a cylinder with radius 8, whose axis passes through the point (0, 0, −50) and runs straight down. That is the wall of the hole. The point lies below the plate, which is fine: it only has to be somewhere on the axis.</p>
+  <p>The lines of a file can come in any order. Only the numbers connect them. You can open <a href="assets/cad-papers/plate.step">the whole file</a> and follow other pointers yourself.</p>
+  <p><strong>The name is misleading.</strong> A STEP file contains no steps. STEP is short for "Standard for the Exchange of Product model data". The file stores the finished solid and not the recipe that built it. So when a part arrives as a STEP file, its recipe is gone. This is what papers mean by a part "with no history". <a href="cad-equations.html#three-levels">Section 2.4.A</a> reads more STEP lines.</p>
+  <h3 id="two-forms-compared">The two forms side by side</h3>
+  <p><strong>These are not two kinds of part. They are two ways to write the same part.</strong> Every recipe becomes a B-rep the moment CAD software runs it. So a model that writes a recipe also ends with a B-rep. It just lets the <a href="#cad-kernel">CAD kernel</a> build it. A model that writes a B-rep directly has to get every face, edge, and corner to fit together by itself.</p>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th></th><th>The model writes a recipe</th><th>The model writes a B-rep</th></tr></thead>
+    <tbody>
+      <tr><th>What is written</th><td>Steps with numbers.</td><td>Faces, edges, and corners.</td></tr>
+      <tr><th>Who builds the solid</th><td>The <a href="#cad-kernel">CAD kernel</a>, exactly.</td><td>The model. The pieces must meet by themselves.</td></tr>
+      <tr><th>The typical failure</th><td>The recipe does not run.</td><td>The solid leaks: some faces do not close.</td></tr>
+      <tr><th>Which shapes</th><td>Only what its moves can build.</td><td>Any face, including free curved ones.</td></tr>
+      <tr><th>Changing it later</th><td>Change one number and run it again.</td><td>There is no number to change. You edit the faces, or recover a recipe first.</td></tr>
+      <tr><th>Training data</th><td>Parts that come with their recipe. The big public set, <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a>, has only sketch and extrude.</td><td>Finished solids are enough. The ABC collection has about a million real parts, with curved surfaces and no recipes.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>"No recipe" does not mean "cannot be edited"</h3>
+  <p>When these notes say a B-rep has "no recipe" or "no editable steps", they mean one thing only: there is no list of steps with numbers you can change. It does not mean the solid is frozen. Its faces can be edited directly, and a recipe can be recovered from it, as a guess. <a href="cad-papers-moving.html#chapter-start">Part 3</a> explains both, after the papers.</p>
+</section>
+
+<section id="input-forms" data-title="What each kind of input knows">
+  <h2>What each kind of input knows</h2>
+  <p>The papers start from different things. These are not the same, and the difference decides how hard the job is.</p>
+  <div class="table-scroll" style="--cols:4"><table class="learning-table">
+    <thead><tr><th>Input</th><th>What it is</th><th>What it knows</th><th>What it does not know</th></tr></thead>
+    <tbody>
+      <tr><th>A sentence</th><td>Words.</td><td>What the user wants.</td><td>Any exact shape.</td></tr>
+      <tr><th>A picture</th><td>Coloured dots, seen from one side.</td><td>How the part looks from that side.</td><td>Sizes. The back. Where one face ends.</td></tr>
+      <tr><th>Points or a mesh</th><td>Dots or small triangles on the skin.</td><td>The shape from all sides, roughly.</td><td>Which dots form one face. Exact equations.</td></tr>
+      <tr><th>A B-rep</th><td>The exact skin: faces, edges, corners.</td><td>Every face and its exact equation, from all sides.</td><td>The steps that made it. What the designer meant.</td></tr>
+      <tr><th>A recipe</th><td>The steps.</td><td>How the part was built, and the numbers to change.</td><td>Nothing, unless its rules are missing.</td></tr>
+    </tbody>
+  </table></div>
+  <p>So a picture and a B-rep are far apart. A picture of a bracket is a grid of coloured dots. A B-rep of the same bracket is the bracket itself, exact to many digits and seen from every side. <a href="cad-papers-editing.html#dip-cad">DIP-CAD</a> has to guess the whole part from one picture. <a href="cad-papers-editing.html#brepcoder">BrepCoder</a> is handed the whole part and only has to find a recipe for it.</p>
+</section>
+
+<section id="picture-dictionary" data-title="Picture dictionary">
+  <h2>Picture dictionary</h2>
+  <p>The words that the papers use for the shapes in a sketch, for the rules of a sketch, and for moves. One small picture each.</p>
+  <h3 id="rules-words">Words for a sketch</h3>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/rules-dictionary.svg" title="Open this figure by itself"><img src="assets/cad-papers/rules-dictionary.svg" alt="A picture dictionary of sketch words, one small drawing per word. Shapes you draw: line (a straight piece), circle (a full round), arc (a piece of a circle), ellipse (a stretched circle), free curve (a smooth bend); Relations between shapes: horizontal (lies flat), vertical (stands upright), parallel (same direction), perpendicular (at a right angle), equal (same size), tangent (just touches), normal (at 90° to a curve), coincident (two points are one), concentric (same center), fixed (cannot move); Sizes (dimensions): distance (how far apart), angle (how far turned), radius (center to rim), diameter (rim to rim)." width="600" height="528"></a>
+    <figcaption>Every word for a sketch shape, a relation, and a size, with one small drawing each.</figcaption>
+  </figure>
+  <p>The middle group and the last group together are the <strong>rules</strong> of a sketch. A relation says how two shapes sit to each other. A size puts a number on something.</p>
+  <h3 id="moves-words">Words for a move</h3>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/moves-named.svg" title="Open this figure by itself"><img src="assets/cad-papers/moves-named.svg" alt="Seven moves by name, each with a small solid built with it: extrude, revolve, fillet, chamfer, shell, loft, and sweep. A tag under each move says which of the six recipe papers know it" width="600" height="410"></a>
+    <figcaption>Seven moves, each with a small solid built with it in a <a href="#cad-kernel">CAD kernel</a>. The call under each name is copied from the line that built the solid.</figcaption>
+  </figure>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/more-moves.svg" title="Open this figure by itself"><img src="assets/cad-papers/more-moves.svg" alt="Eight more words for moves, each with a small solid. new body: The new piece stays a separate solid. join: The new piece is glued onto the old solid. cut: The new piece is taken out of the old solid. intersect: Only what lies inside both pieces is kept. pocket: A cut that stops inside the solid. groove: A revolve that cuts: a ring is taken out. helical sweep: Drag a sketch along a screw line: a spring. thread: A screw line on a rod or inside a hole." width="600" height="460"></a>
+    <figcaption>Top: the four things an extrude can do with the solid that is already there. Bottom: four more moves.</figcaption>
+  </figure>
+  <p>CAD programs do not agree on the names. The same move has several. The picture shows one small solid for each name, and the table says the same in words.</p>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/move-names.svg" title="Open this figure by itself"><img src="assets/cad-papers/move-names.svg" alt="Six names that CAD programs use for moves, each with a small solid. pocket: An extrude that cuts and stops inside. groove: A revolve that cuts: a ring is taken out. pad, boss: An extrude that adds. A boss is often round. shaft: A revolve that adds: a round, stepped bar. through hole, blind hole: Round cuts, also called bores. One goes through, one stops. counterbore: A wider, shallow hole on top of a hole, for a bolt head." width="600" height="452"></a>
+    <figcaption>Six names for moves, each on a small solid. Gold is added material. The last two solids are cut open, so that the depth of the holes can be seen.</figcaption>
+  </figure>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>Word</th><th>It is the same as</th></tr></thead>
+    <tbody>
+      <tr><th>pocket</th><td>An extrude that cuts and stops inside the solid. The word comes from the CAD program CATIA.</td></tr>
+      <tr><th>groove</th><td>A revolve that cuts. Also CATIA's word.</td></tr>
+      <tr><th>pad, boss</th><td>An extrude that adds material. A boss is often round.</td></tr>
+      <tr><th>shaft</th><td>A revolve that adds material.</td></tr>
+      <tr><th>bore, through hole, blind hole</th><td>Round cuts. A through hole goes all the way. A blind hole stops inside.</td></tr>
+      <tr><th>counterbore</th><td>A wider, shallow hole on top of a hole, so that a bolt head can sink in.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="words" data-title="Words and CAD programs">
+  <h2>Words and CAD programs</h2>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>Word</th><th>Meaning in these notes</th></tr></thead>
+    <tbody>
+      <tr id="word-slider"><th>slider</th><td>A line with a knob, like the volume bar on a phone. In CAD software the knob is connected to one size of the part, such as the radius of a hole. Drag the knob, and the part is drawn again with the new size. A part "has sliders" when its key sizes can be changed this way.</td></tr>
+      <tr id="word-rule"><th>rule</th><td>A relation or a size inside a sketch: layer 2 in <a href="#recipe-layers">the three layers</a>. Papers say constraint.</td></tr>
+      <tr id="word-link"><th>link</th><td>A rule that ties two numbers together, so that one follows the other. "These two holes are equal."</td></tr>
+      <tr id="word-solver"><th>solver</th><td>The part of CAD software that moves the shapes of a sketch until every rule is true.</td></tr>
+      <tr id="word-fully"><th>fully constrained</th><td>A sketch whose rules pin every point. One set of sizes then gives exactly one drawing.</td></tr>
+      <tr id="word-history"><th>history, feature tree, timeline</th><td>Other words for a recipe, used by CAD programs.</td></tr>
+      <tr id="word-script"><th>script, CAD code, CAD program</th><td>A recipe written as lines of code that a program can run. Each line is one step: a sketch, or a move with its numbers. Papers that work with language models say "script" or "code", because their recipes are text.</td></tr>
+      <tr id="word-builds"><th>builds, valid</th><td>See <a href="#valid-two-ways">"It works" means two different things</a>.</td></tr>
+      <tr id="word-overlap"><th>overlap</th><td>How much two solids share: the shared volume divided by the volume that either one covers. 1, or 100%, means the same solid. It measures how alike they are, not how different. Papers say IoU.</td></tr>
+      <tr id="word-distance"><th>distance score</th><td>How far the skin of one solid is from the skin of the other, on average. Lower is better. Papers say Chamfer distance.</td></tr>
+      <tr id="word-prompted"><th>trained, prompted</th><td>A trained model had its weights changed on CAD data. A prompted model is used as it comes: it only gets instructions and examples in its input.</td></tr>
+    </tbody>
+  </table></div>
+  <h3 id="cad-programs">The CAD programs that the papers name</h3>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>Name</th><th>What it is</th><th>Where it shows up</th></tr></thead>
+    <tbody>
+      <tr id="fusion-360"><th>Fusion 360</th><td>A commercial CAD program from Autodesk. You draw sketches with rules, then add moves. It keeps them in a timeline, which is a recipe. It has a sketch solver, and a Python program can drive it step by step.</td><td><a href="cad-papers-editing.html#relicad">ReliCAD</a> builds its parts in it. <a href="cad-papers-editing.html#constraint-alignment">Aligning Constraint Generation</a> uses its sketch solver as the teacher. The Fusion 360 Gallery dataset comes from it.</td></tr>
+      <tr id="freecad"><th>FreeCAD</th><td>A free, open CAD program. It also keeps a recipe and has a sketch solver, and it can be driven by Python.</td><td><a href="cad-papers-editing.html#dip-cad">DIP-CAD</a> builds its parts in it.</td></tr>
+      <tr id="onshape"><th>Onshape</th><td>A commercial CAD program that runs in the browser. Many parts made in it are public, with their recipes.</td><td>The test parts of <a href="cad-papers-editing.html#dip-cad">DIP-CAD</a>. The sketches of SketchGraphs.</td></tr>
+      <tr id="catia"><th>CATIA</th><td>A commercial CAD program, common in car and aircraft work. Its words for moves are pad, pocket, shaft, and groove.</td><td>The script language of <a href="cad-papers-editing.html#llm4cad-editor">LLM4CAD-Editor</a> uses pocket and groove.</td></tr>
+      <tr id="grasshopper"><th>Rhino and Grasshopper</th><td>Rhino is a CAD program. Grasshopper is its tool for building a model without typing code: you place boxes, one per operation, and join them with wires. One such diagram is called a <strong>definition</strong>. A <strong>Number Slider</strong> is a box that holds one number you can drag.</td><td><a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a> writes its result as a definition.</td></tr>
+      <tr id="opencascade"><th>OpenCASCADE</th><td>A free <a href="#cad-kernel">CAD kernel</a>. It has no drawing window. Other programs use it to do the geometry.</td><td>Inside FreeCAD and CadQuery. The measuring step of <a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a>.</td></tr>
+      <tr id="cadquery"><th>CadQuery</th><td>A Python library for writing a recipe as code. It is not a kernel. It runs on OpenCASCADE.</td><td>The recipes of <a href="cad-papers-recipe.html#cadrille">cadrille</a> and <a href="cad-papers-recipe.html#cadena">CADENA</a>. The examples in these notes.</td></tr>
+    </tbody>
+  </table></div>
+  <p id="which-is-the-kernel"><strong>Which of these is a kernel?</strong> Only OpenCASCADE. A kernel is the part that does the geometry: it builds the faces, cuts, rounds, and checks that the solid is closed. CadQuery is not a kernel. It is a way to write a recipe as Python code, and it hands every geometry job to OpenCASCADE. FreeCAD is not a kernel either. It is a full CAD program with windows and buttons, built on the same kernel. So when these notes say "the script was run in a <a href="#cad-kernel">CAD kernel</a>", the script is CadQuery and the kernel under it is OpenCASCADE. The commercial programs in the table have other kernels inside.</p>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/kernel-layers.svg" title="Open this figure by itself"><img src="assets/cad-papers/kernel-layers.svg" alt="Which one is the kernel? CadQuery, FreeCAD, and a paper&#x27;s own program are ways to say what to build. None of them is a kernel. All three pass their geometry jobs down to OpenCASCADE, the CAD kernel, which builds faces, cuts, rounds, and checks that the solid is closed. The result is the solid, a B-rep, saved as a STEP file." width="600" height="356"></a>
+    <figcaption>CadQuery and FreeCAD are two ways to tell the same kernel what to build. Only OpenCASCADE does the geometry.</figcaption>
+  </figure>
+</section>
+
+<section id="open-problems" data-title="What is still unsolved">
+  <h2>What is still unsolved</h2>
+  <p>This is a reading of the papers in these notes, up to late 2026. "Not found" means not found in what was read. Each row names the papers that come closest.</p>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>Problem</th><th>Who comes closest</th><th>What is missing</th></tr></thead>
+    <tbody>
+      <tr><th>1. Recipes with rich moves</th><td><a href="cad-papers-recipe.html#futurecad">FutureCAD</a>, <a href="cad-papers-recipe.html#cadena">CADENA</a>, and <a href="cad-papers-editing.html#llm4cad-editor">LLM4CAD-Editor</a> go beyond sketch and extrude. <a href="cad-papers-editing.html#relicad">ReliCAD</a> and <a href="cad-papers-editing.html#dip-cad">DIP-CAD</a> do too, by prompting a big model.</td><td><a href="cad-papers-editing.html#pr-cad">PR-CAD</a>, <a href="cad-papers-editing.html#cad-refiner">CAD-Refiner</a>, <a href="cad-papers-editing.html#brepcoder">BrepCoder</a>, and <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a> still write sketch and extrude only. Training data with rich moves is small: <a href="cad-papers-editing.html#histcad">HistCAD</a> has 18,352 such recipes, <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a> has none.</td></tr>
+      <tr><th>2. From a bare solid to a recipe worth editing</th><td><a href="cad-papers-editing.html#brepcoder">BrepCoder</a> turns a B-rep into a recipe. <a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a> turns one into sliders.</td><td><a href="cad-papers-editing.html#brepcoder">BrepCoder</a> stops at sketch and extrude. The slider method was tried on five parts with flat and round faces. No paper grades a recovered recipe by editing it.</td></tr>
+      <tr><th>3. Writing the rules</th><td><a href="cad-papers-editing.html#constraint-alignment">Aligning Constraint Generation</a>, for one flat sketch. <a href="cad-papers-editing.html#histcad">HistCAD</a>'s rule-writing model. <a href="cad-papers-editing.html#relicad">ReliCAD</a> and <a href="cad-papers-editing.html#dip-cad">DIP-CAD</a>, while they build.</td><td><a href="cad-papers-editing.html#histcad">HistCAD</a>'s best model passes 52.4% of edits on simple parts and 29.0% on industrial ones. Rules between two features, not inside one sketch, are barely covered.</td></tr>
+      <tr><th>4. Knowing what the designer meant</th><td><a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a> lets a language model guess it.</td><td>Two holes that are equal today may be linked or equal by chance. The solid cannot say. Only data with the true rules can grade a guess.</td></tr>
+      <tr><th>5. Changing a size on a finished solid, by text</th><td><a href="cad-papers-brep.html#b-repler">B-repLer</a> edits a solid by text, but only adds and removes.</td><td>"Make this hole 2 mm wider" on a solid with no recipe was not found.</td></tr>
+      <tr><th>6. How to score an edit</th><td><a href="cad-papers-editing.html#histcad">HistCAD</a> changes one number and checks named relations. <a href="cad-papers-editing.html#dip-cad">DIP-CAD</a> makes all depths 10% deeper.</td><td>Most papers compare with one reference shape. There is no common test that any method's output can take, and no test of a chain of edits.</td></tr>
+      <tr><th>7. Small trained model or big prompted model</th><td>The newest systems train nothing: <a href="cad-papers-editing.html#relicad">ReliCAD</a>, <a href="cad-papers-editing.html#dip-cad">DIP-CAD</a>, <a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a>.</td><td>They need a closed model and often a commercial CAD program. Cost is not reported. Whether a small open model can do the same is open.</td></tr>
+      <tr><th>8. More than one part</th><td><a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a> joins parts with pins and bolts.</td><td>Assemblies are future work in <a href="cad-papers-editing.html#relicad">ReliCAD</a> and are not in the other papers.</td></tr>
+      <tr><th>9. Who decides a link</th><td>A model alone: <a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a>. A person alone: the designer, by hand, in any CAD program. Both together, for two parts: AutoMate.</td><td>Inside one part, a model that proposes links on a solid and a person who confirms them with a click were not found together. The papers that come close are in <a href="#gap-links">a gap in detail: who decides the links?</a></td></tr>
+    </tbody>
+  </table></div>
+  <p>Problems 2, 3, and 4 meet in one place: take a finished solid, recover a recipe <em>with its rules</em>, and prove it by changing a number. No paper in these notes does all three steps.</p>
+</section>
+
+<section id="gap-links" data-title="A gap in detail: who decides the links?">
+  <h2>A gap in detail: who decides the links?</h2>
+  <p>A link says that two things on a part belong together: two holes that must stay the same size, a hole that must stay in the middle, two parts that meet at one pin. A recipe with good rules holds its links. A finished solid holds none, so somebody has to put them back. A link can be decided in three ways: by a fixed rule, by a model, or by a person. The section on <a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a> shows <a href="cad-papers-editing.html#why-not-a-rule">why a fixed rule is not enough</a>. This section collects papers that try the other two ways, and says what is still missing.</p>
+  <p>The list comes from about ten searches in December 2026. It is a first map, not a full survey. None of these papers was run for these notes. Two of them, <a href="cad.html#concad">ConCAD</a> and AutoMate, are already explained in the CAD chapter. Of the eight new ones, four were read in the paper itself and four are known only from their abstract. The text says which.</p>
+
+  <h3>A model writes the rules</h3>
+  <p>The oldest form of this idea works on one flat sketch. The model gets the shapes and has to add the rules. <a href="cad-papers-editing.html#constraint-alignment">Aligning Constraint Generation</a>, in Part 4, trains a model for exactly this. <strong><a href="https://arxiv.org/abs/2409.17457">CadVLM</a></strong><sup class="citation">[<a href="#ref-wu2024cadvlmbridginglanguagevision">2</a>]</sup> (2024) uses a vision-language model that reads the sketch twice: once as a list of tokens, and once as a picture. It completes a half-drawn sketch and can add rules to it. This one is known from its abstract only.</p>
+  <p><strong><a href="https://arxiv.org/abs/2412.13810">CAD-Assistant</a></strong><sup class="citation">[<a href="#ref-mallis2025cadassistanttoolaugmentedvllms">3</a>]</sup> (2025) trains nothing. A prompted GPT-4o gets the sketch as text and as a picture in which every shape carries a number. It adds one rule at a time through FreeCAD. A checking tool then tells it two things: is the rule valid, and did it move the drawing? On 700 sketches its rules match the designer's rules better than the trained model Vitruvion does: the score (F1) is 0.484 against 0.238. That is still far from 1. The request is text only, and nobody clicks.</p>
+  <p>Two systems in Part 4 write rules while they build a new part. In <a href="cad-papers-editing.html#relicad">ReliCAD</a> the language model writes the rules itself, as calls to the CAD program. In <a href="cad-papers-editing.html#dip-cad">DIP-CAD</a> it does not: the model only draws a rough shape, and <a href="cad-papers-editing.html#dip-who-decides">a fixed program proposes the rules</a> by testing what is almost true in that drawing. So DIP-CAD is the fixed rule again, "close, so tie it". Its ties reach from a new sketch to geometry that is already there, which makes them links between features.</p>
+  <p>Two papers come closer to a solid. <strong><a href="https://arxiv.org/abs/2510.23429">MiCADangelo</a></strong><sup class="citation">[<a href="#ref-karadeniz2025micadangelofinegrainedreconstruction">4</a>]</sup> (2025) starts from a scanned mesh. It cuts the mesh into slices, finds the slices that hold a sketch, and writes a sketch-and-extrude recipe whose sketches carry rules of 13 kinds. A trained network predicts the rules. No language model is used. The paper also tests the rules the right way: it moves one point of a sketch and checks whether the part still comes out like the true one. The method it compares with has no explicit rules, so this test shows that rules help. It does not show which rules are the right ones.</p>
+  <p><strong><a href="https://arxiv.org/abs/2405.20319">ParSEL</a></strong><sup class="citation">[<a href="#ref-ganeshan2024parselparameterizedshapeediting">5</a>]</sup> (2024) starts from a mesh that is already split into named pieces, and from a sentence such as "make the chair wider". A language model writes the first change. A second step, which uses exact algebra, then works out which other pieces must follow, until the change is complete. The user gets a slider for how much. The authors report that language models are good at the first change and often fail at the complete one. ParSEL works on meshes of everyday objects, not on CAD solids, and it is known from its abstract only.</p>
+  <p><a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a>, in Part 4, is the paper that starts from a real CAD solid: the kernel lists the candidates, and a language model picks which ones are links.</p>
+  <p>How can such links be graded? <strong><a href="cad.html#concad">ConCAD</a></strong><sup class="citation">[<a href="#ref-zhai2026concadconstraintawareimagetocadgeneration">6</a>]</sup> (2026), from the CAD chapter, offers a score called G-CSR. It reads relations such as "same axis", "tangent", "parallel", and "symmetric" off the finished solid, and counts how many relations of the reference part also hold in the result. The paper itself turns one picture into a CadQuery script. It does not write explicit rules, so the score says which relations hold. It cannot say whether they were meant.</p>
+
+  <h3>A person points or clicks</h3>
+  <p><strong><a href="https://arxiv.org/abs/2504.13893">Semantic Direct Modeling</a></strong><sup class="citation">[<a href="#ref-zou2025semanticdirectmodeling">7</a>]</sup> (2025) works on a solid with no history, inside the CAD program Siemens NX. The designer says what to do and clicks one face to show which feature is meant. A prompted language model, Llama, takes the operation and its numbers out of the sentence. A separate trained network grows the one clicked face into the full list of faces of that feature. On the MFCAD dataset this list overlaps the true one by 99.54%. The whole chain is shown on three examples only. Here the click picks one feature. It does not link two features.</p>
+  <p><strong><a href="https://github.com/Hiram31/CADialogue">CADialogue</a></strong><sup class="citation">[<a href="#ref-zhou2026cadialoguemultimodalllmpowered">8</a>]</sup> (2026) is an assistant built on a general language model, with no extra training. It takes text, speech, pictures, and geometry that the user has selected, and writes code that makes or edits the part. Its code and data are public. It is known from its abstract only.</p>
+  <p><strong><a href="https://arxiv.org/abs/2604.16170">neuralCAD-Edit</a></strong><sup class="citation">[<a href="#ref-perrett2026neuralcadeditexpertbenchmark">9</a>]</sup> (2026) is a test set, not a method. Ten expert designers asked for 192 edits in the way they would ask a colleague: they talked, pointed at faces and edges, and drew on the model, inside Autodesk Fusion. Experts then carried out 384 edits. The best model in the test, GPT 5.2, is accepted by people far less often than the experts are: the gap is 53 points. This is the natural test set for "words plus a click".</p>
+
+  <h3>Links between parts</h3>
+  <p>The same question exists one level up, between two parts of an assembly. Here the loop "a model proposes, a person confirms" already exists. <strong><a href="cad.html#automate">AutoMate</a></strong><sup class="citation">[<a href="#ref-jones2021automatedatasetlearningapproach">10</a>]</sup> (2021), from the CAD chapter, works inside a CAD tool. The user picks two parts and points near the faces where they should meet. The model ranks the possible connections, and the user accepts one.</p>
+  <p>The newest work goes the other way and takes the person out. <strong><a href="https://arxiv.org/abs/2612.16240">BRepAssemblyLLM</a></strong><sup class="citation">[<a href="#ref-sun2026brepassemblyllmreasoningbreps">11</a>]</sup> (2026) gets two B-reps. It names the face or edge on each part where the two meet, and then the pose. It is a trained model: Qwen2.5-VL-3B with small added weights and its own B-rep reader, trained on 32,148 joints from the Fusion 360 Gallery. It finds the right pair in 89.61% of the cases. JoinABLe, an earlier method, finds 79.53%, and a human expert found 80% on 100 examples. Everything is automatic. Nobody clicks.</p>
+  <p>Close to it, and not read yet: <a href="https://aclanthology.org/2026.acl-long.834/">CADMate</a>, <a href="https://arxiv.org/abs/2606.05058">UniCAD</a>, <a href="https://arxiv.org/abs/2607.05123">AssemCAD</a>, and the test set <a href="https://arxiv.org/abs/2612.24648">MATE-CAD</a>.</p>
+
+  <h3>What is still missing</h3>
+  <p>Between two parts, "a model proposes, a person confirms" exists since AutoMate. Inside one part it was not found. No paper found here does these three things together: start from a finished CAD solid, let a model propose the links between its features, and let a person confirm or correct each link with a click. The pieces exist, but apart.</p>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>The piece</th><th>Who has it</th><th>What is missing there</th></tr></thead>
+    <tbody>
+      <tr><th>A model proposes links on a solid</th><td><a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a></td><td>No click. A person can only add a request in words.</td></tr>
+      <tr><th>A model proposes, a person accepts with a click</th><td>AutoMate</td><td>Only for the connection between two parts. Not for links between the features of one part.</td></tr>
+      <tr><th>A click on a solid</th><td>Semantic Direct Modeling</td><td>The click selects one feature. It does not link two.</td></tr>
+      <tr><th>Rules from a prompted model, with a checker</th><td>CAD-Assistant</td><td>Flat sketches only.</td></tr>
+      <tr><th>Ties between features, made while building</th><td><a href="cad-papers-editing.html#dip-cad">DIP-CAD</a>, by a fixed tolerance test. <a href="cad-papers-editing.html#relicad">ReliCAD</a>, by the language model.</td><td>Both build a new part from a picture or a sentence. Neither starts from a finished solid, and no person confirms a tie.</td></tr>
+      <tr><th>Rules recovered from a scan, tested by an edit</th><td>MiCADangelo</td><td>A trained network, no person, sketch and extrude only.</td></tr>
+      <tr><th>A test set with pointing</th><td>neuralCAD-Edit</td><td>The requests ask for edits, not for links.</td></tr>
+      <tr><th>A score for relations on a solid</th><td><a href="cad.html#concad">ConCAD</a>, with G-CSR</td><td>It counts relations that hold. It cannot tell "meant" from "chance".</td></tr>
+    </tbody>
+  </table></div>
+  <p>Four questions follow from this, and none is answered yet.</p>
+  <ol>
+    <li><strong>How far does the model get alone?</strong> Of all true links on a part, how many does a model propose correctly, and how many clicks does it take to fix the rest?</li>
+    <li><strong>What does one click mean?</strong> "These two are equal", "these belong to one pattern", and "this one is free" are three different answers. A tool has to offer them without asking for more than a click or two.</li>
+    <li><strong>How is a link graded?</strong> There are two candidates. An edit test changes one number and looks at what happens: <a href="cad-papers-editing.html#histcad">HistCAD</a> does this, and MiCADangelo moves one point. A relation score such as G-CSR counts what holds. The first one grades behavior, which is what a link is for.</li>
+    <li><strong>Where does the truth come from?</strong> Grading needs parts whose real links are known. <a href="cad-papers-editing.html#histcad">HistCAD</a>'s industrial set has them.</li>
+  </ol>
+</section>
+
+<section id="kernel-enough" data-title="To investigate: is a CAD kernel enough?">
+  <h2>To investigate: is a CAD kernel enough to understand a solid?</h2>
+  <p>This question is open in these notes. It came up in <a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a>, where a kernel does the measuring and a language model does the judging. Nothing below is settled. It is a list of what is known and what could be tested.</p>
+  <h3>What a kernel can tell you, exactly</h3>
+  <ul>
+    <li>Every face: its kind (flat, cylinder, cone, free-form), its size, and where it sits.</li>
+    <li>Which faces touch, and whether they meet as a hill or as a valley.</li>
+    <li>Distances: wall thicknesses, gaps, the distance between two axes.</li>
+    <li>What is equal today: two radii, two depths. What shares an axis. What is parallel.</li>
+    <li>Patterns that follow a rule, such as six equal holes on one circle.</li>
+    <li>Volume, and whether the solid is valid.</li>
+  </ul>
+  <h3>What a kernel cannot tell you</h3>
+  <ul>
+    <li><strong>Which numbers matter.</strong> A solid has hundreds of measurable numbers. A designer would change five of them. The paper says plainly that the kernel cannot judge which.</li>
+    <li><strong>Whether "equal" is meant.</strong> Two holes of radius 5 may be one bolt pattern, or two unrelated holes.</li>
+    <li><strong>What a feature is for.</strong> The paper's own examples: the gap of a fork is where another part plugs in, a stack of round features on one axis is a pivot, a certain diameter is a standard bolt. This is knowledge about machines, not geometry.</li>
+    <li><strong>The order of the steps.</strong> Many recipes end in the same solid.</li>
+  </ul>
+  <h3>Where even the measuring gets hard</h3>
+  <ul>
+    <li>A free-form face has no radius and no axis to report.</li>
+    <li>A fillet melts two features into each other. The kernel sees one more curved face, not "a block and a post".</li>
+    <li>One feature is many faces. Deciding which faces form "a pocket" or "a rib" needs rules, and different rules give different answers.</li>
+  </ul>
+  <h3>Things one could test</h3>
+  <ol>
+    <li><strong>Kernel only.</strong> Take parts whose true rules are known, such as <a href="cad-papers-editing.html#histcad">HistCAD</a>'s industrial set. Let a kernel alone propose rules from its measurements: equal, same axis, parallel, symmetric. Run HistCAD's edit test. On that set the true rules pass 79.2% of the edits and "ends are joined" passes 36.6%. Where does "kernel only" land?</li>
+    <li><strong>Kernel plus language model.</strong> Add the judging step. Does the score go up, and for which kind of rule?</li>
+    <li><strong>Equal by chance.</strong> Among all pairs of numbers that are equal in the solid, how many are linked in the true recipe?</li>
+    <li><strong>Harder faces.</strong> Repeat on parts with fillets and free-form faces. Where does the kernel's table start to miss things?</li>
+    <li><strong>A click instead of a guess.</strong> Let the model propose the links, and let a person confirm or correct each one with a click. How many clicks does a part need, and how far does the edit score go up?</li>
+  </ol>
+  <p>Why it matters: if a kernel alone recovers most of the links, a converter from solid to recipe needs no learned model for that part of the job. If it does not, that gap is exactly what a model has to learn.</p>
+</section>
+
+
+
+<section id="references" data-title="References">
+<h2>References</h2>
+<ol class="reference-list">
+  <li id="ref-wu2021deepcaddeepgenerativenetwork">Rundi Wu, Chang Xiao, Changxi Zheng. <em>DeepCAD: A Deep Generative Network for Computer-Aided Design Models</em>. arXiv preprint arXiv:2105.09492, 2021. <a href="https://arxiv.org/abs/2105.09492">arXiv</a></li>
+  <li id="ref-wu2024cadvlmbridginglanguagevision">Sifan Wu, Amir Hosein Khasahmadi, Mor Katz et al. <em>CadVLM: Bridging Language and Vision in the Generation of Parametric CAD Sketches</em>. European Conference on Computer Vision (ECCV), 2024. <a href="https://arxiv.org/abs/2409.17457">arXiv</a></li>
+  <li id="ref-mallis2025cadassistanttoolaugmentedvllms">Dimitrios Mallis, Ahmet Serdar Karadeniz, Sebastian Cavada et al. <em>CAD-Assistant: Tool-Augmented VLLMs as Generic CAD Task Solvers</em>. Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2025. <a href="https://arxiv.org/abs/2412.13810">arXiv</a></li>
+  <li id="ref-karadeniz2025micadangelofinegrainedreconstruction">Ahmet Serdar Karadeniz, Dimitrios Mallis, Danila Rukhovich et al. <em>MiCADangelo: Fine-Grained Reconstruction of Constrained CAD Models from 3D Scans</em>. arXiv preprint arXiv:2510.23429, 2025. <a href="https://arxiv.org/abs/2510.23429">arXiv</a></li>
+  <li id="ref-ganeshan2024parselparameterizedshapeediting">Aditya Ganeshan, Ryan Y. Huang, Xianghao Xu et al. <em>ParSEL: Parameterized Shape Editing with Language</em>. ACM Transactions on Graphics 43(6), 2024. <a href="https://arxiv.org/abs/2405.20319">arXiv</a> <a href="https://doi.org/10.1145/3687922">DOI</a></li>
+  <li id="ref-zhai2026concadconstraintawareimagetocadgeneration">Chenxi Zhai, Xi Cheng, Hang Cheng et al. <em>ConCAD: Constraint-Aware Image-to-CAD Generation with Dual-Granularity Rewards</em>. arXiv preprint arXiv:2609.34494, 2026. <a href="https://arxiv.org/abs/2609.34494">arXiv</a></li>
+  <li id="ref-zou2025semanticdirectmodeling">Qiang Zou, Shuo Liu. <em>Semantic Direct Modeling</em>. arXiv preprint arXiv:2504.13893, 2025. <a href="https://arxiv.org/abs/2504.13893">arXiv</a></li>
+  <li id="ref-zhou2026cadialoguemultimodalllmpowered">Jiwei Zhou, Jorge D. Camba, Pedro Company. <em>CADialogue: A multimodal LLM-powered conversational assistant for intuitive parametric CAD modeling</em>. Computer-Aided Design 191:104006, 2026. <a href="https://github.com/Hiram31/CADialogue">GitHub</a></li>
+  <li id="ref-perrett2026neuralcadeditexpertbenchmark">Toby Perrett, Matthew Bouchard, William McCarthy. <em>neuralCAD-Edit: An Expert Benchmark for Multimodal-Instructed 3D CAD Model Editing</em>. arXiv preprint arXiv:2604.16170, 2026. <a href="https://arxiv.org/abs/2604.16170">arXiv</a></li>
+  <li id="ref-jones2021automatedatasetlearningapproach">Benjamin Jones, Dalton Hildreth, Duowen Chen et al. <em>AutoMate: A Dataset and Learning Approach for Automatic Mating of CAD Assemblies</em>. arXiv preprint arXiv:2105.12238, 2021. <a href="https://arxiv.org/abs/2105.12238">arXiv</a></li>
+  <li id="ref-sun2026brepassemblyllmreasoningbreps">Haopeng Sun, Sheng Jin, Wentao Liu, Chen Qian. <em>BRepAssemblyLLM: Reasoning over BReps for Executable CAD Assembly</em>. arXiv preprint arXiv:2612.16240, 2026. <a href="https://arxiv.org/abs/2612.16240">arXiv</a></li>
+</ol>
+</section>
+</article>
+      <nav class="chapter-pagination" aria-label="Chapter navigation"><a class="page-previous" rel="prev" href="cad-papers-editing.html">← Part 4: editing papers</a><a class="page-next" rel="next" href="cad-task-results.html">Task results →</a></nav>
+      <footer class="page-footer"><a href="#chapter-start">Back to top ↑</a></footer>
+    </main>
+  </div>
+  <button class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Close contents" type="button" hidden></button>
+</body>
+</html>

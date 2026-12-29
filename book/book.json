@@ -94,6 +94,24 @@
       "parent": "cad-papers.html"
     },
     {
+      "number": "2.4.B.4",
+      "title": "Part 4: editing papers",
+      "source": "chapters/cad-papers-editing.html",
+      "output": "cad-papers-editing.html",
+      "description": "Nine papers about changing a CAD part that already exists: editing a recipe by text, starting from a finished solid, and writing the rules that keep an edit exact.",
+      "group": "3d-generation",
+      "parent": "cad-papers.html"
+    },
+    {
+      "number": "2.4.B.5",
+      "title": "Reference: words and shapes",
+      "source": "chapters/cad-papers-words.html",
+      "output": "cad-papers-words.html",
+      "description": "A reference page for the CAD papers: the general shape of a recipe and of a B-rep, a picture for every sketch rule and every move, the words and CAD programs that the papers name, and what is still unsolved.",
+      "group": "3d-generation",
+      "parent": "cad-papers.html"
+    },
+    {
       "number": "2.4.C",
       "title": "Task results",
       "source": "chapters/cad-task-results.html",

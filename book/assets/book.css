@@ -889,3 +889,11 @@ article h2.paper-title .paper-tagline{display:block}
 .task-pair .equation-figure{margin:14px 0}
 .task-tag{display:inline-block;min-width:66px;font-weight:600;color:var(--gold)}
 @media(max-width:600px){.task-pair{padding-left:12px}}
+.cad-slider-demo .cad-slider-stage{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.cad-slider-demo svg{max-width:100%;height:auto;flex:0 0 auto}
+.cad-slider-controls{flex:1 1 260px;min-width:0}
+.cad-slider-row{display:block;font-weight:600}
+.cad-slider-row input{display:block;width:100%;margin:10px 0 16px;accent-color:#528682}
+.cad-slider-check{display:flex;gap:8px;align-items:flex-start}
+.cad-slider-check input{margin-top:5px;accent-color:#528682}
+.cad-slider-note{margin:14px 0 0;color:#69675f;min-height:3.4em}

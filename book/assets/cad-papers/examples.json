@@ -4605,5 +4605,187 @@
         "faces": 7
       }
     ]
+  },
+  "script_example": {
+    "file": "scripts/cad_script_example.py",
+    "lines": [
+      {
+        "code": "cq.Workplane(\"XZ\")",
+        "note": "1. where to draw: a plane"
+      },
+      {
+        "code": ".polyline([(0, 0), (20, 0), (20, 50), (0, 50)]).close()",
+        "note": "2. what to draw: a closed outline"
+      },
+      {
+        "code": ".revolve(360, (0, 0, 0), (0, 1, 0))",
+        "note": "3. a move and its numbers: spin the outline around an axis"
+      },
+      {
+        "code": ".faces(\">Z\").edges()",
+        "note": "4. point at something that exists: the rim of the top face"
+      },
+      {
+        "code": ".fillet(5)",
+        "note": "3. another move: a fillet rounds that rim, radius 5"
+      }
+    ],
+    "plane": {
+      "name": "XZ",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "outline": {
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          20,
+          50
+        ],
+        [
+          0,
+          50
+        ]
+      ],
+      "world": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          20.0,
+          0.0,
+          0.0
+        ],
+        [
+          20.0,
+          0.0,
+          50.0
+        ],
+        [
+          0.0,
+          0.0,
+          50.0
+        ]
+      ],
+      "closed": true,
+      "kernel_corners_match": true,
+      "lines_drawn": 3,
+      "lines_after_close": 4
+    },
+    "revolve": {
+      "angle": 360,
+      "axis": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "axis_world": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "radius": 20.0,
+      "height": 50.0,
+      "bounding_box": [
+        -20.0,
+        -20.0,
+        0.0,
+        20.0,
+        20.0,
+        50.0
+      ],
+      "faces": 3,
+      "face_types": {
+        "PLANE": 2,
+        "CYLINDER": 1
+      },
+      "edges_stored": 3,
+      "seam_edges": 1,
+      "real_edges": 2,
+      "points_stored": 2,
+      "volume_mm3": 62831.853,
+      "is_valid": true
+    },
+    "pick": {
+      "selector": ">Z",
+      "faces_picked": 1,
+      "face_kind": "PLANE",
+      "face_height": 50.0,
+      "edges_picked": 1,
+      "edge_kind": "CIRCLE",
+      "edge_radius": 20.0,
+      "edge_height": 50.0
+    },
+    "fillet": {
+      "radius": 5,
+      "faces_before": 3,
+      "new_faces": {
+        "TORUS": 1
+      },
+      "top_radius_after": 15.0,
+      "wall_top_after": 45.0,
+      "volume_removed_mm3": 636.543,
+      "bounding_box": [
+        -20.0,
+        -20.0,
+        0.0,
+        20.0,
+        20.0,
+        50.0
+      ],
+      "faces": 4,
+      "face_types": {
+        "CYLINDER": 1,
+        "TORUS": 1,
+        "PLANE": 2
+      },
+      "edges_stored": 5,
+      "seam_edges": 2,
+      "real_edges": 3,
+      "points_stored": 3,
+      "volume_mm3": 62195.31,
+      "is_valid": true
+    }
   }
 }

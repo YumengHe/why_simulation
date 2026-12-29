@@ -871,5 +871,642 @@
    "venue": "",
    "learns": "Plans and diffusion steps take turns"
   }
+ ],
+ "editing_note": "Part 4 (cad-papers-editing.html). These papers are about changing a part that already exists. They are kept apart from 'papers' so that the map, the timeline, and the counts of the thirteen papers in Parts 1 and 2 do not change. 'url' is used when a paper has no arXiv number. 'kind' is trained (the paper trains its own model), prompted (a ready-made model is only prompted), or benchmark (a dataset and a test).",
+ "editing_groups": [
+  {
+   "id": "edit-recipe",
+   "title": "Change a recipe by text",
+   "short": "Edit the recipe by text",
+   "lead": "You have the recipe. You say what to change. A trained model writes the changed recipe."
+  },
+  {
+   "id": "from-solid",
+   "title": "Start from a finished solid",
+   "short": "Start from a finished solid",
+   "lead": "You have only the faces. These papers first recover something you can change: a recipe, or a set of sliders."
+  },
+  {
+   "id": "keep-links",
+   "title": "Write the links, and test them",
+   "short": "Write the links and test them",
+   "lead": "A recipe that only matches the shape can still break when one number changes. These papers write the rules between numbers, or test them."
+  }
+ ],
+ "editing_papers": [
+  {
+   "id": "pr-cad",
+   "name": "PR-CAD",
+   "group": "edit-recipe",
+   "tagline": "make a part and keep changing it, one sentence at a time",
+   "input": "the current recipe (or nothing) + a sentence",
+   "output": "the whole new recipe, sketch and extrude only",
+   "gets": "recipe + sentence",
+   "gives": "new recipe",
+   "arxiv": "2026-04",
+   "arxiv_id": "2604.19773",
+   "venue": null,
+   "test": "Not run. No code is public yet. The authors say they will release it once the paper is accepted.",
+   "pipeline": {
+    "alt": "Two rows. Training: DeepCAD recipes have a move or a loop removed to make add and delete pairs, then the model copies answers and 1,000 reasoning chains, then it is trained by trying and scoring with a shape reward. In use: the current recipe and a sentence go to PR-CAD, which writes a whole new recipe, the CAD kernel builds it, the user looks, and the next sentence starts the next turn.",
+    "caption": "Top: how PR-CAD is trained. Bottom: one turn of use. The dashed arrow is the next turn.",
+    "rows": [
+     {
+      "title": "Training",
+      "stages": [
+       {
+        "label": "DeepCAD recipes",
+        "role": "input"
+       },
+       {
+        "label": "Remove a move or a loop",
+        "sub": "gives add and delete pairs",
+        "role": "check"
+       },
+       {
+        "label": "1. Copy",
+        "sub": "answers + 1,000 reasoning chains",
+        "role": "model"
+       },
+       {
+        "label": "2. Try and score",
+        "sub": "GRPO with a shape reward",
+        "role": "model"
+       }
+      ]
+     },
+     {
+      "title": "In use, turn after turn",
+      "feedback": {
+       "from": 3,
+       "to": 0,
+       "label": "the user asks for the next change"
+      },
+      "stages": [
+       {
+        "label": "Recipe so far + a sentence",
+        "sub": "empty recipe = make a new part",
+        "role": "input"
+       },
+       {
+        "label": "PR-CAD",
+        "sub": "Qwen2.5 7B, reasons in 4 steps",
+        "role": "model"
+       },
+       {
+        "label": "CAD kernel",
+        "sub": "builds the solid",
+        "role": "check"
+       },
+       {
+        "label": "Whole new recipe",
+        "sub": "and its solid",
+        "role": "output"
+       }
+      ]
+     }
+    ]
+   },
+   "kind": "trained"
+  },
+  {
+   "id": "llm4cad-editor",
+   "name": "LLM4CAD-Editor",
+   "group": "edit-recipe",
+   "tagline": "edit a script whose faces and edges have names",
+   "input": "a CAD script + a sentence",
+   "output": "the edited script, a recipe with revolve, fillet, chamfer, pocket, and groove",
+   "gets": "script + sentence",
+   "gives": "edited script",
+   "arxiv": "2026-06",
+   "arxiv_id": "2606.20607",
+   "venue": null,
+   "test": "Not run. The dataset and the script language are public. The trained model is not mentioned.",
+   "pipeline": {
+    "alt": "Two rows. Making training data: 107,994 scripts have a number changed or a line deleted by rules, giving 13,262 before and after pairs, and a vision-language model writes the request at three levels, giving 35,139 requests. Editing: a script and a request go to a fine-tuned Qwen3 32B, which writes the edited script.",
+    "caption": "Top: the training examples are made by rules, and a model only writes the sentences. Bottom: editing is one pass of one model.",
+    "rows": [
+     {
+      "title": "Making training data",
+      "stages": [
+       {
+        "label": "107,994 scripts",
+        "sub": "converted from WHUCAD",
+        "role": "input"
+       },
+       {
+        "label": "Change a number or delete a line",
+        "sub": "rules, no model",
+        "role": "check"
+       },
+       {
+        "label": "13,262 pairs",
+        "sub": "before and after",
+        "role": "data"
+       },
+       {
+        "label": "Qwen3-VL writes the requests",
+        "sub": "35,139, at three levels",
+        "role": "check"
+       }
+      ]
+     },
+     {
+      "title": "Editing",
+      "stages": [
+       {
+        "label": "Script + request",
+        "role": "input"
+       },
+       {
+        "label": "Fine-tuned Qwen3 32B",
+        "sub": "small added weights (LoRA)",
+        "role": "model"
+       },
+       {
+        "label": "Edited script",
+        "sub": "faces and edges named by history",
+        "role": "output"
+       }
+      ]
+     }
+    ]
+   },
+   "kind": "trained"
+  },
+  {
+   "id": "cad-refiner",
+   "name": "CAD-Refiner",
+   "group": "edit-recipe",
+   "tagline": "one small model for making a part and for refining it",
+   "input": "text, a picture, or an old recipe + a sentence",
+   "output": "a recipe, sketch and extrude only",
+   "gets": "text, picture, or recipe + sentence",
+   "gives": "recipe",
+   "arxiv": "2026-06",
+   "arxiv_id": null,
+   "url": "https://cvpr.thecvf.com/virtual/2026/poster/36796",
+   "venue": "CVPR 2026",
+   "test": "Not run. No public code was found.",
+   "pipeline": {
+    "alt": "Two rows. Reading the request: text, a picture, or an old recipe with a request goes to CAD Insighter, a prompted vision-language model, which writes a tree of the part, and encoders turn the tree, the text, the request, and the old recipe into vectors. Writing the recipe: a four-layer decoder writes the recipe, and during training the CAD Checker builds it in a kernel and makes the loss heavier when it finds a fault.",
+    "caption": "Top: a prompted model turns any input into a tree of the part. Bottom: a small decoder writes the recipe. The dashed arrow exists only during training.",
+    "link_rows": true,
+    "rows": [
+     {
+      "title": "Reading the request",
+      "stages": [
+       {
+        "label": "Text, picture, or old recipe + request",
+        "role": "input"
+       },
+       {
+        "label": "CAD Insighter",
+        "sub": "a prompted vision-language model",
+        "role": "check"
+       },
+       {
+        "label": "Tree of the part",
+        "sub": "part, sketch-extrude, face, loop, curve",
+        "role": "data"
+       },
+       {
+        "label": "Four encoders",
+        "sub": "tree, text, request, old recipe",
+        "role": "model"
+       }
+      ]
+     },
+     {
+      "title": "Writing the recipe",
+      "feedback": {
+       "from": 2,
+       "to": 0,
+       "label": "training only: a fault makes the loss heavier"
+      },
+      "stages": [
+       {
+        "label": "Decoder, 4 layers",
+        "role": "model"
+       },
+       {
+        "label": "Recipe",
+        "sub": "6 commands, 16 numbers each",
+        "role": "output"
+       },
+       {
+        "label": "CAD Checker",
+        "sub": "builds it in a kernel, looks for faults",
+        "role": "check"
+       }
+      ]
+     }
+    ]
+   },
+   "kind": "trained"
+  },
+  {
+   "id": "brepcoder",
+   "name": "BrepCoder",
+   "group": "from-solid",
+   "tagline": "read a B-rep and write its recipe as code",
+   "input": "a B-rep, and for some tasks part of its code or a question",
+   "output": "a recipe as Python-like code, sketch and extrude only",
+   "gets": "B-rep",
+   "gives": "recipe as code",
+   "arxiv": "2026-02",
+   "arxiv_id": "2602.22284",
+   "venue": null,
+   "test": "Not run. The paper does not mention a code release.",
+   "pipeline": {
+    "alt": "Two rows. Phase 1: a B-rep, as faces and which faces touch, goes through UV-Net and a graph network to give one token per face, and this encoder is trained by matching each B-rep with its own code and by writing that code. Phase 2: the frozen encoder, a three-layer projector, and Qwen2.5 1.5B turn the face tokens and a task prompt into Python-like CAD code.",
+    "caption": "Top: first an encoder learns to read a B-rep. Bottom: then the encoder is frozen and a language model learns to use its tokens.",
+    "link_rows": true,
+    "rows": [
+     {
+      "title": "Phase 1: teach an encoder to read a B-rep",
+      "stages": [
+       {
+        "label": "B-rep",
+        "sub": "faces + which faces touch",
+        "role": "input"
+       },
+       {
+        "label": "UV-Net + graph network",
+        "sub": "one token per face",
+        "role": "model"
+       },
+       {
+        "label": "Train with the code",
+        "sub": "match B-rep and code, and write the code",
+        "role": "model"
+       },
+       {
+        "label": "B-rep encoder",
+        "sub": "frozen from here on",
+        "role": "data"
+       }
+      ]
+     },
+     {
+      "title": "Phase 2: plug it into a language model",
+      "stages": [
+       {
+        "label": "Face tokens + task prompt",
+        "role": "input"
+       },
+       {
+        "label": "Projector",
+        "sub": "3 layers",
+        "role": "model"
+       },
+       {
+        "label": "Qwen2.5 1.5B",
+        "role": "model"
+       },
+       {
+        "label": "Python-like CAD code",
+        "sub": "or an answer A to D",
+        "role": "output"
+       }
+      ]
+     }
+    ]
+   },
+   "kind": "trained"
+  },
+  {
+   "id": "static-to-editable",
+   "name": "From Static Models to Editable CAD",
+   "group": "from-solid",
+   "tagline": "give a dead solid a set of sliders: numbers that you can drag",
+   "input": "a STEP solid with no history and no numbers to change",
+   "output": "a model with sliders, written as a Grasshopper definition. Not a recipe of sketches and moves",
+   "gets": "finished solid",
+   "gives": "sliders",
+   "arxiv": "2026-11",
+   "arxiv_id": "2611.00777",
+   "venue": null,
+   "test": "Not run.",
+   "pipeline": {
+    "alt": "Two rows. Read the solid: a STEP solid is read by the CAD kernel, which lists holes, patterns, symmetry, and distances, and a prompted LLM labels each dimension OPENED, FIXED, or MIRROR. Build and test: fixed, hand-written steps write the definition with sliders and limits taken from the kernel, the result is rebuilt and tested, fixes come from a closed list, and the output is a Grasshopper definition.",
+    "caption": "Nothing here is trained. The language model only chooses labels. Every number and every limit comes from the kernel.",
+    "link_rows": true,
+    "rows": [
+     {
+      "title": "Read the solid",
+      "stages": [
+       {
+        "label": "STEP solid",
+        "sub": "no history, nothing to drag",
+        "role": "input"
+       },
+       {
+        "label": "1. Kernel reads the faces",
+        "sub": "holes, patterns, symmetry, distances",
+        "role": "check"
+       },
+       {
+        "label": "2a. LLM labels each dimension",
+        "sub": "OPENED, FIXED, or MIRROR",
+        "role": "check"
+       }
+      ]
+     },
+     {
+      "title": "Build and test",
+      "feedback": {
+       "from": 1,
+       "to": 0,
+       "label": "fixes from a closed list"
+      },
+      "stages": [
+       {
+        "label": "2b. Fixed steps write the boxes",
+        "sub": "sliders + limits from the kernel",
+        "role": "check"
+       },
+       {
+        "label": "3. Rebuild and test",
+        "sub": "same shape? every slider safe?",
+        "role": "check"
+       },
+       {
+        "label": "Definition with sliders",
+        "sub": "drag one, the part rebuilds",
+        "role": "output"
+       }
+      ]
+     }
+    ]
+   },
+   "kind": "prompted"
+  },
+  {
+   "id": "constraint-alignment",
+   "name": "Aligning Constraint Generation",
+   "group": "keep-links",
+   "tagline": "teach a model to write the rules of a flat sketch",
+   "input": "the shapes of one flat sketch: points, lines, arcs, circles",
+   "output": "the rules and dimensions of that sketch. Not a recipe and not a solid",
+   "gets": "sketch shapes",
+   "gives": "sketch rules",
+   "arxiv": "2025-04",
+   "arxiv_id": "2504.13178",
+   "venue": "ICCV 2025",
+   "test": "Not run. The paper does not say whether the code is public.",
+   "pipeline": {
+    "alt": "Two rows. The model: the shapes of a sketch are given to Vitruvion, a transformer with pointers, which writes rules and dimensions as types and pointers with no numbers. Alignment training: the model writes 8 answers per sketch, the Fusion sketch solver judges each one, and a reward built from the verdict pushes good answers up.",
+    "caption": "Top: what the model reads and writes. Bottom: how the solver is used as the teacher.",
+    "rows": [
+     {
+      "title": "The model",
+      "stages": [
+       {
+        "label": "Sketch shapes",
+        "sub": "given, not predicted",
+        "role": "input"
+       },
+       {
+        "label": "Vitruvion",
+        "sub": "transformer with pointers",
+        "role": "model"
+       },
+       {
+        "label": "Rules + dimensions",
+        "sub": "types and pointers, no numbers",
+        "role": "output"
+       }
+      ]
+     },
+     {
+      "title": "Alignment training",
+      "feedback": {
+       "from": 2,
+       "to": 0,
+       "label": "answers with a higher reward are pushed up"
+      },
+      "stages": [
+       {
+        "label": "Model writes 8 answers",
+        "sub": "for one sketch",
+        "role": "model"
+       },
+       {
+        "label": "Fusion sketch solver",
+        "sub": "under, fully, over, or fails. Stable?",
+        "role": "check"
+       },
+       {
+        "label": "Reward",
+        "sub": "share that is fully pinned, minus penalties",
+        "role": "data"
+       }
+      ]
+     }
+    ]
+   },
+   "kind": "trained"
+  },
+  {
+   "id": "histcad",
+   "name": "HistCAD",
+   "group": "keep-links",
+   "tagline": "a dataset that keeps the rules, and a test that changes one number",
+   "input": "a recipe with one set of rules + one dimension to change",
+   "output": "a score: did the edit work and did the other relations survive. HistCAD is a dataset and a test, not a generator",
+   "gets": "recipe + rules",
+   "gives": "edit score",
+   "arxiv": "2026-02",
+   "arxiv_id": "2602.19171",
+   "venue": null,
+   "test": "Not run.",
+   "pipeline": {
+    "alt": "Two rows. The dataset: 180,495 histories from DeepCAD, the Fusion 360 Gallery, and industry, where each sketch keeps its rules, 3,476,914 constraints of 19 types. The test: a history with one set of rules has one dimension changed, the solver rebuilds it, three checks are made, target, valid, and kept, and the score is the share of edits that pass all three.",
+    "caption": "Top: what the dataset stores. Bottom: the test. The same edit is given to every set of rules, so only the rules can explain a different score.",
+    "rows": [
+     {
+      "title": "The dataset",
+      "stages": [
+       {
+        "label": "180,495 recipes",
+        "sub": "DeepCAD, Fusion 360 Gallery, industry",
+        "role": "input"
+       },
+       {
+        "label": "Every sketch keeps its rules",
+        "sub": "3,476,914 rules of 19 types",
+        "role": "data"
+       },
+       {
+        "label": "Three descriptions each",
+        "sub": "written by a language model",
+        "role": "data"
+       }
+      ]
+     },
+     {
+      "title": "The test",
+      "stages": [
+       {
+        "label": "Recipe + one set of rules",
+        "role": "input"
+       },
+       {
+        "label": "Change one dimension",
+        "sub": "to 70-90% or 111-143% of its size",
+        "role": "check"
+       },
+       {
+        "label": "Solver rebuilds",
+        "role": "check"
+       },
+       {
+        "label": "Score",
+        "sub": "target reached, still valid, relations kept",
+        "role": "output"
+       }
+      ]
+     }
+    ]
+   },
+   "kind": "benchmark"
+  },
+  {
+   "id": "relicad",
+   "name": "ReliCAD",
+   "group": "keep-links",
+   "tagline": "a prompted LLM that builds and edits through a real CAD program",
+   "input": "a sentence, or an existing model + a sentence",
+   "output": "a model with its recipe and rules, built in Fusion 360",
+   "gets": "text, or model + sentence",
+   "gives": "recipe with rules",
+   "arxiv": "2026-09",
+   "arxiv_id": "2609.22325",
+   "venue": null,
+   "test": "Not run. The paper does not mention a code release.",
+   "pipeline": {
+    "alt": "Two rows. Understand: a sentence, or a model with an edit request, becomes an intent list of features, sizes, and rules, then a modeling plan with an order and dependencies. Build, check, repair: the plan becomes API calls, Fusion 360 runs them, three checks are made, and a failure sends the work back to repair the list, the plan, or the calls, up to three times.",
+    "caption": "Nothing here is trained. A prompted LLM writes the list, the plan, and the calls. The CAD program runs them and reports what happened.",
+    "link_rows": true,
+    "rows": [
+     {
+      "title": "Understand",
+      "stages": [
+       {
+        "label": "Sentence, or model + edit request",
+        "role": "input"
+       },
+       {
+        "label": "1. Intent list",
+        "sub": "features, sizes, rules",
+        "role": "check"
+       },
+       {
+        "label": "2. Modeling plan",
+        "sub": "order + what depends on what",
+        "role": "check"
+       }
+      ]
+     },
+     {
+      "title": "Build, check, repair",
+      "feedback": {
+       "from": 2,
+       "to": 0,
+       "label": "fail: repair the list, the plan, or the calls (up to 3 times)"
+      },
+      "stages": [
+       {
+        "label": "3. API calls",
+        "sub": "sketch, rules, features",
+        "role": "check"
+       },
+       {
+        "label": "Fusion 360 runs them",
+        "sub": "and reports",
+        "role": "check"
+       },
+       {
+        "label": "3 checks",
+        "sub": "runs? matches the list? looks right?",
+        "role": "check"
+       },
+       {
+        "label": "Model with recipe and rules",
+        "role": "output"
+       }
+      ]
+     }
+    ]
+   },
+   "kind": "prompted"
+  },
+  {
+   "id": "dip-cad",
+   "name": "DIP-CAD",
+   "group": "keep-links",
+   "tagline": "build a part from one picture so that it survives an edit",
+   "input": "one picture of the finished part",
+   "output": "a FreeCAD file with its recipe and rules",
+   "gets": "one picture",
+   "gives": "recipe with rules",
+   "arxiv": "2026-09",
+   "arxiv_id": "2609.22688",
+   "venue": null,
+   "test": "Not run. The paper says code and data are available on request.",
+   "pipeline": {
+    "alt": "Two rows, repeated for each step of the build. Plan one step: the target picture and the model so far, with its edges labeled, go to a prompted vision-language model that picks the next command and then draws the sketch. Constrain, run, judge: rules are added in a fixed order, FreeCAD runs the step, the model judges a preview, and an accepted step is added to the FreeCAD file.",
+    "caption": "One step of the build. The loop runs until the model says END, or for 25 steps at most. Nothing here is trained.",
+    "link_rows": true,
+    "rows": [
+     {
+      "title": "Plan one step",
+      "stages": [
+       {
+        "label": "Target picture + model so far",
+        "sub": "every edge has an ID label",
+        "role": "input"
+       },
+       {
+        "label": "1. Pick the next command",
+        "sub": "1 of 16 kinds, with references",
+        "role": "check"
+       },
+       {
+        "label": "2. Draw the sketch",
+        "sub": "closed loops, in picture coordinates",
+        "role": "check"
+       }
+      ]
+     },
+     {
+      "title": "Constrain, run, judge",
+      "stages": [
+       {
+        "label": "Add rules in order",
+        "sub": "to old edges, inside the sketch, then sizes",
+        "role": "check"
+       },
+       {
+        "label": "FreeCAD runs the step",
+        "role": "check"
+       },
+       {
+        "label": "3. Judge a preview",
+        "sub": "REJECT: plan the step again",
+        "role": "check"
+       },
+       {
+        "label": "FreeCAD file",
+        "sub": "recipe + rules",
+        "role": "output"
+       }
+      ]
+     }
+    ]
+   },
+   "kind": "prompted"
+  }
  ]
 }

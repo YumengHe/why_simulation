@@ -10,7 +10,7 @@
     <li><strong>The authors' code and the authors' trained model.</strong> We downloaded both and kept the authors' settings. Nothing was retrained.</li>
     <li><strong>A small test.</strong> Each model got between 64 and 500 tries. Where a model needs an input, the inputs came from the test data that came with its code.</li>
     <li><strong>One try for each task.</strong> Nothing was repeated until it worked. A try that fails is counted as a failure.</li>
-    <li><strong>A script judges the result.</strong> It opens each result in a <a href="cad-papers.html#cad-kernel">CAD kernel</a> and checks that it is a closed solid. No person decides.</li>
+    <li><strong>A script judges the result.</strong> It opens each result in a <a href="cad-papers-words.html#cad-kernel">CAD kernel</a> and checks that it is a closed solid. No person decides.</li>
   </ul>
   <p>The first four papers (BrepGen, CADFusion, CAD-Editor, cadrille) were run on 9 December 2026. The next four (FlexCAD, CADENA, FutureCAD, NURBGen) were run on 12 December 2026.</p>
 
@@ -18,7 +18,7 @@
   <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Word</th><th>What it means here</th></tr></thead>
     <tbody>
-      <tr><th>Usable solid</th><td>A closed solid that the <a href="cad-papers.html#cad-kernel">CAD kernel</a> opens without errors. A result with a gap in its surface does not count. A result that cannot be built at all does not count either.</td></tr>
+      <tr><th>Usable solid</th><td>A closed solid that the <a href="cad-papers-words.html#cad-kernel">CAD kernel</a> opens without errors. A result with a gap in its surface does not count. A result that cannot be built at all does not count either.</td></tr>
       <tr><th>Intended part</th><td>The correct answer that came with the test data. The model never sees it. The pictures also call it "the intended shape", "true shape", or "part to copy".</td></tr>
       <tr><th>Try</th><td>One single run of the model on one task.</td></tr>
     </tbody>
@@ -64,7 +64,7 @@
 <section id="reading" data-title="What the numbers say">
   <h2>What the numbers say</h2>
   <ul>
-    <li><strong>The recipe papers were the reliable ones.</strong> They gave a usable solid in 75% to 98% of tries. The two B-rep papers gave 63% and 53%. One reason: a recipe is run by a <a href="cad-papers.html#cad-kernel">CAD kernel</a>, and the kernel closes the solid. A B-rep model has to make faces that close up by themselves.</li>
+    <li><strong>The recipe papers were the reliable ones.</strong> They gave a usable solid in 75% to 98% of tries. The two B-rep papers gave 63% and 53%. One reason: a recipe is run by a <a href="cad-papers-words.html#cad-kernel">CAD kernel</a>, and the kernel closes the solid. A B-rep model has to make faces that close up by themselves.</li>
     <li><strong>cadrille did best.</strong> Almost every result was usable, it was the fastest, and its copies overlap the intended part by 88% on average. It also has an easier job than most, because it is shown the part that it must rebuild.</li>
     <li><strong>Seven of the eight are a language model that was trained further.</strong> The released model files show which one: Llama-3 8B for FlexCAD, CADFusion, and CAD-Editor, Qwen2-VL 2B for cadrille and CADENA, Qwen2.5 7B for FutureCAD, and Qwen3 4B for NURBGen. Only BrepGen, the oldest, uses its own diffusion models.</li>
     <li><strong>Recipes are getting richer, slowly.</strong> The four recipe papers up to 2025 only sketch and extrude. FutureCAD and CADENA know <a href="cad-papers-recipe.html#move-names">more moves</a>. In our test FutureCAD used one of them in 22 of 200 answers, and 18 of those 22 were a revolve.</li>
