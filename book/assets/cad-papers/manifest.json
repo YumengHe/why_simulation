@@ -465,6 +465,12 @@
       "height": 356
     },
     {
+      "file": "open-problems-map.svg",
+      "title": "The open problems of the CAD papers in their groups. Richer parts: 1. Recipes with rich moves; 2. More than one part. From a solid back to a recipe: 3. From a bare solid to a recipe worth editing; 4. Changing a size on a finished solid, by text. Links and rules: 5. Writing the rules; 6. Knowing what the designer meant; 7. Who decides a link. Judging and building: 8. How to score an edit; 9. Small trained model or big prompted model. Problems 3, 5, and 6 meet in one place: take a finished solid, recover a recipe with its rules, and prove it by changing a number.",
+      "width": 600,
+      "height": 368
+    },
+    {
       "file": "relicad-pin.svg",
       "title": "A lever with a pivot pin, before and after the pin is moved up by 10. With rules, the round end keeps the same center as the pin and the two sides stay tangent to it, so the whole end follows. Without rules, only the pin hole moves, and it breaks out of the round end.",
       "width": 600,
@@ -1252,6 +1258,30 @@
       "not_kernels": [
         "CadQuery",
         "FreeCAD"
+      ]
+    },
+    "open-problems-map.svg": {
+      "names": [
+        "Recipes with rich moves",
+        "More than one part",
+        "From a bare solid to a recipe worth editing",
+        "Changing a size on a finished solid, by text",
+        "Writing the rules",
+        "Knowing what the designer meant",
+        "Who decides a link",
+        "How to score an edit",
+        "Small trained model or big prompted model"
+      ],
+      "groups": [
+        "richer-parts",
+        "solid-to-recipe",
+        "links-and-rules",
+        "judging"
+      ],
+      "meet": [
+        3,
+        5,
+        6
       ]
     },
     "relicad-pin.svg": {

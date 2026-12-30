@@ -1,5 +1,5 @@
 <header class="chapter-header" id="chapter-start">
-  <h1><span class="chapter-number">2.4.C.1</span> Part 1: results for the recipe papers</h1>
+  <h1><span class="chapter-number">2.4.D.1</span> Results for the recipe papers</h1>
   <p class="lead">Six papers write a recipe, and all six released their code. This part shows one or more tasks for each paper, the result that came back, and the counts for the whole test. The words "usable solid", "intended part", and "try" are explained in <a href="cad-task-results.html#words">the overview</a>.</p>
 </header>
 
@@ -22,7 +22,7 @@
 <section id="flexcad" data-title="FlexCAD">
   <h2 class="paper-title"><span class="paper-name">FlexCAD</span> <span class="paper-tagline">Blank out one piece of a recipe, and the model fills the gap</span></h2>
   <dl class="paper-facts">
-    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#flexcad">FlexCAD in 2.4.B.1</a>{{cite:zhang2025flexcadunifiedversatilecontrollable}}</dd></div>
+    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#flexcad">FlexCAD in 2.4.C.1</a>{{cite:zhang2025flexcadunifiedversatilecontrollable}}</dd></div>
     <div><dt>Goes in</dt><dd>The recipe of a part that exists, with one piece blanked out. The piece is a whole sketch, an extrude, or one face of a sketch.</dd></div>
     <div><dt>Comes out</dt><dd>The recipe with the blank refilled. It builds a variation of the part.</dd></div>
     <div><dt>Built on</dt><dd>Llama-3 8B, a language model that was trained further.</dd></div>
@@ -62,7 +62,7 @@
 <section id="cadfusion" data-title="CADFusion">
   <h2 class="paper-title"><span class="paper-name">CADFusion</span> <span class="paper-tagline">A sentence goes in, a recipe comes out</span></h2>
   <dl class="paper-facts">
-    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#cadfusion">CADFusion in 2.4.B.1</a>{{cite:wang2025texttocadgenerationinfusingvisual}}</dd></div>
+    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#cadfusion">CADFusion in 2.4.C.1</a>{{cite:wang2025texttocadgenerationinfusingvisual}}</dd></div>
     <div><dt>Goes in</dt><dd>One or two sentences that describe a part.</dd></div>
     <div><dt>Comes out</dt><dd>A recipe that uses sketch and extrude. Running it builds the part.</dd></div>
     <div><dt>Built on</dt><dd>Llama-3 8B, a language model that was trained further.</dd></div>
@@ -148,7 +148,7 @@
 <section id="cad-editor" data-title="CAD-Editor">
   <h2 class="paper-title"><span class="paper-name">CAD-Editor</span> <span class="paper-tagline">A part and an instruction go in, the changed part comes out</span></h2>
   <dl class="paper-facts">
-    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#cad-editor">CAD-Editor in 2.4.B.1</a>{{cite:yuan2025cadeditorlocatetheninfillframeworkautomated}}</dd></div>
+    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#cad-editor">CAD-Editor in 2.4.C.1</a>{{cite:yuan2025cadeditorlocatetheninfillframeworkautomated}}</dd></div>
     <div><dt>Goes in</dt><dd>The recipe of a part that exists, and a short instruction that says what to change.</dd></div>
     <div><dt>Comes out</dt><dd>The changed recipe.</dd></div>
     <div><dt>Built on</dt><dd>Llama-3 8B, a language model that was trained further.</dd></div>
@@ -209,7 +209,7 @@
 <section id="cadrille" data-title="cadrille">
   <h2 class="paper-title"><span class="paper-name">cadrille</span> <span class="paper-tagline">Points on a surface go in, a recipe comes out</span></h2>
   <dl class="paper-facts">
-    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#cadrille">cadrille in 2.4.B.1</a>{{cite:kolodiazhnyi2026cadrillemultimodalcadreconstruction}}</dd></div>
+    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#cadrille">cadrille in 2.4.C.1</a>{{cite:kolodiazhnyi2026cadrillemultimodalcadreconstruction}}</dd></div>
     <div><dt>Goes in</dt><dd>256 points scattered on the surface of a part, like a rough 3D scan. In a second test, a description in words.</dd></div>
     <div><dt>Comes out</dt><dd>A recipe, written as CadQuery code. Running the code builds the part.</dd></div>
     <div><dt>Built on</dt><dd>Qwen2-VL 2B, a language model that also reads pictures, trained further.</dd></div>
@@ -273,7 +273,7 @@ r=w0.sketch().arc((-28,55),(-58,-7),(-27,-67)).arc((-1,-100),(29,-69))
 <section id="futurecad" data-title="FutureCAD">
   <h2 class="paper-title"><span class="paper-name">FutureCAD</span> <span class="paper-tagline">A description goes in, a recipe with richer moves comes out</span></h2>
   <dl class="paper-facts">
-    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#futurecad">FutureCAD in 2.4.B.1</a>{{cite:li2026highfidelitycadgenerationllmdriven}}</dd></div>
+    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#futurecad">FutureCAD in 2.4.C.1</a>{{cite:li2026highfidelitycadgenerationllmdriven}}</dd></div>
     <div><dt>Goes in</dt><dd>A written description of a part.</dd></div>
     <div><dt>Comes out</dt><dd>A recipe, written as CadQuery code. Besides sketch and extrude it may use four <a href="cad-papers-recipe.html#move-names">richer moves</a>: revolve, fillet, chamfer, and shell.</dd></div>
     <div><dt>Built on</dt><dd>Qwen2.5 7B, a language model that was trained further, plus a small second network that finds the edges that a sentence points at.</dd></div>
@@ -322,7 +322,7 @@ r=w0.sketch().arc((-28,55),(-58,-7),(-27,-67)).arc((-1,-100),(29,-69))
 <section id="cadena" data-title="CADENA">
   <h2 class="paper-title"><span class="paper-name">CADENA</span> <span class="paper-tagline">A shape goes in, a recipe comes out one move at a time</span></h2>
   <dl class="paper-facts">
-    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#cadena">CADENA in 2.4.B.1</a>{{cite:kabisov2026cadenastepwisecadreverse}}</dd></div>
+    <div><dt>The paper</dt><dd><a href="cad-papers-recipe.html#cadena">CADENA in 2.4.C.1</a>{{cite:kabisov2026cadenastepwisecadreverse}}</dd></div>
     <div><dt>Goes in</dt><dd>The shape of a part, as a mesh and a picture.</dd></div>
     <div><dt>Comes out</dt><dd>A recipe that rebuilds it. The model does not write the whole recipe in one go. It adds one move, looks at what it has built so far next to the target, and then decides the next move. It may use up to 20 moves.</dd></div>
     <div><dt>Built on</dt><dd>Qwen2-VL 2B, a language model that also reads pictures, trained further.</dd></div>
@@ -369,5 +369,5 @@ r=w0.sketch().arc((-28,55),(-58,-7),(-27,-67)).arc((-1,-100),(29,-69))
 
 <section id="next" data-title="Where to read next">
   <h2>Where to read next</h2>
-  <p><a href="cad-task-results-brep.html#chapter-start">Part 2</a> has the results for the two B-rep papers that could be run. <a href="cad-task-results.html#summary">The overview</a> puts all eight tests in one table.</p>
+  <p><a href="cad-task-results-brep.html#chapter-start">The B-rep page</a> has the results for the two B-rep papers that could be run. <a href="cad-task-results.html#summary">The overview</a> puts all eight tests in one table.</p>
 </section>

@@ -1508,5 +1508,102 @@
    },
    "kind": "prompted"
   }
- ]
+ ],
+ "open_problems": {
+  "as_of": "December 2026",
+  "groups": [
+   {
+    "id": "richer-parts",
+    "title": "Richer parts",
+    "short": "Richer parts",
+    "intro": "Most models still build simple parts, and one part at a time.",
+    "rows": [
+     {
+      "number": 1,
+      "name": "Recipes with rich moves",
+      "closest": "FutureCAD, CADENA, and LLM4CAD-Editor go beyond sketch and extrude. ReliCAD and DIP-CAD do too, by prompting a big model.",
+      "missing": "PR-CAD, CAD-Refiner, BrepCoder, and CAD-Editor still write sketch and extrude only. Training data with rich moves is small: HistCAD has 18,352 such recipes, DeepCAD has none."
+     },
+     {
+      "number": 2,
+      "name": "More than one part",
+      "closest": "From Static Models to Editable CAD joins parts with pins and bolts.",
+      "missing": "Assemblies are future work in ReliCAD and are not in the other papers."
+     }
+    ]
+   },
+   {
+    "id": "solid-to-recipe",
+    "title": "From a finished solid back to something you can edit",
+    "short": "From a solid back to a recipe",
+    "intro": "A finished solid has no steps. Getting steps back, or changing the solid without them, is still hard.",
+    "rows": [
+     {
+      "number": 3,
+      "name": "From a bare solid to a recipe worth editing",
+      "closest": "BrepCoder turns a B-rep into a recipe. From Static Models to Editable CAD turns one into sliders.",
+      "missing": "BrepCoder stops at sketch and extrude. The slider method was tried on five parts with flat and round faces. No paper grades a recovered recipe by editing it."
+     },
+     {
+      "number": 4,
+      "name": "Changing a size on a finished solid, by text",
+      "closest": "B-repLer edits a solid by text, but only adds and removes.",
+      "missing": "\"Make this hole 2 mm wider\" on a solid with no recipe was not found."
+     }
+    ]
+   },
+   {
+    "id": "links-and-rules",
+    "title": "Links and rules",
+    "short": "Links and rules",
+    "intro": "A part only edits well when its recipe holds the right rules. Writing them, and knowing which ones the designer meant, is the least solved part.",
+    "rows": [
+     {
+      "number": 5,
+      "name": "Writing the rules",
+      "closest": "Aligning Constraint Generation, for one flat sketch. HistCAD's rule-writing model. ReliCAD and DIP-CAD, while they build.",
+      "missing": "HistCAD's best model passes 52.4% of edits on simple parts and 29.0% on industrial ones. Rules between two features, not inside one sketch, are barely covered."
+     },
+     {
+      "number": 6,
+      "name": "Knowing what the designer meant",
+      "closest": "From Static Models to Editable CAD lets a language model guess it.",
+      "missing": "Two holes that are equal today may be linked or equal by chance. The solid cannot say. Only data with the true rules can grade a guess."
+     },
+     {
+      "number": 7,
+      "name": "Who decides a link",
+      "closest": "A model alone: From Static Models to Editable CAD. A person alone: the designer, by hand, in any CAD program. Both together, for two parts: AutoMate.",
+      "missing": "Inside one part, a model that proposes links on a solid and a person who confirms them with a click were not found together. The papers that come close are in <a href=\"#gap-links\">a closer look: who decides the links?</a>"
+     }
+    ]
+   },
+   {
+    "id": "judging",
+    "title": "How the work is judged and built",
+    "short": "Judging and building",
+    "intro": "Even the way to measure progress is not settled yet.",
+    "rows": [
+     {
+      "number": 8,
+      "name": "How to score an edit",
+      "closest": "HistCAD changes one number and checks named relations. DIP-CAD makes all depths 10% deeper.",
+      "missing": "Most papers compare with one reference shape. There is no common test that any method's output can take, and no test of a chain of edits."
+     },
+     {
+      "number": 9,
+      "name": "Small trained model or big prompted model",
+      "closest": "The newest systems train nothing: ReliCAD, DIP-CAD, From Static Models to Editable CAD.",
+      "missing": "They need a closed model and often a commercial CAD program. Cost is not reported. Whether a small open model can do the same is open."
+     }
+    ]
+   }
+  ],
+  "meet": [
+   3,
+   5,
+   6
+  ],
+  "meet_text": "take a finished solid, recover a recipe with its rules, and prove it by changing a number"
+ }
 }

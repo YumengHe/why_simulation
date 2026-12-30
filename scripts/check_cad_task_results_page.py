@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that the Task results pages (2.4.C and its two parts) agree with their data.
+"""Check that the Task results pages (2.4.D and its two parts) agree with their data.
 
 Run after prepare_cad_task_results.py. It compares the pages with
 cad_task_results.json (the counts of the test), with the picture manifest
@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'book/assets/cad-task-results'
 TEXTS = ROOT / 'scripts/cad_task_results/data'
 PAGES = ['cad-task-results.html', 'cad-task-results-recipe.html', 'cad-task-results-brep.html']
-OTHER_CAD_PAGES = ['cad.html', 'cad-equations.html', 'cad-papers.html', 'cad-papers-recipe.html', 'cad-papers-brep.html', 'cad-papers-moving.html', 'cad-papers-editing.html', 'cad-papers-words.html']
+OTHER_CAD_PAGES = ['cad.html', 'cad-equations.html', 'cad-papers.html', 'cad-papers-recipe.html', 'cad-papers-brep.html', 'cad-papers-moving.html', 'cad-papers-editing.html', 'cad-definitions.html', 'cad-open-problems.html']
 sources = {name: (ROOT / 'book/chapters' / name).read_text() for name in PAGES}
 data = json.loads((ROOT / 'scripts/cad_task_results.json').read_text())
 manifest = json.loads((ASSETS / 'manifest.json').read_text())['figures']

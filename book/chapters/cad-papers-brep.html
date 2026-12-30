@@ -1,5 +1,5 @@
 <header class="chapter-header" id="chapter-start">
-  <h1><span class="chapter-number">2.4.B.2</span> Part 2: papers that write a B-rep</h1>
+  <h1><span class="chapter-number">2.4.C.2</span> Part 2: papers that write a B-rep</h1>
   <p class="lead">Seven papers whose model writes the finished faces, edges, and corners itself. They are in the order they first appeared.</p>
 </header>
 
@@ -9,7 +9,7 @@
 
 <section id="brep-overview" data-title="The question every paper must answer">
   <h2>The question every paper must answer</h2>
-  <p>Seven papers, in the order they appeared. All of them output a B-rep: the three lists of faces, edges, and corners shown in <a href="cad-papers-words.html#brep-shape">the general shape of a B-rep</a>. No <a href="cad-papers-words.html#cad-kernel">CAD kernel</a> builds the solid for them from steps. So each paper has to answer one question in its own way: <strong>how do the faces end up connected?</strong></p>
+  <p>Seven papers, in the order they appeared. All of them output a <a class="word-link" href="cad-definitions.html#brep">B-rep</a>: the three lists of faces, edges, and corners shown in <a href="cad-definitions.html#brep-shape">the general shape of a B-rep</a>. No <a href="cad-definitions.html#cad-kernel">CAD kernel</a> builds the solid for them from steps. So each paper has to answer one question in its own way: <strong>how do the faces end up connected?</strong></p>
   <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Paper</th><th>How one face is written</th><th>How the faces get connected</th></tr></thead>
     <tbody>
@@ -28,12 +28,12 @@
   <h2 class="paper-title"><span class="paper-name">BrepGen</span> <span class="paper-tagline">Diffusion that outputs a B-rep directly</span></h2>
   <dl class="paper-facts">
     <div><dt>Input</dt><dd>Nothing (or a class label).</dd></div>
-    <div><dt>Output</dt><dd>A B-rep: its faces, edges, and corners. <a href="cad-papers-words.html#brep-shape">What a B-rep looks like</a>.</dd></div>
+    <div><dt>Output</dt><dd>A B-rep: its faces, edges, and corners. <a href="cad-definitions.html#brep-shape">What a B-rep looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Generate: make a new part.</dd></div>
     <div><dt>First posted</dt><dd>Jan 2024 · SIGGRAPH 2024 · <a href="https://arxiv.org/abs/2401.15563">arXiv:2401.15563</a>{{cite:xu2024brepgenbrepgenerativediffusion}}</dd></div>
     <div><dt>Our test</dt><dd><a href="cad-task-results-brep.html#brepgen">40 of 64 tries (63%) gave a usable solid</a>.</dd></div>
   </dl>
-  <p><strong>The problem.</strong> <a href="cad.html#text2cad">Text2CAD</a> and <a href="cad.html#cad-recode">CAD-Recode</a>, from <a href="cad.html">the CAD chapter</a>, do not make the solid. They write a recipe, and CAD software follows it. Sketch-and-extrude recipes give boxes, cylinders, and plates with holes. They cannot easily give a curved chair seat. So can a model skip the recipe and output the finished solid itself: its faces, edges, and corners? That is hard, because a B-rep is not a loose list of surfaces. The pieces must connect exactly.</p>
+  <p><strong>The problem.</strong> <a href="cad.html#text2cad">Text2CAD</a> and <a href="cad.html#cad-recode">CAD-Recode</a>, from <a href="cad.html">the CAD chapter</a>, do not make the solid. They write a <a class="word-link" href="cad-definitions.html#recipe">recipe</a>, and CAD software follows it. <a class="word-link" href="cad-definitions.html#sketch-extrude-only">Sketch-and-extrude</a> recipes give boxes, cylinders, and plates with holes. They cannot easily give a curved chair seat. So can a model skip the recipe and output the finished solid itself: its faces, edges, and corners? That is hard, because a B-rep is not a loose list of surfaces. The pieces must connect exactly.</p>
   <p><strong>The idea in one line.</strong> Write the solid as a family tree (solid → faces → edges → corners) and generate it top-down with diffusion: the big pieces first, then the small ones.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/pipeline-brepgen.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-brepgen.svg" alt="Noise is cleaned by four diffusion models in order: face boxes, face shapes, edge boxes, then edge curves and corner points. Twin edges are merged and a CAD library builds the solid." width="600" height="226"></a>
@@ -98,7 +98,7 @@
   <h2 class="paper-title"><span class="paper-name">CADDreamer</span> <span class="paper-tagline">One photo in, a B-rep out</span></h2>
   <dl class="paper-facts">
     <div><dt>Input</dt><dd>One photo.</dd></div>
-    <div><dt>Output</dt><dd>A B-rep: its faces, edges, and corners. <a href="cad-papers-words.html#brep-shape">What a B-rep looks like</a>.</dd></div>
+    <div><dt>Output</dt><dd>A B-rep: its faces, edges, and corners. <a href="cad-definitions.html#brep-shape">What a B-rep looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Convert: rebuild a part that exists in another form.</dd></div>
     <div><dt>First posted</dt><dd>Feb 2025 · CVPR 2025 · <a href="https://arxiv.org/abs/2502.20732">arXiv:2502.20732</a>{{cite:li2025caddreamercadobjectgeneration}}</dd></div>
     <div><dt>Our test</dt><dd><a href="cad-task-results.html#not-tested">Not run yet</a>. The code is public.</dd></div>
@@ -202,12 +202,12 @@
   <h2 class="paper-title"><span class="paper-name">B-repLer</span> <span class="paper-tagline">Edit a finished part with a sentence, no recipe needed</span></h2>
   <dl class="paper-facts">
     <div><dt>Input</dt><dd>A finished solid + a sentence (+ a picture).</dd></div>
-    <div><dt>Output</dt><dd>The edited B-rep: its faces, edges, and corners. <a href="cad-papers-words.html#brep-shape">What a B-rep looks like</a>.</dd></div>
+    <div><dt>Output</dt><dd>The edited B-rep: its faces, edges, and corners. <a href="cad-definitions.html#brep-shape">What a B-rep looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Edit: change a part that already exists.</dd></div>
     <div><dt>First posted</dt><dd>Aug 2025 · SIGGRAPH 2026 · <a href="https://arxiv.org/abs/2508.10201">arXiv:2508.10201</a>{{cite:liu2026breplerlanguageguidededitingcad}}</dd></div>
     <div><dt>Our test</dt><dd><a href="cad-task-results.html#not-tested">Not run yet</a>. The code is public.</dd></div>
   </dl>
-  <p><strong>The problem.</strong> <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a> edits the recipe. That has two walls. Most real parts have no recipe: a part usually arrives as a finished solid in a STEP file, and the steps that made it are gone. And the recipe world is sketch-and-extrude, so even when recipe editing works, it only works on simple blocky parts. So far the choice was free curves or editable, never both. This paper goes after that gap from the other side: make the faces themselves editable by text.</p>
+  <p><strong>The problem.</strong> <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a> edits the recipe. That has two walls. Most real parts have no recipe: a part usually arrives as a finished solid in a <a class="word-link" href="cad-definitions.html#step-file">STEP file</a>, and the steps that made it are gone. And the recipe world is <a class="word-link" href="cad-definitions.html#sketch-extrude-only">sketch-and-extrude</a>, so even when recipe editing works, it only works on simple blocky parts. So far the choice was free curves or editable, never both. This paper goes after that gap from the other side: make the faces themselves editable by text.</p>
   <p><strong>The idea in one line.</strong> Turn every face of the part into a short code. Give a model the codes, your sentence, and a picture. Let it write a new list of face codes. Decode that back into a solid.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/pipeline-b-repler.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-b-repler.svg" alt="Two rows. Data factory: a real part has one face deleted in CAD software, which heals the solid, and a vision-language model describes the change in both directions. Model: the face codes, the sentence and a picture are read by frozen readers, a mixer combines them, a writer outputs new face codes one face at a time, and a decoder builds the edited solid." width="600" height="400"></a>
@@ -217,7 +217,7 @@
   <p><strong>Part A, where the training data comes from.</strong> It is the same trick as <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a>: make the difference first, describe it afterwards. But the difference is made in a new way.</p>
   <ol>
     <li>Take a real part from the ABC collection.</li>
-    <li>In real CAD software (Fusion 360), delete one face and let the software heal the solid. Deleting the wall of a hole makes the hole disappear. Deleting the side of a bump makes the bump disappear. If the result is still a valid solid, keep it.</li>
+    <li>In real CAD software (<a class="word-link" href="cad-definitions.html#fusion-360">Fusion 360</a>), delete one face and let the software heal the solid. Deleting the wall of a hole makes the hole disappear. Deleting the side of a bump makes the bump disappear. If the result is still a valid solid, keep it.</li>
     <li>Now there is a before and an after. Take a picture of each.</li>
     <li>Show both pictures to a large vision-language model and ask it to describe the change. It writes "remove the hole". In the same go it writes the reverse: "add a round hole".</li>
     <li>Do that for every face of every part.</li>
@@ -298,12 +298,12 @@
   <h2 class="paper-title"><span class="paper-name">NURBGen</span> <span class="paper-tagline">Text to free curved surfaces</span></h2>
   <dl class="paper-facts">
     <div><dt>Input</dt><dd>Text.</dd></div>
-    <div><dt>Output</dt><dd>The faces of a B-rep, each written as a NURBS surface. A CAD library sews them into a solid. <a href="cad-papers-words.html#brep-shape">What a B-rep looks like</a>.</dd></div>
+    <div><dt>Output</dt><dd>The faces of a B-rep, each written as a NURBS surface. A CAD library sews them into a solid. <a href="cad-definitions.html#brep-shape">What a B-rep looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Generate: make a new part.</dd></div>
     <div><dt>First posted</dt><dd>Nov 2025 · AAAI 2026 · <a href="https://arxiv.org/abs/2511.06194">arXiv:2511.06194</a>{{cite:usama2025nurbgenhighfidelitytexttocadgeneration}}</dd></div>
     <div><dt>Our test</dt><dd><a href="cad-task-results-brep.html#nurbgen">53 of 100 tries (53%) gave a usable solid</a>, after a joining step that we added.</dd></div>
   </dl>
-  <p><strong>The problem.</strong> Two things hold text-to-CAD back. The first is the moves: recipe models know sketch and extrude, <a href="cad-papers-recipe.html#futurecad">FutureCAD</a> added four more, and none of them makes a freely curved surface. The second is the data. A huge collection of real parts, called ABC, has about a million models and is full of curved surfaces. But it has no recipes. Each part is stored only as its finished solid, with no steps. So the biggest, richest dataset is useless to every recipe paper.</p>
+  <p><strong>The problem.</strong> Two things hold text-to-CAD back. The first is the moves: recipe models know <a class="word-link" href="cad-definitions.html#sketch-extrude-only">sketch and extrude</a>, <a href="cad-papers-recipe.html#futurecad">FutureCAD</a> added four more, and none of them makes a freely curved surface. The second is the data. A huge collection of real parts, called ABC, has about a million models and is full of curved surfaces. But it has no recipes. Each part is stored only as its finished solid, with no steps. So the biggest, richest dataset is useless to every recipe paper.</p>
   <p><strong>The idea in one line.</strong> Skip the recipe. Let the LLM write the surfaces themselves, face by face, in the standard free-curve format (NURBS). Then the model can learn from ABC.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/pipeline-nurbgen.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-nurbgen.svg" alt="Two rows. Training data: each face of an ABC part is written as NURBS numbers in a text file, and a vision model writes a caption. Use: a description goes to the LLM, which writes the list of faces, a script builds each face, the CAD library sews them, and a solid comes out if every border found a partner." width="600" height="396"></a>
@@ -381,7 +381,7 @@
   <h2 class="paper-title"><span class="paper-name">AutoBrep</span> <span class="paper-tagline">Write a whole B-rep the way an LLM writes a sentence</span></h2>
   <dl class="paper-facts">
     <div><dt>Input</dt><dd>Nothing, or a few faces to keep.</dd></div>
-    <div><dt>Output</dt><dd>A B-rep: faces, edges, and who touches whom, written as one row of tokens. <a href="cad-papers-words.html#brep-shape">What a B-rep looks like</a>.</dd></div>
+    <div><dt>Output</dt><dd>A B-rep: faces, edges, and who touches whom, written as one row of tokens. <a href="cad-definitions.html#brep-shape">What a B-rep looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Generate: make a new part.</dd></div>
     <div><dt>First posted</dt><dd>Dec 2025 · SIGGRAPH Asia 2025 · <a href="https://arxiv.org/abs/2512.03018">arXiv:2512.03018</a>{{cite:xu2025autobrepautoregressivebrepgeneration}}</dd></div>
     <div><dt>Our test</dt><dd><a href="cad-task-results.html#not-tested">Not run yet</a>. The code is public.</dd></div>
@@ -433,7 +433,7 @@
   <p><strong>3. The order of the row: in ripples.</strong> Writing starts at one face, the lowest one. Next come all the faces that touch it. Then all the faces that touch those, and so on, like ripples spreading in water. Inside one ripple the faces are written in a fixed order, sorted by where they are. The picture writes out a whole cube this way.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/autobrep-stream.svg" title="Open this figure by itself"><img src="assets/cad-papers/autobrep-stream.svg" alt="The order in which AutoBrep writes a cube. The cube is unfolded flat and coloured by ripple: the bottom face first, then the four side faces, then the top. Below, one row per face shows the face followed by its edges, each edge tagged with the earlier face it joins" width="600" height="611"></a>
-    <figcaption>The writing order for a cube, worked out by a script from a cube built in a <a href="cad-papers-words.html#cad-kernel">CAD kernel</a>: start at the bottom, go outward in ripples, and write each edge right after the second of its two faces.</figcaption>
+    <figcaption>The writing order for a cube, worked out by a script from a cube built in a <a href="cad-definitions.html#cad-kernel">CAD kernel</a>: start at the bottom, go outward in ripples, and write each edge right after the second of its two faces.</figcaption>
   </figure>
   <p>In short:</p>
   <div class="table-scroll" style="--cols:2"><table class="learning-table">
@@ -473,7 +473,7 @@
     <li><strong>Connections are written inside the stream.</strong> <a href="#brepgen">BrepGen</a> never wrote down which faces share an edge, and had to find the pairs afterwards. Here the tag at the end of every edge is that fact. So when the row is finished, the list of who touches whom is finished too. <a href="#hidigen">HiDiGen</a>, below, writes the connections as a separate table instead.</li>
     <li><strong>A tag is a claim, not a guarantee.</strong> The tag says "this edge joins face A and face B". The shapes are written separately, as boxes and shape-words, and nothing forces the two to agree. If the tags say that the top face and the front face share an edge, but the top face came out a little too short, there is a gap where that edge should be. Sewing closes a gap as thin as a hair. It cannot close a wide one, and then the result is not a valid solid. That is one reason why about 3 in 10 results still fail.</li>
   </ul>
-  <p id="autobrep-give-faces"><strong>Giving faces first.</strong> With nothing given, the model starts from an empty row and invents a whole part. It can also start from faces of yours. For that you need a part that already exists as a B-rep, for example a STEP file. You pick the faces to keep. A script takes each picked face, reads its box, samples its 32 × 32 points, and squeezes them into shape-words, exactly as for training. Those tokens are placed at the start of the row, as the first ripple, together with a box that says how much space the finished part may fill. Then the model writes on. Your faces are never regenerated, so they stay exactly as they were. That is useful for designing a part that must fit an existing one, and it is a way to edit a B-rep: keep some faces, regenerate the rest.</p>
+  <p id="autobrep-give-faces"><strong>Giving faces first.</strong> With nothing given, the model starts from an empty row and invents a whole part. It can also start from faces of yours. For that you need a part that already exists as a B-rep, for example a <a class="word-link" href="cad-definitions.html#step-file">STEP file</a>. You pick the faces to keep. A script takes each picked face, reads its box, samples its 32 × 32 points, and squeezes them into shape-words, exactly as for training. Those tokens are placed at the start of the row, as the first ripple, together with a box that says how much space the finished part may fill. Then the model writes on. Your faces are never regenerated, so they stay exactly as they were. That is useful for designing a part that must fit an existing one, and it is a way to edit a B-rep: keep some faces, regenerate the rest.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/autobrep-autocomplete.svg" title="Open this figure by itself"><img src="assets/cad-papers/autobrep-autocomplete.svg" alt="Giving faces first. Two faces of a cube, Bottom and Front, are picked from a part the user already has and turned into tokens at the start of the row. The model writes the other four faces and their edges after them" width="600" height="653"></a>
     <figcaption>The same cube when two faces are given first. The order was worked out by the same script.</figcaption>
@@ -506,7 +506,7 @@
   <h2 class="paper-title"><span class="paper-name">BrepGaussian</span> <span class="paper-tagline">From photos to a CAD solid, using Gaussian splats</span></h2>
   <dl class="paper-facts">
     <div><dt>Input</dt><dd>Many photos of one object.</dd></div>
-    <div><dt>Output</dt><dd>A B-rep: its faces, edges, and corners. <a href="cad-papers-words.html#brep-shape">What a B-rep looks like</a>.</dd></div>
+    <div><dt>Output</dt><dd>A B-rep: its faces, edges, and corners. <a href="cad-definitions.html#brep-shape">What a B-rep looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Convert: rebuild a part that exists in another form.</dd></div>
     <div><dt>First posted</dt><dd>Feb 2026 · CVPR 2026 · <a href="https://arxiv.org/abs/2602.21105">arXiv:2602.21105</a>{{cite:yu2026brepgaussiancadreconstructionmultiview}}</dd></div>
     <div><dt>Our test</dt><dd><a href="cad-task-results.html#not-tested">Not run yet</a>. No code was found.</dd></div>
@@ -557,7 +557,7 @@
   <p><strong>Two kinds of shape limit.</strong> <a href="cad-papers-recipe.html#cadrille">cadrille</a> and BrepGaussian are limited in different ways. cadrille is limited by its <em>moves</em>: draw a flat outline, pull it straight. BrepGaussian is limited by its <em>face types</em>: plane, cylinder, sphere.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/shape-limits.svg" title="Open this figure by itself"><img src="assets/cad-papers/shape-limits.svg" alt="Four example shapes and whether two methods can make them. Plate with a hole: both can. Ball: only BrepGaussian. Pyramid: awkward for cadrille, fine for BrepGaussian. Free curved skin: neither" width="600" height="276"></a>
-    <figcaption>The four shapes of the table below. Each was built in a <a href="cad-papers-words.html#cad-kernel">CAD kernel</a>, and the face types under each name were read from it.</figcaption>
+    <figcaption>The four shapes of the table below. Each was built in a <a href="cad-definitions.html#cad-kernel">CAD kernel</a>, and the face types under each name were read from it.</figcaption>
   </figure>
   <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Shape</th><th><a href="cad-papers-recipe.html#cadrille">cadrille</a> (thinks in moves)</th><th>BrepGaussian (thinks in faces)</th></tr></thead>
@@ -596,7 +596,7 @@
   <h2 class="paper-title"><span class="paper-name">HiDiGen</span> <span class="paper-tagline">Decide who touches whom first, then draw</span></h2>
   <dl class="paper-facts">
     <div><dt>Input</dt><dd>Nothing (random code and noise).</dd></div>
-    <div><dt>Output</dt><dd>A B-rep: its faces, edges, and corners. <a href="cad-papers-words.html#brep-shape">What a B-rep looks like</a>.</dd></div>
+    <div><dt>Output</dt><dd>A B-rep: its faces, edges, and corners. <a href="cad-definitions.html#brep-shape">What a B-rep looks like</a>.</dd></div>
     <div><dt>Task</dt><dd>Generate: make a new part.</dd></div>
     <div><dt>First posted</dt><dd>Apr 2026 · <a href="https://arxiv.org/abs/2604.02847">arXiv:2604.02847</a>{{cite:liu2026hidigenhierarchicaldiffusionbrep}}</dd></div>
     <div><dt>Our test</dt><dd><a href="cad-task-results.html#not-tested">Not run yet</a>. No code was found.</dd></div>
@@ -620,7 +620,7 @@
   <p><strong>What a plan looks like.</strong> It is a table. Each number is how many edges two faces share.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/hidigen-table.svg" title="Open this figure by itself"><img src="assets/cad-papers/hidigen-table.svg" alt="Two tables of how many edges each pair of faces shares, for a cube and for a can" width="600" height="408"></a>
-    <figcaption>The plan for a cube and for a can. The numbers were counted on solids built in a <a href="cad-papers-words.html#cad-kernel">CAD kernel</a>, the math engine inside CAD software.</figcaption>
+    <figcaption>The plan for a cube and for a can. The numbers were counted on solids built in a <a href="cad-definitions.html#cad-kernel">CAD kernel</a>, the math engine inside CAD software.</figcaption>
   </figure>
   <p>In the cube's table, Top and Front share one edge, so the entry is 1. Top and Bottom never touch, so it is 0. Count the 1s above the diagonal: there are 12, and a cube has 12 edges. So the table already contains every edge before any shape is drawn. Each 1 is one edge, and it belongs to exactly two faces from the start. <strong>There are no twins to match later, because each edge exists only once.</strong></p>
   <p>There are six steps, in two rounds. Six separate small networks do the work: two make plans and four make shapes.</p>

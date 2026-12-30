@@ -1,5 +1,5 @@
 <header class="chapter-header" id="chapter-start">
-  <h1><span class="chapter-number">2.4.B.4</span> Part 4: papers about editing a part</h1>
+  <h1><span class="chapter-number">2.4.C.4</span> Part 4: papers about editing a part</h1>
   <p class="lead">Nine papers about changing a part that already exists: by a sentence, from a finished solid, and with rules that keep an edit exact.</p>
 </header>
 
@@ -9,7 +9,18 @@
 
 <section id="where-they-fit" data-title="Where these papers fit">
   <h2>Where these papers fit</h2>
-  <p>Parts 1 and 2 are mostly about making a part. This part is about <strong>changing a part that already exists</strong>. Part 3 named <a href="cad-papers-moving.html#editing-a-brep">three ways to do that</a>: edit the recipe, edit the faces, or first recover something adjustable from a finished solid. It also named what a recipe needs so that an edit stays exact: <a href="cad-papers-moving.html#links">links between its numbers</a>. The nine papers on this page work on those points.</p>
+  <p>Parts 1 and 2 are mostly about making a part. This part is about <strong>changing a part that already exists</strong>. Part 3 named <a href="cad-papers-moving.html#editing-a-brep">three ways to do that</a>: edit the <a class="word-link" href="cad-definitions.html#recipe">recipe</a>, edit the faces, or first recover something adjustable from a finished solid. It also named what a recipe needs so that an edit stays exact: <a href="cad-papers-moving.html#links">links between its numbers</a>. The nine papers on this page work on those points.</p>
+  <p><strong>Editing did not start on this page.</strong> Three papers in Parts 1 and 2 already change a part that exists. They sit there because Parts 1 and 2 sort papers by what a paper writes: a recipe or a <a class="word-link" href="cad-definitions.html#brep">B-rep</a>. This page sorts by the job. It holds the nine papers that came after those three and that work on what they left open.</p>
+  <div class="table-scroll" style="--cols:5"><table class="learning-table">
+    <thead><tr><th>Earlier paper</th><th>Where</th><th>You give it</th><th>It changes</th><th>Does an LLM make the edit?</th></tr></thead>
+    <tbody>
+      <tr><th><a href="cad-papers-recipe.html#flexcad">FlexCAD</a></th><td>Part 1</td><td>A recipe, and which piece of it to redraw.</td><td>That piece of the recipe.</td><td>Yes. A trained LLM fills the blank.</td></tr>
+      <tr><th><a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a></th><td>Part 1</td><td>A recipe and a sentence.</td><td>The recipe.</td><td>Yes. A trained LLM finds the place, then fills it.</td></tr>
+      <tr><th><a href="cad-papers-brep.html#b-repler">B-repLer</a></th><td>Part 2</td><td>A finished solid and a sentence.</td><td>The faces of the B-rep.</td><td>No. Its own network rewrites the faces. A language model only wrote the training sentences.</td></tr>
+    </tbody>
+  </table></div>
+  <p>What did they leave open? The two recipe editors could not take an exact size, knew only <a class="word-link" href="cad-definitions.html#sketch-extrude-only">sketch and extrude</a>, and needed a second model to make a new part. <a href="cad-papers-brep.html#b-repler">B-repLer</a> changes faces, so its result has no recipe and no rules. The nine papers here start from those gaps.</p>
+  <p>An LLM is not what is new here either. Every recipe paper in Part 1 already uses a language model, most of them to make a part. What is new is what is asked of it: exact sizes, more kinds of move, a finished solid as the start, and rules that keep an edit exact.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/editing-map.svg" title="Open this figure by itself"><img src="assets/cad-papers/editing-map.svg" alt="Nine papers about editing a CAD part, in three groups, each with what you give it and what comes back. Change a recipe by text: PR-CAD (recipe + sentence to new recipe), LLM4CAD-Editor (script + sentence to edited script), CAD-Refiner (text, picture, or recipe + sentence to recipe). Start from a finished solid: BrepCoder (B-rep to recipe as code), From Static Models to Editable CAD (finished solid to sliders). Write the links, and test them: Aligning Constraint Generation (sketch shapes to sketch rules), HistCAD (recipe + rules to edit score), ReliCAD (text, or model + sentence to recipe with rules), DIP-CAD (one picture to recipe with rules)." width="600" height="707"></a>
     <figcaption>The nine papers of this page in three groups, with what each one is given and what it gives back. The mark in front of a name shows whether the paper trains its own model.</figcaption>
@@ -23,25 +34,25 @@
       <tr><th>3. Write the links, and test them</th><td>A sketch, a recipe, a sentence, or a picture.</td><td>No. These papers are about the rules inside a recipe.</td></tr>
     </tbody>
   </table></div>
-  <p>So this page is not only about editing a B-rep. None of the nine papers changes the faces of a B-rep directly. The papers that do are <a href="cad-papers-brep.html#b-repler">B-repLer</a> and <a href="cad-papers-brep.html#autobrep">AutoBrep</a> in Part 2. On this page, "editing a part" mostly means: get to a recipe that has good rules, and change that. The words on this page, such as rule, slider, and builds, are explained on the <a href="cad-papers-words.html#general-shapes">reference page</a>.</p>
+  <p>So this page is not only about editing a B-rep. None of the nine papers changes the faces of a B-rep directly. The papers that do are <a href="cad-papers-brep.html#b-repler">B-repLer</a> and <a href="cad-papers-brep.html#autobrep">AutoBrep</a> in Part 2. On this page, "editing a part" mostly means: get to a recipe that has good rules, and change that. The words on this page, such as rule, slider, and builds, are explained in the <a href="cad-definitions.html#chapter-start">general definitions</a>, before the papers.</p>
   <div class="table-scroll" style="--cols:5"><table class="learning-table">
     <thead><tr><th>Paper</th><th>First posted</th><th>Works on</th><th>Moves beyond sketch and extrude?</th><th>How is an edit tested?</th></tr></thead>
     <tbody>
       <tr><th><a href="#pr-cad">PR-CAD</a></th><td>Apr 2026</td><td>A recipe.</td><td>No.</td><td>The shape after the edit is compared with a reference.</td></tr>
-      <tr><th><a href="#llm4cad-editor">LLM4CAD-Editor</a></th><td>Jun 2026</td><td>A recipe, written as a script.</td><td>Yes: <a href="cad-papers-words.html#moves-words">revolve, fillet, chamfer, pocket, groove</a>.</td><td>The shape after the edit is compared with a reference.</td></tr>
+      <tr><th><a href="#llm4cad-editor">LLM4CAD-Editor</a></th><td>Jun 2026</td><td>A recipe, written as a script.</td><td>Yes: <a href="cad-definitions.html#moves-words">revolve, fillet, chamfer, pocket, groove</a>.</td><td>The shape after the edit is compared with a reference.</td></tr>
       <tr><th><a href="#cad-refiner">CAD-Refiner</a></th><td>Jun 2026</td><td>A recipe.</td><td>No.</td><td>The edited recipe is compared with a reference recipe.</td></tr>
       <tr><th><a href="#brepcoder">BrepCoder</a></th><td>Feb 2026</td><td>A B-rep. It writes the recipe.</td><td>No.</td><td>Not tested. Only the shape of the recovered recipe is scored.</td></tr>
       <tr><th><a href="#static-to-editable">From Static Models to Editable CAD</a></th><td>Nov 2026</td><td>A B-rep. It writes sliders.</td><td>Only flat faces, cylinders, and cones.</td><td>Every slider is moved through its range.</td></tr>
-      <tr><th><a href="#constraint-alignment">Aligning Constraint Generation</a></th><td>Apr 2025</td><td>One flat sketch.</td><td>Does not apply. It is 2D.</td><td>Not tested. The solver's verdict is trusted.</td></tr>
-      <tr><th><a href="#histcad">HistCAD</a></th><td>Feb 2026</td><td>A recipe and its rules.</td><td>Yes, in its industrial part: <a href="cad-papers-words.html#moves-words">revolve, helical sweep, fillet, chamfer</a>.</td><td>One number is changed, and named relations are checked.</td></tr>
-      <tr><th><a href="#relicad">ReliCAD</a></th><td>Sep 2026</td><td>A sentence, or a model and a sentence.</td><td>Yes: <a href="cad-papers-words.html#moves-words">revolve, helical sweep, fillet, chamfer, thread</a>.</td><td>The shape after the edit is compared with a reference.</td></tr>
-      <tr><th><a href="#dip-cad">DIP-CAD</a></th><td>Sep 2026</td><td>One picture.</td><td>Yes: <a href="cad-papers-words.html#moves-words">revolve, sweep, loft, fillet, chamfer</a>.</td><td>All extrude depths are made 10% deeper.</td></tr>
+      <tr><th><a href="#constraint-alignment">Aligning Constraint Generation</a></th><td>Apr 2025</td><td>One flat sketch.</td><td>Does not apply. It is 2D.</td><td>Not tested. The <a class="word-link" href="cad-definitions.html#word-solver">solver</a>'s verdict is trusted.</td></tr>
+      <tr><th><a href="#histcad">HistCAD</a></th><td>Feb 2026</td><td>A recipe and its rules.</td><td>Yes, in its industrial part: <a href="cad-definitions.html#moves-words">revolve, helical sweep, fillet, chamfer</a>.</td><td>One number is changed, and named relations are checked.</td></tr>
+      <tr><th><a href="#relicad">ReliCAD</a></th><td>Sep 2026</td><td>A sentence, or a model and a sentence.</td><td>Yes: <a href="cad-definitions.html#moves-words">revolve, helical sweep, fillet, chamfer, thread</a>.</td><td>The shape after the edit is compared with a reference.</td></tr>
+      <tr><th><a href="#dip-cad">DIP-CAD</a></th><td>Sep 2026</td><td>One picture.</td><td>Yes: <a href="cad-definitions.html#moves-words">revolve, sweep, loft, fillet, chamfer</a>.</td><td>All extrude depths are made 10% deeper.</td></tr>
     </tbody>
   </table></div>
-  <p>Not sure what revolve, fillet, chamfer, pocket, groove, sweep, loft, or thread mean? Each one has a small picture in the <a href="cad-papers-words.html#moves-words">picture dictionary of moves</a>.</p>
+  <p class="no-autolink">Not sure what revolve, fillet, chamfer, pocket, groove, sweep, loft, or thread mean? Each one has a small picture in the <a href="cad-definitions.html#moves-words">picture dictionary of moves</a>.</p>
   <p><strong>Three things to watch for.</strong></p>
   <ol>
-    <li><strong>Trained or prompted.</strong> The five systems from before July 2026 train a model of their own. The three from September 2026 on train nothing. They put a large ready-made model into a loop with a <a href="cad-papers-words.html#cad-kernel">CAD kernel</a> that runs every step and reports back.</li>
+    <li><strong>Trained or prompted.</strong> The five systems from before July 2026 train a model of their own. The three from September 2026 on train nothing. They put a large ready-made model into a loop with a <a href="cad-definitions.html#cad-kernel">CAD kernel</a> that runs every step and reports back.</li>
     <li><strong>Which recipes.</strong> Three of the papers still write only sketch-and-extrude recipes: <a href="#pr-cad">PR-CAD</a>, <a href="#cad-refiner">CAD-Refiner</a>, and <a href="#brepcoder">BrepCoder</a>.</li>
     <li><strong>How a good edit is scored.</strong> Most papers compare the edited shape with one reference shape. Only <a href="#histcad">HistCAD</a>, and in a simpler way <a href="#dip-cad">DIP-CAD</a>, change a number and then check that the part still behaves. That is the test that <a href="cad-papers-moving.html#learning-links">Part 3 asked for</a>.</li>
   </ol>
@@ -49,7 +60,7 @@
 
 <section id="edit-recipe" data-title="1. Change a recipe by text">
   <h2>1. Change a recipe by text</h2>
-  <p>This is the first of the three ways: you have the recipe, you say what to change, and a model writes the changed recipe. <a href="cad-papers-recipe.html#flexcad">FlexCAD</a> and <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a> in Part 1 were the first of this kind. They left three things open. A request could not name an exact size. The recipes had only sketch and extrude. And making a part and changing a part were two separate models. The three papers here each work on some of that.</p>
+  <p>This is the first of the three ways: you have the recipe, you say what to change, and a model writes the changed recipe. <a href="cad-papers-recipe.html#flexcad">FlexCAD</a> and <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a> in Part 1 were the first of this kind. They left three things open. A request could not name an exact size. The recipes had only <a class="word-link" href="cad-definitions.html#sketch-extrude-only">sketch and extrude</a>. And making a part and changing a part were two separate models. The three papers here each work on some of that.</p>
 </section>
 
 <section id="pr-cad" data-title="PR-CAD">
@@ -73,7 +84,7 @@
     <a class="figure-zoom" href="assets/cad-papers/pr-cad-turns.svg" title="Open this figure by itself"><img src="assets/cad-papers/pr-cad-turns.svg" alt="Three turns with PR-CAD on one part. Turn 1 makes a plate 60 by 40 by 10. Turn 2 adds a round hole of radius 8 through the middle. Turn 3 makes the hole radius 3 smaller, so it becomes 5." width="600" height="320"></a>
     <figcaption>Three turns on one part. Turn 1 makes it. Turns 2 and 3 edit it. The example is made up for these notes.</figcaption>
   </figure>
-  <p>The recipe is the sketch-and-extrude kind, written as text. PR-CAD knows three kinds of change: <strong>add</strong> something, <strong>modify</strong> something, and <strong>delete</strong> something. It also accepts two kinds of sentence.</p>
+  <p>The recipe is the <a class="word-link" href="cad-definitions.html#sketch-extrude-only">sketch-and-extrude</a> kind, written as text. PR-CAD knows three kinds of change: <strong>add</strong> something, <strong>modify</strong> something, and <strong>delete</strong> something. It also accepts two kinds of sentence.</p>
   <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Kind of sentence</th><th>Example</th><th>Where the new number comes from</th></tr></thead>
     <tbody>
@@ -85,7 +96,7 @@
   <p><strong>Training</strong> has the two stages you know from <a href="cad-papers-recipe.html#cadrille">cadrille</a> and <a href="cad-papers-recipe.html#cadena">CADENA</a>.</p>
   <ol>
     <li><strong>Copy.</strong> The model is Qwen2.5 with 7 billion weights, tuned with small added weights (LoRA). It learns to write the reference answer. For 1,000 examples a much larger model, DeepSeek-R1, wrote out its reasoning in four fixed steps. PR-CAD learns to write those four steps first and the recipe after them.</li>
-    <li><strong>Try.</strong> For one request the model writes several answers. Each one is built in the <a href="cad-papers-words.html#cad-kernel">CAD kernel</a> and scored. The better ones are pushed up. This is GRPO, the group method from <a href="cad-papers-recipe.html#cadena">CADENA</a>.</li>
+    <li><strong>Try.</strong> For one request the model writes several answers. Each one is built in the <a href="cad-definitions.html#cad-kernel">CAD kernel</a> and scored. The better ones are pushed up. This is GRPO, the group method from <a href="cad-papers-recipe.html#cadena">CADENA</a>.</li>
   </ol>
   <p><strong>The four reasoning steps.</strong> The paper calls them a structured chain of thought.</p>
   <ol>
@@ -103,7 +114,7 @@
     <thead><tr><th>Term</th><th>Value</th><th>What it punishes</th></tr></thead>
     <tbody>
       <tr><th>format</th><td>−0.2</td><td>The answer is not written as a recipe.</td></tr>
-      <tr><th>runs</th><td>−0.1</td><td>The recipe does not build in the <a href="cad-papers-words.html#cad-kernel">CAD kernel</a>.</td></tr>
+      <tr><th>runs</th><td>−0.1</td><td>The recipe does not build in the <a href="cad-definitions.html#cad-kernel">CAD kernel</a>.</td></tr>
       <tr><th>length</th><td>−0.01 × L</td><td>L is the length of the answer. A longer answer costs a little more.</td></tr>
     </tbody>
   </table></div>
@@ -123,7 +134,7 @@
   <p><strong>One number changes, and nothing follows.</strong> PR-CAD's recipe stores every number by itself. Nothing in it says "these two holes are the same size" or "this hole sits in the middle of the plate". So when you say "make the left hole 2 mm wider", exactly one number changes. The other hole stays as it was, even if the designer would have wanted both to grow. The picture below is from Part 3. PR-CAD writes the kind of recipe that is called "typed" there.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/linked-vs-typed.svg" title="Open this figure by itself"><img src="assets/cad-papers/linked-vs-typed.svg" alt="A plate with two holes built from a linked recipe and from a typed recipe. Today both give the same solid. After hole 1 is changed, only the linked recipe keeps the holes equal" width="600" height="382"></a>
-    <figcaption>Two recipes for one plate, both built in a <a href="cad-papers-words.html#cad-kernel">CAD kernel</a>. Today they give the same solid. After one number changes, they do not.</figcaption>
+    <figcaption>Two recipes for one plate, both built in a <a href="cad-definitions.html#cad-kernel">CAD kernel</a>. Today they give the same solid. After one number changes, they do not.</figcaption>
   </figure>
   <p><strong>What the numbers say.</strong> "Broken" is the share of answers that do not build. "Distance" is the distance score, where lower is better.</p>
   <div class="table-scroll" style="--cols:4"><table class="learning-table">
@@ -164,7 +175,7 @@
     <div><dt>First posted</dt><dd>Jun 2026 · <a href="https://arxiv.org/abs/2606.20607">arXiv:2606.20607</a>{{cite:sun2026llm4cadeditorintentawarelargelanguage}}</dd></div>
     <div><dt>Our test</dt><dd>Not run. The dataset and the script language are public. The trained model is not mentioned.</dd></div>
   </dl>
-  <p><strong>The problem.</strong> People do not ask for edits in one way. An engineer may say "set the fillet radius to 4". Another may say "remove the fillet on the top edge". A third only says what the part should do: "the top edge should be sharp". <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a> was trained on one kind of sentence, and on sketch-and-extrude recipes, which have no fillet to talk about. There is a second problem. A fillet or a chamfer needs to know <em>which edge</em>. A plain recipe has no good way to say that.</p>
+  <p><strong>The problem.</strong> People do not ask for edits in one way. An engineer may say "set the <a class="word-link" href="cad-definitions.html#moves-words">fillet</a> radius to 4". Another may say "remove the fillet on the top edge". A third only says what the part should do: "the top edge should be sharp". <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a> was trained on one kind of sentence, and on <a class="word-link" href="cad-definitions.html#sketch-extrude-only">sketch-and-extrude</a> recipes, which have no fillet to talk about. There is a second problem. A fillet or a <a class="word-link" href="cad-definitions.html#moves-words">chamfer</a> needs to know <em>which edge</em>. A plain recipe has no good way to say that.</p>
   <p><strong>The idea in one line.</strong> Write the recipe as a small script in which every face and edge has a name that comes from the step that made it. Then fine-tune a language model to rewrite the script from a request, with requests at three levels.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/pipeline-llm4cad-editor.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-llm4cad-editor.svg" alt="Two rows. Making training data: 107,994 scripts have a number changed or a line deleted by rules, giving 13,262 before and after pairs, and a vision-language model writes the request at three levels, giving 35,139 requests. Editing: a script and a request go to a fine-tuned Qwen3 32B, which writes the edited script." width="600" height="280"></a>
@@ -177,12 +188,12 @@
     <thead><tr><th>When</th><th>What happens</th><th>Who does it</th></tr></thead>
     <tbody>
       <tr><th>Once, to make training data</th><td>107,994 existing CAD models are converted into scripts.</td><td>A converter program. Not the model.</td></tr>
-      <tr><th>Every time you use it</th><td>You hand in a part that is <em>already</em> a script, plus a sentence. Out comes the edited script. A <a href="cad-papers-words.html#cad-kernel">CAD kernel</a> then runs it to get the solid.</td><td>The tuned model, then the kernel.</td></tr>
+      <tr><th>Every time you use it</th><td>You hand in a part that is <em>already</em> a script, plus a sentence. Out comes the edited script. A <a href="cad-definitions.html#cad-kernel">CAD kernel</a> then runs it to get the solid.</td><td>The tuned model, then the kernel.</td></tr>
     </tbody>
   </table></div>
   <p>So the general process is "script in, script out". The model never turns a finished solid into a script. If all you have is a B-rep, this paper cannot start. That first step is the job of <a href="#brepcoder">BrepCoder</a>, in group 2.</p>
-  <p><strong>The script language.</strong> The authors call it LLM4CAD-DSL. A script defines a sketch on a plane, adds lines, arcs, and circles, closes them into loops, and then applies solid moves. The moves are extrude, revolve, fillet, chamfer, pocket, and groove. So this is a recipe with more moves than sketch and extrude.</p>
-  <p><strong>What a CAD script looks like in general.</strong> Every CAD script has the same four kinds of line, whatever language it is written in. Here is a real one in CadQuery, a Python library. The comment above each line says which kind it is.</p>
+  <p><strong>The script language.</strong> The authors call it LLM4CAD-DSL. A script defines a sketch on a plane, adds lines, arcs, and circles, closes them into loops, and then applies solid moves. The moves are extrude, <a class="word-link" href="cad-definitions.html#moves-words">revolve</a>, fillet, chamfer, pocket, and groove. So this is a recipe with more moves than sketch and extrude.</p>
+  <p><strong>What a CAD script looks like in general.</strong> Every CAD script has the same four kinds of line, whatever language it is written in. Here is a real one in <a class="word-link" href="cad-definitions.html#cadquery">CadQuery</a>, a Python library. The comment above each line says which kind it is.</p>
   <pre class="urdf-code"><code>import cadquery as cq
 
 part = (
@@ -197,12 +208,12 @@ part = (
     # 3. another move: a fillet rounds that rim, radius 5
     .fillet(5)
 )</code></pre>
-  <p>The script was run in a <a href="cad-papers-words.html#cad-kernel">CAD kernel</a> for these notes, one line at a time. The pictures show what the kernel holds after each line.</p>
+  <p>The script was run in a <a href="cad-definitions.html#cad-kernel">CAD kernel</a> for these notes, one line at a time. The pictures show what the kernel holds after each line.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/script-steps.svg" title="Open this figure by itself"><img src="assets/cad-papers/script-steps.svg" alt="The script, one picture per line. cq.Workplane(&quot;XZ&quot;): A drawing needs a flat sheet to lie on. &quot;XZ&quot; is the upright sheet that holds the X axis and the Z axis. Nothing is drawn yet. .polyline([(0, 0), (20, 0), (20, 50), (0, 50)]).close(): polyline joins the 4 points with 3 lines (blue). close() adds the last line, back to the start (gold dashes). The outline is a rectangle, 20 wide and 50 high. .revolve(360, (0, 0, 0), (0, 1, 0)): Spin the outline one full turn (360) around an axis. The two points give the axis: the left side of the outline. Result: a cylinder with 3 faces. .faces(&quot;&gt;Z&quot;).edges(): Nothing is built here. faces(&quot;&gt;Z&quot;) picks the face that lies highest: the flat top (gold). edges() takes its border: 1 circle (red). The next move works on it. .fillet(5): A fillet rounds off a sharp edge. The corner between the top and the side wall becomes a curved strip of radius 5 (red). The part now has 4 faces." width="600" height="840"></a>
-    <figcaption>The script above, one picture per line. Each picture shows what the <a href="cad-papers-words.html#cad-kernel">CAD kernel</a> holds after that line. Gold is what the line draws or picks. Red is the edge that the fillet rounds, and the strip it leaves.</figcaption>
+    <figcaption>The script above, one picture per line. Each picture shows what the <a href="cad-definitions.html#cad-kernel">CAD kernel</a> holds after that line. Gold is what the line draws or picks. Red is the edge that the fillet rounds, and the strip it leaves.</figcaption>
   </figure>
-  <p><strong>What the fillet does.</strong> The first four lines only make a plain cylinder and point at its top rim. The last line is a <a href="cad-papers-words.html#moves-words">fillet</a>. A fillet is a move that rounds off a sharp edge: the corner where two faces meet is replaced by a smooth, curved strip. Here the sharp rim at the top becomes round, with radius 5. The finished part is a valid solid with 4 faces: a round side, a flat top, a flat bottom, and the rounded strip.</p>
+  <p><strong>What the fillet does.</strong> The first four lines only make a plain cylinder and point at its top rim. The last line is a <a href="cad-definitions.html#moves-words">fillet</a>. A fillet is a move that rounds off a sharp edge: the corner where two faces meet is replaced by a smooth, curved strip. Here the sharp rim at the top becomes round, with radius 5. The finished part is a valid solid with 4 faces: a round side, a flat top, a flat bottom, and the rounded strip.</p>
   <p>Kinds 1 to 3 are the recipe you know: a plane, a drawing, a move. Kind 4 is the new and hard one. A revolve starts from a sketch. A fillet does not. It works on an edge that the part already has, so before it can run, the script must say <em>which</em> edge. CadQuery says it by position: <code>&gt;Z</code> means "the face that lies highest". LLM4CAD-DSL has the same four kinds of line with other spellings, and it says kind 4 by name. That is the next point.</p>
   <p><strong>Names instead of coordinates.</strong> This is the part to remember. A face or an edge is not picked by where it is. It is picked by its history. The paper's example is <code>revolve_1.top_cap()</code>, which means "the flat top face left by revolve number 1". An edge can be reached the same way: start from an extrude, take the ridge that grew out of one corner of its sketch.</p>
   <figure class="equation-figure">
@@ -302,17 +313,17 @@ part = (
     <div><dt>Input</dt><dd>Text, a picture, or an old recipe + a sentence.</dd></div>
     <div><dt>Output</dt><dd>A recipe, sketch and extrude only.</dd></div>
     <div><dt>Kind</dt><dd>Trains its own model.</dd></div>
-    <div><dt>First posted</dt><dd>Jun 2026 · CVPR 2026 · <a href="https://cvpr.thecvf.com/virtual/2026/poster/36796">conference page</a>{{cite:yuan2026cadrefinerunifiedframework}}</dd></div>
+    <div><dt>First posted</dt><dd>Jun 2026 · CVPR 2026 · <a href="https://cvpr.thecvf.com/virtual/2026/poster/36796">conference page</a>{{cite:Yuan_2026_CVPR}}</dd></div>
     <div><dt>Our test</dt><dd>Not run. No public code was found.</dd></div>
   </dl>
   <p><strong>The problem.</strong> Making a part and refining a part are usually two different systems. One reads text. Another reads a picture. A third edits. In real work they are one flow: you describe a part, maybe show a picture, look at the result, and ask for changes. And the big language models that can follow such a flow are slow, because they write a recipe one token at a time.</p>
-  <p><strong>The idea in one line.</strong> Let a big ready-made model do only the reading: it turns whatever comes in into a tree of the part. Then a small trained model writes the recipe from that tree, and a <a href="cad-papers-words.html#cad-kernel">CAD kernel</a> tells it during training which of its mistakes break the solid.</p>
+  <p><strong>The idea in one line.</strong> Let a big ready-made model do only the reading: it turns whatever comes in into a tree of the part. Then a small trained model writes the recipe from that tree, and a <a href="cad-definitions.html#cad-kernel">CAD kernel</a> tells it during training which of its mistakes break the solid.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/pipeline-cad-refiner.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-cad-refiner.svg" alt="Two rows. Reading the request: text, a picture, or an old recipe with a request goes to CAD Insighter, a prompted vision-language model, which writes a tree of the part, and encoders turn the tree, the text, the request, and the old recipe into vectors. Writing the recipe: a four-layer decoder writes the recipe, and during training the CAD Checker builds it in a kernel and makes the loss heavier when it finds a fault." width="600" height="324"></a>
     <figcaption>Top: a prompted model turns any input into a tree of the part. Bottom: a small decoder writes the recipe. The dashed arrow exists only during training.</figcaption>
   </figure>
   <h3>How it works</h3>
-  <p>The input can be text, a picture, or both. For an edit it is the old recipe plus a sentence. The output is always a sketch-and-extrude recipe in the <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a> format: a list of commands, each with its numbers.</p>
+  <p>The input can be text, a picture, or both. For an edit it is the old recipe plus a sentence. The output is always a <a class="word-link" href="cad-definitions.html#sketch-extrude-only">sketch-and-extrude</a> recipe in the <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a> format: a list of commands, each with its numbers.</p>
   <p><strong>Step 1: CAD Insighter writes a tree.</strong> This is a vision-language model that is prompted, not trained. It is led through fixed steps: see what kind of input this is, restate it in words, build a tree of the part, and list which pieces touch. The tree has these levels.</p>
   <pre class="urdf-code"><code>CAD model
   sketch-extrude          one "draw, then push" pair
@@ -335,14 +346,14 @@ part = (
   </figure>
   <p><strong>What "four layers" means.</strong> The decoder is a stack of four identical blocks. Each block does two things. It looks at the vectors from the encoders and picks out what it needs. Then it mixes that into its own running draft. After four rounds, the draft is read off as the recipe.</p>
   <p><strong>Step 3: a small decoder writes the recipe.</strong> It has four transformer layers. It chooses each command from 6 kinds and fills in up to 16 numbers, each on a scale of 256 levels. This is the old <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a> output format, and it is why the model is fast: about 1.13 seconds per part, where the tuned language models in the comparison need about 16.</p>
-  <p><strong>What the output looks like.</strong> The output is a recipe, not a solid. It is a table with one command per row. To see the part, a <a href="cad-papers-words.html#cad-kernel">CAD kernel</a> has to run the table. Only then is there a solid, which is a B-rep.</p>
+  <p><strong>What the output looks like.</strong> The output is a recipe, not a solid. It is a table with one command per row. To see the part, a <a href="cad-definitions.html#cad-kernel">CAD kernel</a> has to run the table. Only then is there a solid, which is a B-rep.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/recipe-table.svg" title="Open this figure by itself"><img src="assets/cad-papers/recipe-table.svg" alt="The recipe of a plate with a hole as a table in the DeepCAD format, one command per row: start a loop, four lines, start a loop, one circle, one extrude, and the end. A small drawing shows what the numbers mean. The plate is 60 by 40, measured from the corner (0, 0). In the Circle row, x 30, y 20, r 8, the center of the circle is 30 to the right and 20 up, and the radius is 8. A CAD kernel runs the table and gives the solid." width="600" height="454"></a>
-    <figcaption>The recipe of a plate with a hole, in the table format of <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a>. The small drawing shows what the numbers of the Circle row mean. A <a href="cad-papers-words.html#cad-kernel">CAD kernel</a> runs the table to get the solid.</figcaption>
+    <figcaption>The recipe of a plate with a hole, in the table format of <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a>. The small drawing shows what the numbers of the Circle row mean. A <a href="cad-definitions.html#cad-kernel">CAD kernel</a> runs the table to get the solid.</figcaption>
   </figure>
   <p><strong>How to read the numbers.</strong> Every number in the table is a place or a size on the flat drawing. Places are measured from one corner of the plate, the point (0, 0): x is how far to the right, and y is how far up. A Line row gives the point where the line ends, so "x 60, y 0" means 60 to the right and 0 up. A Circle row gives three numbers. In "x 30, y 20, r 8", the first two say where the center of the circle sits: 30 to the right and 20 up. The plate is 60 by 40, so that is exactly its middle. The third, r 8, is the radius: the distance from the center to the edge of the circle. So the hole is 16 across. The Extrude row says how far the drawing is pushed up: 10.</p>
-  <p>The numbers in the picture are in millimetres so that they can be read. In the real output every number is one of 256 levels, as in <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a>: the part is first scaled to fit a fixed box, and then each number is rounded to the nearest of 256 steps. The general shape of a recipe and of a solid is on the reference page: <a href="cad-papers-words.html#general-shapes">recipe and B-rep</a>.</p>
-  <p><strong>Step 4, in training only: the CAD Checker.</strong> The recipe that the model wrote is built in a <a href="cad-papers-words.html#cad-kernel">CAD kernel</a>. The checker looks for three faults: a loop that does not close, a shape that cuts through itself, and numbers that do not fit together. A fault makes the loss for that example heavier.</p>
+  <p>The numbers in the picture are in millimetres so that they can be read. In the real output every number is one of 256 levels, as in <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a>: the part is first scaled to fit a fixed box, and then each number is rounded to the nearest of 256 steps. The general shape of a recipe and of a solid is in the general definitions: <a href="cad-definitions.html#general-shapes">recipe and B-rep</a>.</p>
+  <p><strong>Step 4, in training only: the CAD Checker.</strong> The recipe that the model wrote is built in a <a href="cad-definitions.html#cad-kernel">CAD kernel</a>. The checker looks for three faults: a loop that does not close, a shape that cuts through itself, and numbers that do not fit together. A fault makes the loss for that example heavier.</p>
   <p><strong>Training with part of the answer shown.</strong> For the "make" job, the model is shown a part of the true recipe and must write the rest. After 20 warm-up epochs the hidden share follows a sine curve. For the "edit" job nothing is hidden, because the whole old recipe is given anyway. The paper trains two models, one for making and one for editing.</p>
   <p><strong>The data</strong> is called MMCAD. It starts from <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a>, drops plain boxes and very short recipes, and keeps about 88,000 parts: 80,000 for making and 20,000 for editing. Captions were written by one model and graded by another, and the low-graded ones were fixed by hand. The edit pairs follow <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a>'s method: take 10,000 parts, make a variant of each, use each pair in both directions, and let a model write the sentence. The edits add, delete, or replace a piece, make a piece bigger or smaller, or do both.</p>
   <h3>The equations</h3>
@@ -409,7 +420,7 @@ part = (
     <div><dt>First posted</dt><dd>Feb 2026 · <a href="https://arxiv.org/abs/2602.22284">arXiv:2602.22284</a>{{cite:kim2026brepcoderunifiedmultimodallarge}}</dd></div>
     <div><dt>Our test</dt><dd>Not run. The paper does not mention a code release.</dd></div>
   </dl>
-  <p><strong>The problem.</strong> Companies keep their parts as B-reps. Often the recipe is gone: the part came as a STEP file, or from another CAD program. The models you know that write a recipe for an existing shape, <a href="cad-papers-recipe.html#cadrille">cadrille</a> and <a href="cad-papers-recipe.html#cadena">CADENA</a>, look at points, pictures, or a mesh. None of them reads the B-rep itself, although the B-rep is the exact thing: it knows every face and which faces touch. Models that do read B-reps were built for one job each.</p>
+  <p><strong>The problem.</strong> Companies keep their parts as B-reps. Often the recipe is gone: the part came as a <a class="word-link" href="cad-definitions.html#step-file">STEP file</a>, or from another CAD program. The models you know that write a recipe for an existing shape, <a href="cad-papers-recipe.html#cadrille">cadrille</a> and <a href="cad-papers-recipe.html#cadena">CADENA</a>, look at points, pictures, or a mesh. None of them reads the B-rep itself, although the B-rep is the exact thing: it knows every face and which faces touch. Models that do read B-reps were built for one job each.</p>
   <p><strong>The idea in one line.</strong> Treat a B-rep as a new kind of input for a language model, the way a picture is. First teach an encoder to read B-reps by pairing each one with its own code. Then plug the encoder into the language model and let it write code for several jobs.</p>
   <p><strong>So the whole paper is: B-rep in, recipe out.</strong> Yes. That is the main job, and the paper calls it reverse engineering. The input is the B-rep and nothing else: no picture, no points, no text about the part. The three other jobs further down are there to show that the same model can do more, once it has learned to read a B-rep.</p>
   <figure class="equation-figure">
@@ -428,7 +439,7 @@ part = (
     <li><strong>One token per face.</strong> What is left is one list of 256 numbers for each face. That list is the face's token. The plate with one hole has 7 faces, so it becomes 7 tokens. A part with 60 faces becomes 60 tokens.</li>
   </ol>
   <p>The example in the picture is the plate with a hole from the overview. Its top face gets 100 grid points. 92 lie on the face, and 8 fall in the hole.</p>
-  <p><strong>What comes out.</strong> A recipe written as Python-like code, in the style of <a href="https://arxiv.org/abs/2505.04481">CAD-Llama</a>{{cite:li2025cadllamaleveraginglargelanguage}}. A sketch is a variable. A loop is an object. Lines, arcs, and circles are added to the loop. An extrude takes a sketch plus its position, its direction, its depth, and whether it adds material or cuts it. The code is converted from <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a>, so it has sketch and extrude and nothing else.</p>
+  <p><strong>What comes out.</strong> A recipe written as Python-like code, in the style of <a href="https://arxiv.org/abs/2505.04481">CAD-Llama</a>{{cite:li2025cadllamaleveraginglargelanguage}}. A sketch is a variable. A loop is an object. Lines, arcs, and circles are added to the loop. An extrude takes a sketch plus its position, its direction, its depth, and whether it adds material or cuts it. The code is converted from <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a>, so it has <a class="word-link" href="cad-definitions.html#sketch-extrude-only">sketch and extrude</a> and nothing else.</p>
   <p>The paper's own example is a single circle that is extruded into a new body. In the same style, the plate with a hole could read like this. The spelling is made up for these notes, to show the idea. The paper's exact spelling differs.</p>
   <pre class="urdf-code"><code>sketch0 = Sketch()
 loop0 = Loop()                       # the outline
@@ -508,7 +519,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     <li><strong>Phase 1 is not optional.</strong> Without it, training everything at once, the distance goes from 0.464 to 124.18. The language model cannot make sense of raw face tokens by itself.</li>
     <li><strong>"Match" alone is not enough.</strong> With matching only, as in CLIP, the distance is 0.788. Adding the writing task brings it to 0.464.</li>
     <li><strong>The other jobs.</strong> Completion: 92.69% of commands right, distance 0.441, 0.71% broken. Error correction: 99.08% of commands right, distance 0.335, 0.32% broken. Questions: 79% right, where a larger model that reads points gets 81%.</li>
-    <li><strong>It is still sketch and extrude.</strong> Every test uses <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a> parts. UV-Net can read a curved face, but the code has no move that could build one. Fillets, chamfers, and free-form faces were not tested.</li>
+    <li><strong>It is still sketch and extrude.</strong> Every test uses <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a> parts. UV-Net can read a curved face, but the code has no move that could build one. Fillets, <a class="word-link" href="cad-definitions.html#moves-words">chamfers</a>, and free-form faces were not tested.</li>
     <li><strong>Nobody tested the recipe for editing.</strong> The score is how close the rebuilt shape is. Whether the recovered recipe is a good one to change, with one number per hole and with links, is not measured. <a href="#histcad">HistCAD</a>, further down, is the test for that.</li>
   </ul>
   <div class="table-scroll" style="--cols:2"><table class="learning-table">
@@ -532,8 +543,8 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     <div><dt>First posted</dt><dd>Nov 2026 · <a href="https://arxiv.org/abs/2611.00777">arXiv:2611.00777</a>{{cite:lee2026staticmodelseditablecad}}</dd></div>
     <div><dt>Our test</dt><dd>Not run.</dd></div>
   </dl>
-  <p><strong>The problem.</strong> A STEP file gives you a finished solid and nothing else. There is no recipe, no list of dimensions, no slider. If you want the same bracket with a wider hole, you have to model it again. The route from Part 3, "recover a recipe first", has a weak point: the recovered recipe matches the shape, but nothing tells you which numbers a designer would want to change, and which numbers belong together.</p>
-  <p><strong>The idea in one line.</strong> Do not recover the history at all. Measure the solid with a <a href="cad-papers-words.html#cad-kernel">CAD kernel</a>, let a language model decide for each measured dimension whether it should be free, locked, or tied to another one, and write a new model with sliders. Then test every slider.</p>
+  <p><strong>The problem.</strong> A <a class="word-link" href="cad-definitions.html#step-file">STEP file</a> gives you a finished solid and nothing else. There is no recipe, no list of dimensions, no slider. If you want the same bracket with a wider hole, you have to model it again. The route from Part 3, "recover a recipe first", has a weak point: the recovered recipe matches the shape, but nothing tells you which numbers a designer would want to change, and which numbers belong together.</p>
+  <p><strong>The idea in one line.</strong> Do not recover the history at all. Measure the solid with a <a href="cad-definitions.html#cad-kernel">CAD kernel</a>, let a language model decide for each measured dimension whether it should be free, locked, or tied to another one, and write a new model with sliders. Then test every slider.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/pipeline-static-to-editable.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-static-to-editable.svg" alt="Two rows. Read the solid: a STEP solid is read by the CAD kernel, which lists holes, patterns, symmetry, and distances, and a prompted LLM labels each dimension OPENED, FIXED, or MIRROR. Build and test: fixed, hand-written steps write the definition with sliders and limits taken from the kernel, the result is rebuilt and tested, fixes come from a closed list, and the output is a Grasshopper definition." width="600" height="326"></a>
     <figcaption>Nothing here is trained. The language model only chooses labels. Every number and every limit comes from the kernel.</figcaption>
@@ -554,7 +565,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     </div>
     <figcaption>Try it. The knob is connected to one size of the part, the radius of the holes. Untick the box to see what a missing link does.</figcaption>
   </figure>
-  <p><strong>What a Grasshopper definition is.</strong> Rhino is a CAD program. Grasshopper is its tool for building a model without typing code. You place boxes on a canvas, one box per operation, such as "circle", "extrude", or "subtract", and you join them with wires. A wire carries a number or a shape from one box to the next. One such diagram is called a <strong>definition</strong>. A <strong>Number Slider</strong> is a box that holds one number you can drag. So the output of this paper is a diagram with sliders on the left and the finished part on the right. Change a slider, and every box after it runs again.</p>
+  <p><strong>What a Grasshopper definition is.</strong> Rhino is a CAD program. <a class="word-link" href="cad-definitions.html#grasshopper">Grasshopper</a> is its tool for building a model without typing code. You place boxes on a canvas, one box per operation, such as "circle", "extrude", or "subtract", and you join them with wires. A wire carries a number or a shape from one box to the next. One such diagram is called a <strong>definition</strong>. A <strong>Number Slider</strong> is a box that holds one number you can drag. So the output of this paper is a diagram with sliders on the left and the finished part on the right. Change a slider, and every box after it runs again.</p>
   <p><strong>What goes in and what comes out.</strong> The input is a STEP file: one finished solid. The output is not a STEP file. It is a Grasshopper definition, the diagram with sliders. A STEP file only comes back when someone runs the definition. Grasshopper then builds a solid for the slider values of that moment, and that solid can be saved as STEP. So one input file gives one definition, and one definition can give many STEP files, one for each setting of the sliders.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/static-in-out.svg" title="Open this figure by itself"><img src="assets/cad-papers/static-in-out.svg" alt="What goes in and what comes out. In: a STEP file, one finished solid with no sliders and no recipe. Out: a Grasshopper definition, drawn as a slider named radius that is wired to the boxes circle, cut holes, and part. Run it: with the radius at 5.0 the definition gives the input part again, and with the radius at 6.0 it gives a new variant with wider holes. Each of these solids can be saved as a STEP file." width="600" height="292"></a>
@@ -567,7 +578,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     <a class="figure-zoom" href="assets/cad-papers/static-walkthrough.svg" title="Open this figure by itself"><img src="assets/cad-papers/static-walkthrough.svg" alt="From Static Models to Editable CAD on a plate with two holes, in five steps. The solid has no recipe. The CAD kernel measures the plate and the two holes. The language model labels each dimension: hole 1 radius OPENED, hole 2 radius MIRROR of hole 1, plate length OPENED, width and thickness FIXED. Rules write a definition in which one slider for the hole radius is wired to both circles and one slider sets the plate length. The definition is then run at hole radius 3, 5, and 7, and each result must build." width="600" height="1019"></a>
     <figcaption>The whole method on a plate with two holes. The part and its labels are made up for these notes.</figcaption>
   </figure>
-  <p><strong>Stage 1: the kernel reads the solid.</strong> A <a href="cad-papers-words.html#cad-kernel">CAD kernel</a> (OpenCASCADE) walks over every face and writes down what it finds, in several forms.</p>
+  <p><strong>Stage 1: the kernel reads the solid.</strong> A <a href="cad-definitions.html#cad-kernel">CAD kernel</a> (<a class="word-link" href="cad-definitions.html#opencascade">OpenCASCADE</a>) walks over every face and writes down what it finds, in several forms.</p>
   <ul>
     <li><strong>A table of features.</strong> Every cylinder with its radius, its axis, where it sits, and how long it is. Whether it is a hole or a boss. Cones, flat faces, and the outline of plate-like parts.</li>
     <li><strong>Distances.</strong> Gaps, wall thicknesses, and distances between axes.</li>
@@ -613,8 +624,8 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
       <tr><th>A person, by click<br>(not in the paper)</th><td>Picks the two features on the screen.</td><td>Exact and certain.</td><td>Needs a person who knows the part, and a viewer to click in.</td></tr>
     </tbody>
   </table></div>
-  <p>A click would be the better input for links. Words such as "the two mounting holes" still have to be matched to the right two cylinders, and that match is one more guess. A click names them exactly. The paper aims at the case where no such person is at hand, and a part with dozens of dimensions would need many clicks. But the two fit together: the model proposes the links, and a person confirms or corrects them with a click. As far as these notes can tell, a click would only have to set one label to MIRROR, and the fixed steps and the tests after it would run unchanged. The tick box in the slider above is a small version of that click. Papers that work in this direction, and what is still missing, are collected on the reference page: <a href="cad-papers-words.html#gap-links">who decides the links?</a></p>
-  <p><strong>Stage 2b: fixed steps write the definition.</strong> No language model is used in this stage. The paper calls it rule-based, but these are not the sketch rules of group 3, such as "parallel" or "equal". Here a rule is a fixed step of the kind "if the table has this, write that box", which the authors programmed by hand. Nothing is learned, and nothing is guessed. The program reads the feature table from stage 1 and the labels from stage 2a, and writes the boxes of the definition. The body always comes first and the fillets always come last.</p>
+  <p>A click would be the better input for links. Words such as "the two mounting holes" still have to be matched to the right two cylinders, and that match is one more guess. A click names them exactly. The paper aims at the case where no such person is at hand, and a part with dozens of dimensions would need many clicks. But the two fit together: the model proposes the links, and a person confirms or corrects them with a click. As far as these notes can tell, a click would only have to set one label to MIRROR, and the fixed steps and the tests after it would run unchanged. The tick box in the slider above is a small version of that click. Papers that work in this direction, and what is still missing, are collected on the page on unsolved problems: <a href="cad-open-problems.html#gap-links">who decides the links?</a></p>
+  <p><strong>Stage 2b: fixed steps write the definition.</strong> No language model is used in this stage. The paper calls it rule-based, but these are not the sketch rules of group 3, such as "parallel" or "equal". Here a rule is a fixed step of the kind "if the table has this, write that box", which the authors programmed by hand. Nothing is learned, and nothing is guessed. The program reads the feature table from stage 1 and the labels from stage 2a, and writes the boxes of the definition. The body always comes first and the <a class="word-link" href="cad-definitions.html#moves-words">fillets</a> always come last.</p>
   <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>If the feature table has …</th><th>… the program writes</th></tr></thead>
     <tbody>
@@ -651,7 +662,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     <figcaption>One slider at three positions, and the three limits that the kernel checks. The part is drawn for these notes.</figcaption>
   </figure>
   <div class="cad-equation" aria-label="a result is valid when it matches the original at the default values and every tested edit is valid"><strong>valid result = matches at default &nbsp;AND&nbsp; every tested edit builds</strong><span>both must hold, on the best attempt</span></div>
-  <p>"Matches at default" needs, among other things, an overlap of at least 0.80 with the original, both for the whole solid and for its round and flat features. "Every tested edit builds" is the sweep from stage 3.</p>
+  <p>"Matches at default" needs, among other things, an overlap of at least 0.80 with the original, both for the whole solid and for its round and flat features. "Every tested edit builds" is the <a class="word-link" href="cad-definitions.html#moves-words">sweep</a> from stage 3.</p>
   <h3>Details that are easy to miss</h3>
   <ul>
     <li><strong>The division of work.</strong> The kernel knows the numbers and cannot know the intent. The language model can guess the intent and is bad at numbers. So the model only chooses labels, and everything it says is checked against measurements.</li>
@@ -660,7 +671,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     <li><strong>The test is small.</strong> Five parts of a robot arm, five runs each. All 25 runs passed, with a mean overlap of 0.984. There is no comparison with another method, and no cost or time is given.</li>
     <li><strong>"Every slider is safe" means every tested value.</strong> The sweep samples the space. It cannot prove that all values in between work.</li>
   </ul>
-  <h3>To investigate: is a CAD kernel enough to understand a solid?</h3>
+  <h3>Still to check: is a CAD kernel enough to understand a solid?</h3>
   <p>This paper splits the work in two. The kernel measures. The language model judges. That raises a question that these notes have not settled: how much of "understanding a solid" can the kernel do alone?</p>
   <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>The kernel knows, exactly</th><th>The kernel cannot know</th></tr></thead>
@@ -671,7 +682,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     </tbody>
   </table></div>
   <p>The second row is the reason that "equal today, so link them" cannot be a fixed rule: see <a href="#why-not-a-rule">why not one fixed rule</a> above.</p>
-  <p>What to test, and how, is not decided yet. A first list of ideas is on the reference page: <a href="cad-papers-words.html#kernel-enough">is a CAD kernel enough to understand a solid?</a></p>
+  <p>What to test, and how, is not decided yet. A first list of ideas is on the page on unsolved problems: <a href="cad-open-problems.html#kernel-enough">is a CAD kernel enough?</a></p>
   <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
@@ -686,7 +697,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
 
 <section id="keep-links" data-title="3. Write the links, and test them">
   <h2>3. Write the links, and test them</h2>
-  <p>Editing a recipe is only exact when the recipe holds rules: "these two holes are equal", "this rib sits on that face". Then a solver carries one change to everything that depends on it. Part 3 showed <a href="cad-papers-moving.html#links">two recipes that build the same plate and behave differently after one number changes</a>. The four papers here are about those rules. One writes them for a flat sketch. One builds the test that Part 3 asked for. Two build whole parts with rules in them.</p>
+  <p>Editing a recipe is only exact when the recipe holds rules: "these two holes are equal", "this rib sits on that face". Then a <a class="word-link" href="cad-definitions.html#word-solver">solver</a> carries one change to everything that depends on it. Part 3 showed <a href="cad-papers-moving.html#links">two recipes that build the same plate and behave differently after one number changes</a>. The four papers here are about those rules. One writes them for a flat sketch. One builds the test that Part 3 asked for. Two build whole parts with rules in them.</p>
 </section>
 
 <section id="constraint-alignment" data-title="Aligning Constraint Generation">
@@ -699,7 +710,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     <div><dt>Our test</dt><dd>Not run. The paper does not say whether the code is public.</dd></div>
   </dl>
   <p><strong>The problem.</strong> A sketch is more than lines and circles. In CAD software it also holds <strong>rules</strong>: these two lines are parallel, these two circles share a center, this side is 40 mm long. When you change one number, a <strong>solver</strong> moves everything else so that all rules stay true. That is how a sketch keeps its meaning through an edit. But the sketches that models generate come with no rules, or with poor ones. Even the sketches people drew are poor teachers: in the dataset used here, only 8.27% are fully pinned down, and 16.11% have rules that fight each other.</p>
-  <p><strong>The idea in one line.</strong> The solver can already tell a good set of rules from a bad one. So use the solver as the teacher: let the model write rules, ask the solver for its verdict, and reward the model for good verdicts.</p>
+  <p><strong>The idea in one line.</strong> The <a class="word-link" href="cad-definitions.html#word-solver">solver</a> can already tell a good set of rules from a bad one. So use the solver as the teacher: let the model write rules, ask the solver for its verdict, and reward the model for good verdicts.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/pipeline-constraint-alignment.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-constraint-alignment.svg" alt="Two rows. The model: the shapes of a sketch are given to Vitruvion, a transformer with pointers, which writes rules and dimensions as types and pointers with no numbers. Alignment training: the model writes 8 answers per sketch, the Fusion sketch solver judges each one, and a reward built from the verdict pushes good answers up." width="600" height="287"></a>
     <figcaption>Top: what the model reads and writes. Bottom: how the solver is used as the teacher.</figcaption>
@@ -733,7 +744,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
   </table></div>
   <p>There is a fifth check, <strong>stability</strong>. The sketch plane is cut into a coarse grid. If the shapes land in other grid cells after the solver has run, the rules have changed the drawing, and the sketch counts as unstable.</p>
   <p><strong>The model</strong> is Vitruvion, an existing transformer that can point at earlier shapes. It was trained in the usual way on SketchGraphs, about 2.78 million sketches drawn by people in a CAD program. Only small sketches are used: at most 16 shapes and 64 rules.</p>
-  <p><strong>Alignment.</strong> The base model copies people, and people leave their sketches half-constrained. So the authors keep training it with the solver as judge. The solver is the one inside Autodesk Fusion. For each sketch the model writes 8 different rule lists. Each list is solved and scored. Then one of several known methods uses the scores. The simplest keeps only the lists that came out fully constrained and trains on those again. The strongest are two methods from reinforcement learning, RLOO and GRPO, which push each answer up or down by how much better it was than the other answers for the same sketch. That is the group idea you know from <a href="cad-papers-recipe.html#cadena">CADENA</a>.</p>
+  <p><strong>Alignment.</strong> The base model copies people, and people leave their sketches half-constrained. So the authors keep training it with the solver as judge. The solver is the one inside Autodesk Fusion. For each sketch the model writes 8 different rule lists. Each list is solved and scored. Then one of several known methods uses the scores. The simplest keeps only the lists that came out <a class="word-link" href="cad-definitions.html#word-fully">fully constrained</a> and trains on those again. The strongest are two methods from reinforcement learning, RLOO and GRPO, which push each answer up or down by how much better it was than the other answers for the same sketch. That is the group idea you know from <a href="cad-papers-recipe.html#cadena">CADENA</a>.</p>
   <h3>The equations</h3>
   <div class="cad-equation" aria-label="reward equals the share of curves that are fully constrained plus the share of points that are fully constrained, minus 0.25 if the sketch is unstable"><strong>reward = share of pinned curves + share of pinned points − 0.25 if unstable</strong><span>for a rule list that the solver accepts</span></div>
   <p>A list that pins everything and leaves the drawing in place gets 1 + 1 = 2. A list that pins half of the curves and half of the points gets 1. So the reward gives credit for getting closer, not only for a perfect result.</p>
@@ -763,7 +774,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
   <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
-      <tr><td>From 8.87% to 93.05% fully constrained sketches.</td><td>Flat sketches only. No 3D part, no extrude, no fillet.</td></tr>
+      <tr><td>From 8.87% to 93.05% fully constrained sketches.</td><td>Flat sketches only. No 3D part, no extrude, no <a class="word-link" href="cad-definitions.html#moves-words">fillet</a>.</td></tr>
       <tr><td>The teacher is a real, commercial solver, the same one a designer would use.</td><td>The solver's verdict is a stand-in for intent, not intent itself.</td></tr>
       <tr><td>Needs no better human data. The solver's feedback is enough.</td><td>Small sketches only: at most 16 shapes.</td></tr>
       <tr><td>The reward gives part credit, so learning has something to climb.</td><td>You must hand it a finished drawing. It adds rules to a drawing. It cannot make one.</td></tr>
@@ -794,17 +805,17 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     <thead><tr><th>Source</th><th>Recipes</th><th>Where the rules come from</th></tr></thead>
     <tbody>
       <tr><th><a href="https://arxiv.org/abs/2105.09492">DeepCAD</a></th><td>153,534</td><td><a href="https://arxiv.org/abs/2105.09492">DeepCAD</a> dropped them. They are copied back from SketchGraphs, where the same sketches still have their rules, by matching shape to shape.</td></tr>
-      <tr><th>Fusion 360 Gallery</th><td>8,609</td><td>Kept from the original files. <a href="cad-papers-words.html#fusion-360">Fusion 360</a> is a CAD program, and its gallery is a public set of parts made in it.</td></tr>
+      <tr><th>Fusion 360 Gallery</th><td>8,609</td><td>Kept from the original files. <a href="cad-definitions.html#fusion-360">Fusion 360</a> is a CAD program, and its gallery is a public set of parts made in it.</td></tr>
       <tr><th>Industrial parts</th><td>18,352</td><td>Read from real CAD files given by companies. Nothing is guessed.</td></tr>
     </tbody>
   </table></div>
-  <p>The first two sources are called the Academic set. They are sketch and extrude. The Industrial set also has revolve, helical sweep, fillet, and chamfer, and more than half of its recipes mix at least two kinds of move. The 19 rule types are 12 geometric ones, such as coincident, concentric, equal, parallel, tangent, and mirror, and 7 kinds of dimension, such as length, radius, and angle. Every recipe also has three short descriptions written by a language model.</p>
+  <p>The first two sources are called the Academic set. They are <a class="word-link" href="cad-definitions.html#sketch-extrude-only">sketch and extrude</a>. The Industrial set also has <a class="word-link" href="cad-definitions.html#moves-words">revolve</a>, helical <a class="word-link" href="cad-definitions.html#moves-words">sweep</a>, <a class="word-link" href="cad-definitions.html#moves-words">fillet</a>, and <a class="word-link" href="cad-definitions.html#moves-words">chamfer</a>, and more than half of its recipes mix at least two kinds of move. The 19 rule types are 12 geometric ones, such as coincident, concentric, equal, parallel, tangent, and mirror, and 7 kinds of dimension, such as length, radius, and angle. Every recipe also has three short descriptions written by a language model.</p>
   <p><strong>The test</strong>, for one recipe.</p>
   <ol>
     <li><strong>Pick one dimension</strong> in one sketch: a length, a distance, a radius, or a diameter. In half of the tests the recipe already has this dimension. In the other half it is added new.</li>
     <li><strong>Pick a new value.</strong> A coin decides between smaller and bigger. Smaller means 70 to 90% of the old value. Bigger means 111 to 143%.</li>
     <li><strong>Check before the edit.</strong> Rebuilt with the rules under test, the part must first match the original.</li>
-    <li><strong>Make the edit.</strong> Set the dimension to the new value, let the solver move the sketch, and run the rest of the recipe.</li>
+    <li><strong>Make the edit.</strong> Set the dimension to the new value, let the <a class="word-link" href="cad-definitions.html#word-solver">solver</a> move the sketch, and run the rest of the recipe.</li>
     <li><strong>Check three things.</strong></li>
   </ol>
   <div class="table-scroll" style="--cols:3"><table class="learning-table">
@@ -816,7 +827,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     </tbody>
   </table></div>
   <p>The relations in check P are taken from the true rules of the recipe. So the test asks one thing of any other set of rules: after the edit, is everything still true that the designer had made true?</p>
-  <p><strong>Is "a valid solid" checked?</strong> Check V asks that the recipe runs to its end: the solver accepts the sketch, and every move after it, such as the extrude, runs without an error. That is the recipe-side test. A recipe is not a solid, so the only way to test it is to run it. When every move runs, the CAD program has made a solid. The paper does not list a separate check of that solid's skin. Papers that write a B-rep directly, as in Part 2, have no recipe to run, so they check the skin instead. The reference page puts the two side by side: <a href="cad-papers-words.html#valid-two-ways">"it works" means two different things</a>.</p>
+  <p><strong>Is "a valid solid" checked?</strong> Check V asks that the recipe runs to its end: the solver accepts the sketch, and every move after it, such as the extrude, runs without an error. That is the recipe-side test. A recipe is not a solid, so the only way to test it is to run it. When every move runs, the CAD program has made a solid. The paper does not list a separate check of that solid's skin. Papers that write a B-rep directly, as in Part 2, have no recipe to run, so they check the skin instead. The general definitions put the two side by side: <a href="cad-definitions.html#valid-two-ways">"it works" means two different things</a>.</p>
   <h3>The equations</h3>
   <div class="cad-equation" aria-label="edit success equals the share of edits that reach the target and stay valid, times the share of those that also keep the other relations"><strong>edit success = reach rate × keep rate</strong><span>the paper writes OES = ER × Pres</span></div>
   <p>Out of n edits, r reach the target and stay valid. Out of those r, s also keep the other relations. The reach rate is r / n, the keep rate is s / r, and their product is s / n: the share of edits that pass all three checks. Splitting it in two tells you <em>why</em> an edit failed. A low reach rate means the part could not take the new value. A low keep rate means it took the value and lost its shape.</p>
@@ -852,7 +863,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     <li><strong>Words help, and wrong words hurt.</strong> A description of the part lifts the score by 7 to 12 points. The description of a different part pulls it far below "no description at all". So the model really uses the text to decide what belongs together.</li>
     <li><strong>Matching the true rules is not the same as surviving an edit.</strong> How many of the true rules a model reproduces goes together with edit success only partly. In one example the model got nearly every rule right, a score of 0.955 out of 1. Still, when a diameter changed, a circle and an arc that should share a center ended up 0.289 mm apart, and the edit failed.</li>
     <li><strong>Even the true rules fail on real parts.</strong> With all true rules, 79.2% of the industrial edits succeed. In the other 20.8% the part cannot take the new value, or stops building.</li>
-    <li><strong>Only the rules are tested. Rules are not shapes, and not moves.</strong> A recipe step has three layers: the shapes of the sketch (lines and circles with coordinates), the rules of the sketch (relations and sizes), and the move (extrude 10). <a href="cad-papers-words.html#recipe-layers">The reference page has a picture of the three layers.</a> HistCAD keeps layers 1 and 3 exactly as the designer made them. It only swaps layer 2: the true rules, or fewer rules, or a model's rules. A model that writes all three layers from a finished solid is listed as future work.</li>
+    <li><strong>Only the rules are tested. Rules are not shapes, and not moves.</strong> A recipe step has three layers: the shapes of the sketch (lines and circles with coordinates), the rules of the sketch (relations and sizes), and the move (extrude 10). <a href="cad-definitions.html#recipe-layers">The general definitions have a picture of the three layers.</a> HistCAD keeps layers 1 and 3 exactly as the designer made them. It only swaps layer 2: the true rules, or fewer rules, or a model's rules. A model that writes all three layers from a finished solid is listed as future work.</li>
     <li><strong>One edit, one number.</strong> Each recipe gets a single change of a single dimension. A chain of edits was not tried.</li>
   </ul>
   <div class="table-scroll" style="--cols:2"><table class="learning-table">
@@ -877,19 +888,19 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     <div><dt>Our test</dt><dd>Not run. The paper does not mention a code release.</dd></div>
   </dl>
   <p><strong>The problem.</strong> A language model guesses. A CAD program does not forgive. One wrong reference, one sketch that does not close, one rule that fights another, and the feature fails and takes every later feature with it. The trained models in Part 1 live with this by hoping the recipe runs. Most of them also write recipes without rules, so that even a recipe that runs today can break when a number changes.</p>
-  <p><strong>Which rules?</strong> The rules of a sketch: relations such as "these two circles share a center" and sizes such as "this side is 40 long". They are layer 2 in <a href="cad-papers-words.html#recipe-layers">the three layers of a recipe step</a>. A recipe without them is only shapes with fixed coordinates, plus moves.</p>
+  <p><strong>Which rules?</strong> The rules of a sketch: relations such as "these two circles share a center" and sizes such as "this side is 40 long". They are layer 2 in <a href="cad-definitions.html#recipe-layers">the three layers of a recipe step</a>. A recipe without them is only shapes with fixed coordinates, plus moves.</p>
   <p><strong>The idea in one line.</strong> Do not train a model. Put a strong ready-made language model inside a loop with a real CAD program: first write down what is wanted, with its rules; then plan; then call the program step by step; then check the result against the first list; and repair what failed.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/pipeline-relicad.svg" title="Open this figure by itself"><img src="assets/cad-papers/pipeline-relicad.svg" alt="Two rows. Understand: a sentence, or a model with an edit request, becomes an intent list of features, sizes, and rules, then a modeling plan with an order and dependencies. Build, check, repair: the plan becomes API calls, Fusion 360 runs them, three checks are made, and a failure sends the work back to repair the list, the plan, or the calls, up to three times." width="600" height="298"></a>
     <figcaption>Nothing here is trained. A prompted LLM writes the list, the plan, and the calls. The CAD program runs them and reports what happened.</figcaption>
   </figure>
-  <p><strong>Who does what.</strong> Yes, the language model works out the recipe. It never works out geometry. Fusion 360 does that. <a href="cad-papers-words.html#fusion-360">Fusion 360</a> is a commercial CAD program from Autodesk: you draw sketches with rules and add moves, it keeps them in a timeline, and a program can drive it step by step.</p>
+  <p><strong>Who does what.</strong> Yes, the language model works out the recipe. It never works out geometry. <a class="word-link" href="cad-definitions.html#fusion-360">Fusion 360</a> does that. <a href="cad-definitions.html#fusion-360">Fusion 360</a> is a commercial CAD program from Autodesk: you draw sketches with rules and add moves, it keeps them in a timeline, and a program can drive it step by step.</p>
   <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>The language model (GPT-5.5)</th><th>The CAD program (Fusion 360)</th></tr></thead>
     <tbody>
       <tr><td>Reads the request and writes the intent list.</td><td>Draws each sketch exactly.</td></tr>
       <tr><td>Decides the order of the steps.</td><td>Solves the rules of each sketch.</td></tr>
-      <tr><td>Writes the calls: which command, with which numbers and references.</td><td>Makes the solids, cuts, fillets, and threads.</td></tr>
+      <tr><td>Writes the calls: which command, with which numbers and references.</td><td>Makes the solids, cuts, <a class="word-link" href="cad-definitions.html#moves-words">fillets</a>, and threads.</td></tr>
       <tr><td>Reads the error report and decides what to repair.</td><td>Reports what worked, what failed, and where every shape ended up.</td></tr>
     </tbody>
   </table></div>
@@ -897,7 +908,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
   <h3>How it works</h3>
   <p>ReliCAD does three jobs with the same loop: make a part from text, edit an existing part from a sentence, and refine its own result over several turns. Nothing is trained. The language model is GPT-5.5, used by prompt. The CAD program is Autodesk Fusion 360, driven through its programming interface.</p>
   <ol>
-    <li><strong>The intent list.</strong> The model turns the request into a list of items. Each item is a feature or a piece of geometry with its sizes and its rules. For a hex nut that is: six sides, the width across the flats, the height, and a chamfer. This step also flags what is missing or unclear: a size nobody gave, a reference that could mean two things, two wishes that clash.</li>
+    <li><strong>The intent list.</strong> The model turns the request into a list of items. Each item is a feature or a piece of geometry with its sizes and its rules. For a hex nut that is: six sides, the width across the flats, the height, and a <a class="word-link" href="cad-definitions.html#moves-words">chamfer</a>. This step also flags what is missing or unclear: a size nobody gave, a reference that could mean two things, two wishes that clash.</li>
     <li><strong>The modeling plan.</strong> An ordered list of steps. Each step names the kind of move, the feature it makes, what it must refer to, and where it sits. For an edit, the plan also works out which existing features the change will touch.</li>
     <li><strong>The calls.</strong> The plan becomes calls to a fixed set of commands.</li>
   </ol>
@@ -906,12 +917,12 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     <tbody>
       <tr><th>Sketch</th><td>Start a sketch on a plane. Line, circle, arc, ellipse, and free curves.</td></tr>
       <tr><th>Rules</th><td>Horizontal, vertical, parallel, perpendicular, equal, tangent, normal, coincident, concentric, fixed. Dimensions for distance, angle, radius, and diameter.</td></tr>
-      <tr><th>Features</th><td>Extrude (new body, join, cut, intersect), revolve, helical sweep.</td></tr>
+      <tr><th>Features</th><td>Extrude (new body, join, cut, intersect), <a class="word-link" href="cad-definitions.html#moves-words">revolve</a>, helical <a class="word-link" href="cad-definitions.html#moves-words">sweep</a>.</td></tr>
       <tr><th>Finishing</th><td>Fillet, chamfer, thread.</td></tr>
       <tr><th>Query</th><td>Ask the program about a face or an edge that already exists.</td></tr>
     </tbody>
   </table></div>
-  <p>This fixed list is the <strong>command set</strong>: everything the language model is allowed to ask of the CAD program. Every word in the table has a small picture below. The first picture has the sketch shapes, the rules, and the sizes. The second has the extrude kinds and the other moves. Revolve, fillet, and chamfer are in <a href="cad-papers-words.html#moves-words">the picture dictionary of moves</a>.</p>
+  <p>This fixed list is the <strong>command set</strong>: everything the language model is allowed to ask of the CAD program. Every word in the table has a small picture below. The first picture has the sketch shapes, the rules, and the sizes. The second has the extrude kinds and the other moves. Revolve, fillet, and chamfer are in <a href="cad-definitions.html#moves-words">the picture dictionary of moves</a>.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/rules-dictionary.svg" title="Open this figure by itself"><img src="assets/cad-papers/rules-dictionary.svg" alt="A picture dictionary of sketch words, one small drawing per word. Shapes you draw: line (a straight piece), circle (a full round), arc (a piece of a circle), ellipse (a stretched circle), free curve (a smooth bend); Relations between shapes: horizontal (lies flat), vertical (stands upright), parallel (same direction), perpendicular (at a right angle), equal (same size), tangent (just touches), normal (at 90° to a curve), coincident (two points are one), concentric (same center), fixed (cannot move); Sizes (dimensions): distance (how far apart), angle (how far turned), radius (center to rim), diameter (rim to rim)." width="600" height="528"></a>
     <figcaption>Every word for a sketch shape, a relation, and a size, with one small drawing each.</figcaption>
@@ -922,7 +933,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
   </figure>
   <p>"Normal" is drawn the way the word is commonly used: a line that meets a curve at a right angle. The paper only lists the word. "Query" has no picture, because it draws nothing. It asks the program a question, such as "which edges does this face have?".</p>
   <ol start="4">
-    <li><strong>Run.</strong> Fusion 360 executes the calls. It gives back the model, and a report: which calls worked, what the sketch solver said, where each shape ended up.</li>
+    <li><strong>Run.</strong> Fusion 360 executes the calls. It gives back the model, and a report: which calls worked, what the sketch <a class="word-link" href="cad-definitions.html#word-solver">solver</a> said, where each shape ended up.</li>
     <li><strong>Check, in three ways.</strong> Did everything run? Does the result agree with the intent list, item by item? Do pictures of the result look like what was asked for?</li>
     <li><strong>Repair.</strong> If a check fails, the fault is traced to its source. An unclear request goes back to the intent list. A bad order goes back to the plan. A wrong number, rule, or reference goes back to the calls. Only the affected part is redone. At most three repairs are allowed.</li>
   </ol>
@@ -970,13 +981,13 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     <li><strong>It does not turn a B-rep into a recipe.</strong> It has two starting points: a sentence, or a model that already has its recipe. The paper describes no way to start from a bare solid.</li>
     <li><strong>It shows this:</strong> a strong language model, held inside a loop with a real CAD program, can write a recipe with rules from a sentence, and almost always gets a model that builds.</li>
     <li><strong>Other moves than sketch and extrude are in.</strong> The command set has revolve, helical sweep, fillet, chamfer, and thread, and 396 of the 1,000 test parts are industrial parts that need such moves. But the paper gives one score for all 1,000 parts. It does not say how well the parts with revolves or threads did on their own.</li>
-    <li><strong>What it leaves open</strong> is on the reference page, with the other open problems of this area: <a href="cad-papers-words.html#open-problems">what is still unsolved</a>. The authors themselves name pictures as input, assemblies, engineering knowledge such as how a part will be made, and training the model to need fewer repairs.</li>
+    <li><strong>What it leaves open</strong> is on the page on unsolved problems, with the other open problems of this area: <a href="cad-open-problems.html#open-problems">what is still unsolved</a>. The authors themselves name pictures as input, assemblies, engineering knowledge such as how a part will be made, and training the model to need fewer repairs.</li>
   </ul>
   <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>Good</th><th>Limit</th></tr></thead>
     <tbody>
       <tr><td>The result has rules, not only a shape and a recipe.</td><td>Whether those rules survive a later edit is not measured.</td></tr>
-      <tr><td>Moves beyond sketch and extrude: revolve, helical sweep, fillet, chamfer, thread.</td><td>Text in, single parts out. No pictures, no assemblies.</td></tr>
+      <tr><td>Moves beyond <a class="word-link" href="cad-definitions.html#sketch-extrude-only">sketch and extrude</a>: revolve, helical sweep, fillet, chamfer, thread.</td><td>Text in, single parts out. No pictures, no assemblies.</td></tr>
       <tr><td>Almost never fails: 99.8% of results build.</td><td>The same big model with a plain retry is already at 98.5%.</td></tr>
       <tr><td>Makes, edits, and refines with one loop and no training.</td><td>Depends on a closed model and a commercial CAD program.</td></tr>
       <tr><td>A failure is traced to the step that caused it, and only that step is redone.</td><td>The paper does not mention a code release. Cost is not reported.</td></tr>
@@ -990,7 +1001,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     <div><dt>Input</dt><dd>One picture of the finished part.</dd></div>
     <div><dt>Output</dt><dd>A FreeCAD file with its recipe and rules.</dd></div>
     <div><dt>Kind</dt><dd>No training. A ready-made model is prompted, and a CAD kernel does the geometry.</dd></div>
-    <div><dt>First posted</dt><dd>Sep 2026 · <a href="https://arxiv.org/abs/2609.22688">arXiv:2609.22688</a>{{cite:cheng2026designintentpreservingagentharness}}</dd></div>
+    <div><dt>First posted</dt><dd>Sep 2026 · <a href="https://arxiv.org/abs/2609.22688">arXiv:2609.22688</a>{{cite:cheng2026designintentpreservingagentharnessparametric}}</dd></div>
     <div><dt>Our test</dt><dd>Not run. The paper says code and data are available on request.</dd></div>
   </dl>
   <p><strong>The problem.</strong> Two models of the same bracket can look identical and behave very differently. In one, the rib is drawn <em>on</em> the top face of the base and its foot is tied to the base's edge. In the other, the rib is drawn at a typed height that happens to equal the top of the base. Make the base lower, and the first rib follows. The second rib stays where it was and hangs in the air. Models that turn a picture into a recipe are graded on today's shape, so they have no reason to write the first kind.</p>
@@ -1004,22 +1015,22 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     <figcaption>One step of the build. The loop runs until the model says END, or for 25 steps at most. Nothing here is trained.</figcaption>
   </figure>
   <h3>How it works</h3>
-  <p>The input is one picture of the finished part. The output is a normal FreeCAD file with its recipe, built step by step. Nothing is trained. A large vision-language model is prompted at every stage, and FreeCAD does all the geometry. A "harness" is the scaffolding around the model: what it is shown, what it may answer, and what is checked.</p>
-  <p><strong>A picture is not a B-rep.</strong> They are very different inputs. A picture is a grid of coloured dots, taken from one side. It has no sizes, it cannot show the back, and nothing in it says where one face ends. A B-rep is the solid itself: every face from every side, each with its exact equation. <a href="#brepcoder">BrepCoder</a> is handed a B-rep and only has to find a recipe for it. DIP-CAD is handed a picture and must first work out what the part is. <a href="cad-papers-words.html#input-forms">The reference page compares the kinds of input.</a></p>
+  <p>The input is one picture of the finished part. The output is a normal <a class="word-link" href="cad-definitions.html#freecad">FreeCAD</a> file with its recipe, built step by step. Nothing is trained. A large vision-language model is prompted at every stage, and FreeCAD does all the geometry. A "harness" is the scaffolding around the model: what it is shown, what it may answer, and what is checked.</p>
+  <p><strong>A picture is not a B-rep.</strong> They are very different inputs. A picture is a grid of coloured dots, taken from one side. It has no sizes, it cannot show the back, and nothing in it says where one face ends. A B-rep is the solid itself: every face from every side, each with its exact equation. <a href="#brepcoder">BrepCoder</a> is handed a B-rep and only has to find a recipe for it. DIP-CAD is handed a picture and must first work out what the part is. <a href="cad-definitions.html#input-forms">The general definitions compare the kinds of input.</a></p>
   <p><strong>What about the side that the picture does not show?</strong> The model has to guess it. The paper describes no special step for hidden parts. The model can only lean on what such parts usually look like, on the three similar examples it is given, and on the check in stage 3, which compares a preview with the picture from the same side. A wrong guess about the back does not show up there. This is one reason why the built shapes are often off.</p>
   <p><strong>Stage 1: pick the next command.</strong> The camera is lined up so that the model built so far is seen like the part in the picture. Then two things are made for the language model.</p>
   <ul>
     <li><strong>A tag image.</strong> A picture of the model so far in which every edge carries a small ID label.</li>
     <li><strong>A geometry table.</strong> For every ID, a few points on that edge.</li>
   </ul>
-  <p>So the model can say "edge 14" and mean an exact piece of geometry. It also gets up to three similar worked examples, found by picture similarity. It answers with a small form: which of 16 kinds of command comes next, whether a sketch is needed, on which plane, which existing edges or faces it refers to, and hints for sizes and direction. The 16 kinds cover adding and cutting versions of extrude, revolve, sweep, and loft, two-sided versions of extrude and revolve, plus fillet, chamfer, a helper plane, and END.</p>
+  <p>So the model can say "edge 14" and mean an exact piece of geometry. It also gets up to three similar worked examples, found by picture similarity. It answers with a small form: which of 16 kinds of command comes next, whether a sketch is needed, on which plane, which existing edges or faces it refers to, and hints for sizes and direction. The 16 kinds cover adding and cutting versions of extrude, <a class="word-link" href="cad-definitions.html#moves-words">revolve</a>, <a class="word-link" href="cad-definitions.html#moves-words">sweep</a>, and <a class="word-link" href="cad-definitions.html#moves-words">loft</a>, two-sided versions of extrude and revolve, plus <a class="word-link" href="cad-definitions.html#moves-words">fillet</a>, <a class="word-link" href="cad-definitions.html#moves-words">chamfer</a>, a helper plane, and END.</p>
   <p><strong>Stage 2: draw the sketch.</strong> The view turns to face the sketch plane. A new tag image shows the existing edges as they fall onto that plane. The model draws closed loops in the coordinates of that picture: a line by its two ends, an arc by three points, a circle by four. The CAD program converts these into the sketch's own coordinates. The language model never has to know how FreeCAD places a sketch in space. The paper calls this the local coordinate bridge.</p>
   <p><strong>One step, on one example.</strong> The part is a block that needs a rib. The block is already built, and this step adds the rib.</p>
   <figure class="equation-figure">
     <a class="figure-zoom" href="assets/cad-papers/dip-walkthrough.svg" title="Open this figure by itself"><img src="assets/cad-papers/dip-walkthrough.svg" alt="One step of DIP-CAD, on a block that needs a rib. The target picture shows the block with the rib. The model so far is the block alone, with its nine visible edges numbered. In stage 1 the model answers: add by extrude, with a sketch on the front face that refers to edge 1. In stage 2 it draws a triangle on the picture. Rules are added in order: the foot lies along edge 1, then ends meet and the short side is upright, then height 30 and length 40. In stage 3 the preview shows the new rib in green and the model accepts it." width="600" height="424"></a>
     <figcaption>One step of the build, from the target picture to the accepted preview.</figcaption>
   </figure>
-  <p><strong>Then the rules, in a fixed order.</strong> A rough drawing is not exact. Rules make it exact and tie it down. The language model does not choose these rules. A fixed program does. It tests the rough drawing with small tolerances and proposes a rule wherever something is almost true: a line that lies almost along an old edge gets "along that edge", a side that is almost upright gets "upright", two lengths that are almost equal get "equal". Every candidate rule is then tried in FreeCAD's solver, and it is left out if it would hold something twice.</p>
+  <p><strong>Then the rules, in a fixed order.</strong> A rough drawing is not exact. Rules make it exact and tie it down. The language model does not choose these rules. A fixed program does. It tests the rough drawing with small tolerances and proposes a rule wherever something is almost true: a line that lies almost along an old edge gets "along that edge", a side that is almost upright gets "upright", two lengths that are almost equal get "equal". Every candidate rule is then tried in FreeCAD's <a class="word-link" href="cad-definitions.html#word-solver">solver</a>, and it is left out if it would hold something twice.</p>
   <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Order</th><th>Kind of rule</th><th>Examples</th></tr></thead>
     <tbody>
@@ -1051,7 +1062,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     </tbody>
   </table></div>
   <p>So the model only has to draw close enough, and "close, so tie it" does the rest. This is the fixed rule from the section on <a href="#static-to-editable">From Static Models to Editable CAD</a>, <a href="#why-not-a-rule">"equal today, so link them"</a>, used while the part is being built. It has the same weak spot. A line that lands close to an old edge by chance gets tied to it. A tie that was meant is lost when the drawing lands a little too far away. The paper does not measure how often either one happens. Its test shows only that the ties help as a whole: with them, 100 of 100 edited models still build, and without them, 89.</p>
-  <p>This is a place where a language model, or a person's click, could decide instead of the tolerance test: of all the candidate ties, which ones are meant? It is part of the gap on the reference page, <a href="cad-papers-words.html#gap-links">who decides the links?</a></p>
+  <p>This is a place where a language model, or a person's click, could decide instead of the tolerance test: of all the candidate ties, which ones are meant? It is part of a gap that the page on unsolved problems looks at closely, <a href="cad-open-problems.html#gap-links">who decides the links?</a></p>
   <p><strong>Stage 3: judge.</strong> FreeCAD runs the step and draws a preview in which added material is green and removed material is red. The language model looks and answers ACCEPT or REJECT, with reasons. After a REJECT the step is planned again, and two failed tries are allowed per step. The whole build stops at END or after 25 steps.</p>
   <h3>The equations</h3>
   <p>There is no loss, because nothing is trained. The equation of this paper is its test.</p>
@@ -1063,7 +1074,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
   </figure>
   <ul>
     <li><strong>The model's part.</strong> Take the recipe that DIP-CAD built. Multiply the depth of every extrude by 1.1. Let the CAD program rebuild it.</li>
-    <li><strong>The true part.</strong> Every test part in the dataset comes with its own true recipe, made in the CAD program Onshape. The authors applied the same change to it once and stored the result as a second file.</li>
+    <li><strong>The true part.</strong> Every test part in the dataset comes with its own true recipe, made in the CAD program <a class="word-link" href="cad-definitions.html#onshape">Onshape</a>. The authors applied the same change to it once and stored the result as a second file.</li>
     <li><strong>The comparison.</strong> Does the model's part still build after the change? If it does, how much does it overlap the changed true part?</li>
   </ul>
   <p>So the test does not check whether the model gives the same answer twice. It checks whether the model's recipe <em>behaves like the designer's recipe</em> when both get the same change. A rib with a typed height fails here: the base grew, the rib did not move, and the rebuild breaks or the two shapes no longer agree.</p>
@@ -1099,7 +1110,7 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
     <tbody>
       <tr><td>Features are tied to each other, so an edit carries through.</td><td>On average the built part and the true part share less than half of their volume.</td></tr>
       <tr><td>100% of the edited models still build.</td><td>The edit test always makes the same change, and only looks at the shape afterwards.</td></tr>
-      <tr><td>Moves beyond sketch and extrude: revolve, sweep, loft, fillet, chamfer.</td><td>One picture, one viewpoint.</td></tr>
+      <tr><td>Moves beyond <a class="word-link" href="cad-definitions.html#sketch-extrude-only">sketch and extrude</a>: revolve, sweep, loft, fillet, chamfer.</td><td>One picture, one viewpoint.</td></tr>
       <tr><td>The output is a normal FreeCAD file, in a free CAD program.</td><td>Needs a large closed vision-language model for every step.</td></tr>
       <tr><td>No training. Every rule is tried in the solver before it is kept.</td><td>Code and data only on request.</td></tr>
     </tbody>
@@ -1108,14 +1119,14 @@ Extrude(sketch0, origin=(0, 0, 0), distance=10, kind="New")</code></pre>
 
 <section id="after-editing" data-title="What these papers change">
   <h2>What these papers change</h2>
-  <p>Part 3 ended with a table of <a href="cad-papers-moving.html#open">what is still open</a>. Here are its three gaps again, with what the nine papers add.</p>
+  <p>The last page of this section has a table of <a href="cad-open-problems.html#works-today">what works today and what does not</a>. Here are its three gaps again, with what the nine papers add.</p>
   <div class="table-scroll" style="--cols:3"><table class="learning-table">
     <thead><tr><th>Gap</th><th>What these papers add</th><th>What is still open</th></tr></thead>
     <tbody>
       <tr><th>Resize or move a feature by text</th><td>On a recipe this works: <a href="#pr-cad">PR-CAD</a>, <a href="#llm4cad-editor">LLM4CAD-Editor</a>, <a href="#cad-refiner">CAD-Refiner</a>, and <a href="#relicad">ReliCAD</a> all take requests that change a size. On a finished solid, <a href="#static-to-editable">From Static Models to Editable CAD</a> gives sliders.</td><td>A text request for a new size on a solid that has no recipe, above all on a curved one.</td></tr>
-      <tr><th>Edit a curved solid and get a clean recipe back</th><td><a href="#brepcoder">BrepCoder</a> reads a B-rep and writes its recipe, for sketch-and-extrude parts. <a href="#static-to-editable">From Static Models to Editable CAD</a> handles flat faces, cylinders, and cones, and returns sliders, not a recipe.</td><td>Curved and free-form parts. And no paper grades a recovered recipe by editing it.</td></tr>
-      <tr><th>Edits with exact guarantees</th><td>The solver gives the guarantee, if the rules are right. <a href="#relicad">ReliCAD</a> and <a href="#dip-cad">DIP-CAD</a> write rules while they build. <a href="#histcad">HistCAD</a> measures how hard it is to write the right ones: its best model passes 52.4% of the edits on simple parts and 29.0% on industrial parts.</td><td>Writing the right rules for a part that has none. Links between two features, not only inside one sketch.</td></tr>
+      <tr><th>Edit a curved solid and get a clean recipe back</th><td><a href="#brepcoder">BrepCoder</a> reads a B-rep and writes its recipe, for <a class="word-link" href="cad-definitions.html#sketch-extrude-only">sketch-and-extrude</a> parts. <a href="#static-to-editable">From Static Models to Editable CAD</a> handles flat faces, cylinders, and cones, and returns sliders, not a recipe.</td><td>Curved and free-form parts. And no paper grades a recovered recipe by editing it.</td></tr>
+      <tr><th>Edits with exact guarantees</th><td>The <a class="word-link" href="cad-definitions.html#word-solver">solver</a> gives the guarantee, if the rules are right. <a href="#relicad">ReliCAD</a> and <a href="#dip-cad">DIP-CAD</a> write rules while they build. <a href="#histcad">HistCAD</a> measures how hard it is to write the right ones: its best model passes 52.4% of the edits on simple parts and 29.0% on industrial parts.</td><td>Writing the right rules for a part that has none. Links between two features, not only inside one sketch.</td></tr>
     </tbody>
   </table></div>
-  <p>One thing is missing in almost every paper on this page: take the result, change a number, and check what should have stayed true. <a href="#histcad">HistCAD</a> has that test, for rules that are added to a given recipe. No paper here runs it on a recipe that was recovered from a finished solid. That is the place where the three gaps meet. A longer list, with eight open problems, is on the reference page: <a href="cad-papers-words.html#open-problems">what is still unsolved</a>.</p>
+  <p>One thing is missing in almost every paper on this page: take the result, change a number, and check what should have stayed true. <a href="#histcad">HistCAD</a> has that test, for rules that are added to a given recipe. No paper here runs it on a recipe that was recovered from a finished solid. That is the place where the three gaps meet. A longer list, with nine open problems in four groups, is on the last page of this section: <a href="cad-open-problems.html#open-problems">unsolved problems</a>.</p>
 </section>

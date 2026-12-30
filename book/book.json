@@ -59,7 +59,16 @@
     },
     {
       "number": "2.4.B",
-      "title": "Papers",
+      "title": "Definitions: recipe and B-rep",
+      "source": "chapters/cad-definitions.html",
+      "output": "cad-definitions.html",
+      "description": "Read this before the papers: the general shape of a recipe and of a B-rep, the four ways papers write a recipe, how to read a STEP file, a picture for every rule and every move, and the words and CAD programs that the papers name.",
+      "group": "3d-generation",
+      "parent": "cad.html"
+    },
+    {
+      "number": "2.4.C",
+      "title": "Papers: map and timeline",
       "source": "chapters/cad-papers.html",
       "output": "cad-papers.html",
       "description": "An overview of thirteen recent papers that generate, edit, or rebuild CAD parts: the two forms a part can be written in, a map of the papers, and a timeline.",
@@ -67,7 +76,7 @@
       "parent": "cad.html"
     },
     {
-      "number": "2.4.B.1",
+      "number": "2.4.C.1",
       "title": "Part 1: recipe papers",
       "source": "chapters/cad-papers-recipe.html",
       "output": "cad-papers-recipe.html",
@@ -76,7 +85,7 @@
       "parent": "cad-papers.html"
     },
     {
-      "number": "2.4.B.2",
+      "number": "2.4.C.2",
       "title": "Part 2: B-rep papers",
       "source": "chapters/cad-papers-brep.html",
       "output": "cad-papers-brep.html",
@@ -85,8 +94,8 @@
       "parent": "cad-papers.html"
     },
     {
-      "number": "2.4.B.3",
-      "title": "Part 3: between the two",
+      "number": "2.4.C.3",
+      "title": "Part 3: from recipe to B-rep and back",
       "source": "chapters/cad-papers-moving.html",
       "output": "cad-papers-moving.html",
       "description": "How a CAD part moves between a recipe and a B-rep, how a B-rep can be edited, and what is still open.",
@@ -94,7 +103,7 @@
       "parent": "cad-papers.html"
     },
     {
-      "number": "2.4.B.4",
+      "number": "2.4.C.4",
       "title": "Part 4: editing papers",
       "source": "chapters/cad-papers-editing.html",
       "output": "cad-papers-editing.html",
@@ -103,17 +112,8 @@
       "parent": "cad-papers.html"
     },
     {
-      "number": "2.4.B.5",
-      "title": "Reference: words and shapes",
-      "source": "chapters/cad-papers-words.html",
-      "output": "cad-papers-words.html",
-      "description": "A reference page for the CAD papers: the general shape of a recipe and of a B-rep, a picture for every sketch rule and every move, the words and CAD programs that the papers name, and what is still unsolved.",
-      "group": "3d-generation",
-      "parent": "cad-papers.html"
-    },
-    {
-      "number": "2.4.C",
-      "title": "Task results",
+      "number": "2.4.D",
+      "title": "Task results: running the code",
       "source": "chapters/cad-task-results.html",
       "output": "cad-task-results.html",
       "description": "What happened when the papers' released code was run on a small test: how the tests were run, all results side by side, and which papers have no result yet.",
@@ -121,8 +121,8 @@
       "parent": "cad.html"
     },
     {
-      "number": "2.4.C.1",
-      "title": "Part 1: recipe results",
+      "number": "2.4.D.1",
+      "title": "Recipe papers: results",
       "source": "chapters/cad-task-results-recipe.html",
       "output": "cad-task-results-recipe.html",
       "description": "Tasks and results for the six recipe papers: FlexCAD, CADFusion, CAD-Editor, cadrille, FutureCAD, and CADENA.",
@@ -130,13 +130,22 @@
       "parent": "cad-task-results.html"
     },
     {
-      "number": "2.4.C.2",
-      "title": "Part 2: B-rep results",
+      "number": "2.4.D.2",
+      "title": "B-rep papers: results",
       "source": "chapters/cad-task-results-brep.html",
       "output": "cad-task-results-brep.html",
       "description": "Tasks and results for the two B-rep papers that could be run: BrepGen and NURBGen.",
       "group": "3d-generation",
       "parent": "cad-task-results.html"
+    },
+    {
+      "number": "2.4.E",
+      "title": "Unsolved problems",
+      "source": "chapters/cad-open-problems.html",
+      "output": "cad-open-problems.html",
+      "description": "What the CAD papers do not solve yet: what works today on a recipe and on a finished solid, nine open problems in four groups, a closer look at who decides the links of a part, and whether a CAD kernel is enough to understand a solid.",
+      "group": "3d-generation",
+      "parent": "cad.html"
     },
     {
       "number": "2.5",
@@ -437,6 +446,7 @@
     "cameras-and-geometry.html": "point-clouds.html",
     "generating-3d-assets.html": "meshes.html",
     "gaussians-and-fields.html": "gaussian-splatting.html",
-    "2d-to-3d.html": "3d-generation.html"
+    "2d-to-3d.html": "3d-generation.html",
+    "cad-papers-words.html": "cad-definitions.html"
   }
 }

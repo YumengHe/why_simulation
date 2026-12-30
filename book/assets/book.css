@@ -831,6 +831,7 @@ article :is(.chapter-number,.section-number){font-size:inherit!important}
 article p{margin-bottom:12px}
 article :is(ul,ol):not([class])>li+li{margin-top:5px}
 article section{margin-top:24px;padding-top:14px}
+article section.wide-break{margin-top:60px;padding-top:32px}
 article .overview-section{margin-top:24px;padding-top:0}
 article .lead{max-width:none}
 article :is(.diagram-card-text,.diagram-lane-name,.diagram-role strong,.chapter-roadmap,.chapter-roadmap span,.cabinet-key strong,.definitions dt,.orientation-examples strong,.tree-selection,.urdf-terms,.cabinet-camera-legend){font-size:var(--body-size);line-height:var(--reading-line-height)}

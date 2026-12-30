@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unsolved problems · Why Simulation?</title>
+  <meta name="description" content="What the CAD papers do not solve yet: what works today on a recipe and on a finished solid, nine open problems in four groups, a closer look at who decides the links of a part, and whether a CAD kernel is enough to understand a solid.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/book.css?v=f15897ac421a">
+  <script src="assets/book.js?v=f15897ac421a" defer></script>
+  <script src="assets/articulation.js?v=f15897ac421a" defer></script>
+  <script src="assets/frames.js?v=f15897ac421a" defer></script>
+
+</head>
+<body data-review-additions="false">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside id="sidebar" class="sidebar" aria-label="Book contents">
+    <a class="book-name" href="overview.html">Why Simulation?</a>
+    <span class="book-version" aria-label="Book version">v0.1.0</span>
+    <nav aria-label="Chapters"><ol class="chapter-list"><li><a class="chapter-link" href="overview.html#chapter-start">Overview</a></li><li><a class="chapter-link draft-addition" href="llm-vlm-vla.html#chapter-start"><span class="nav-number">1.</span>LLM, VLM and VLA</a></li><li class="chapter-group"><a class="chapter-group-title" href="3d-generation.html#chapter-start"><span class="nav-number">2.</span>3D representations</a><ol class="chapter-children"><li><a class="chapter-link" href="3d-generation.html#chapter-start"><span class="nav-number">2.1</span>What is a 3D representation?</a></li><li><a class="chapter-link" href="meshes.html#chapter-start"><span class="nav-number">2.2</span>Mesh</a></li><li><a class="chapter-link" href="point-clouds.html#chapter-start"><span class="nav-number">2.3</span>Point cloud</a></li><li><a class="chapter-link" href="cad.html#chapter-start"><span class="nav-number">2.4</span>CAD</a><ol class="chapter-subpages chapter-nested"><li><a class="chapter-link" href="cad-equations.html#chapter-start"><span class="nav-number">2.4.A</span>Shape equations in CAD</a></li><li><a class="chapter-link" href="cad-definitions.html#chapter-start"><span class="nav-number">2.4.B</span>Definitions: recipe and B-rep</a></li><li><a class="chapter-link" href="cad-papers.html#chapter-start"><span class="nav-number">2.4.C</span>Papers: map and timeline</a><ol class="chapter-subpages chapter-nested"><li><a class="chapter-link" href="cad-papers-recipe.html#chapter-start"><span class="nav-number">2.4.C.1</span>Part 1: recipe papers</a></li><li><a class="chapter-link" href="cad-papers-brep.html#chapter-start"><span class="nav-number">2.4.C.2</span>Part 2: B-rep papers</a></li><li><a class="chapter-link" href="cad-papers-moving.html#chapter-start"><span class="nav-number">2.4.C.3</span>Part 3: from recipe to B-rep and back</a></li><li><a class="chapter-link" href="cad-papers-editing.html#chapter-start"><span class="nav-number">2.4.C.4</span>Part 4: editing papers</a></li></ol></li><li><a class="chapter-link" href="cad-task-results.html#chapter-start"><span class="nav-number">2.4.D</span>Task results: running the code</a><ol class="chapter-subpages chapter-nested"><li><a class="chapter-link" href="cad-task-results-recipe.html#chapter-start"><span class="nav-number">2.4.D.1</span>Recipe papers: results</a></li><li><a class="chapter-link" href="cad-task-results-brep.html#chapter-start"><span class="nav-number">2.4.D.2</span>B-rep papers: results</a></li></ol></li><li><a class="chapter-link" href="#chapter-start"><span class="nav-number">2.4.E</span>Unsolved problems</a></li></ol></li><li><a class="chapter-link" href="nerf.html#chapter-start"><span class="nav-number">2.5</span>NeRF and radiance fields</a></li><li><a class="chapter-link" href="gaussian-splatting.html#chapter-start"><span class="nav-number">2.6</span>3DGS / 4DGS</a></li><li><a class="chapter-link" href="representation-conversion.html#chapter-start"><span class="nav-number">2.7</span>Representation conversion</a></li><li><a class="chapter-link" href="3d-software.html#chapter-start"><span class="nav-number">2.8</span>Software</a></li></ol></li><li class="chapter-group"><a class="chapter-group-title" href="articulated-objects.html#chapter-start"><span class="nav-number">3.</span>Articulated objects</a><ol class="chapter-children"><li><a class="chapter-link" href="articulated-objects.html#chapter-start"><span class="nav-number">3.1</span>Parts, joints, and motion</a></li><li><a class="chapter-link" href="visual-to-simulation.html#chapter-start"><span class="nav-number">3.2</span>From 3D shape to a movable object</a></li><li><a class="chapter-link" href="frames-and-urdf.html#chapter-start"><span class="nav-number">3.3</span>Frames, orientation &amp; URDF</a></li><li><a class="chapter-link" href="reading-urdf.html#chapter-start"><span class="nav-number">3.4</span>Reading a URDF file</a></li><li><a class="chapter-link" href="changing-urdf.html#chapter-start"><span class="nav-number">3.5</span>Changing a URDF</a></li><li><a class="chapter-link" href="automatic-articulation.html#chapter-start"><span class="nav-number">3.6</span>Automatically build articulated models</a></li></ol></li><li class="chapter-group"><a class="chapter-group-title" href="animation-and-simulation.html#chapter-start"><span class="nav-number">4.</span>Simulation</a><ol class="chapter-children"><li><a class="chapter-link" href="animation-and-simulation.html#chapter-start"><span class="nav-number">4.1</span>From animation to simulation</a></li><li><a class="chapter-link" href="preparing-simulation.html#chapter-start"><span class="nav-number">4.2</span>Preparing a simulation model</a></li><li><a class="chapter-link" href="mujoco-experiments.html#chapter-start"><span class="nav-number">4.3</span>MuJoCo experiments</a></li><li><a class="chapter-link" href="robot-interaction.html#chapter-start"><span class="nav-number">4.4</span>Robot interaction and control</a></li><li><a class="chapter-link" href="simulation-platforms.html#chapter-start"><span class="nav-number">4.5</span>From physics engines to robot learning tasks</a></li></ol></li></ol></nav>
+    <div class="sidebar-links">
+      <a href="https://heyumeng.com/ArticulateArena-web/">ArticulateArena ↗</a>
+      <a href="https://github.com/YumengHe/why_simulation">Code ↗</a>
+    </div>
+  </aside>
+  <div class="book-body">
+    <header class="toolbar">
+      <div class="toolbar-left">
+        <button id="menu-toggle" class="icon-button" type="button" aria-label="Toggle contents" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button id="search-toggle" class="icon-button" type="button" aria-label="Search the book" aria-controls="book-search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      </div>
+      <a href="overview.html" class="toolbar-title">Why Simulation?</a>
+      <button id="print" class="icon-button" type="button" aria-label="Print this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6Z"/><path d="M17 11h1"/></svg></button>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="book-search" class="search-panel" hidden>
+        <label for="search-input">Search the book</label>
+        <div class="search-input-row"><input id="search-input" type="search" placeholder="Try “joint” or “drawer”" autocomplete="off"><button id="search-close" class="text-button" type="button">Close</button></div>
+        <p id="search-status" role="status"></p>
+        <ul id="search-results"></ul>
+      </div>
+      <article><header class="chapter-header" id="chapter-start">
+  <h1><span class="chapter-number">2.4.E</span> Unsolved problems</h1>
+  <p class="lead">What the papers in these notes do not solve yet, collected in one place. Up to date: December 2026.</p>
+</header>
+
+<nav class="representation-index" aria-label="On this page">
+  <a href="#works-today">What works today</a> <a href="#open-problems"><strong>Nine open problems</strong></a> <a href="#richer-parts">Richer parts</a> <a href="#solid-to-recipe">From a solid back to a recipe</a> <a href="#links-and-rules">Links and rules</a> <a href="#judging">Judging and building</a>
+  <span class="index-break"></span><a href="#gap-links">A closer look: who decides the links?</a> <a href="#kernel-enough">Still to check: is a kernel enough?</a>
+</nav>
+
+<section id="works-today" data-title="What works today">
+  <h2>What works today</h2>
+  <p>Start with what can be done today. The same wish is easy on one form and hard on the other. <a href="cad-papers-moving.html#chapter-start">Part 3</a> explains why.</p>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>What you might want</th><th>On a recipe</th><th>On a finished solid with no recipe</th></tr></thead>
+    <tbody>
+      <tr><th>Add or remove a feature by text</th><td>Yes: <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a>.</td><td>Yes: <a href="cad-papers-brep.html#b-repler">B-repLer</a>, also on curved parts.</td></tr>
+      <tr><th>Resize or move a feature by text ("make this hole 2 mm wider")</th><td>Yes: <a href="cad-papers-editing.html#pr-cad">PR-CAD</a>, <a href="cad-papers-editing.html#llm4cad-editor">LLM4CAD-Editor</a>, and <a href="cad-papers-editing.html#cad-refiner">CAD-Refiner</a>, all in Part 4.</td><td>Not by text. <a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a> gives a finished solid sliders, on simple parts. <a href="cad-papers-brep.html#b-repler">B-repLer</a>'s training data has only add and remove.</td></tr>
+      <tr><th>Edit a curved solid and get a clean recipe back</th><td>Does not apply.</td><td>Not found as one system. The two halves exist separately: <a href="cad-papers-brep.html#b-repler">B-repLer</a> edits the faces, and <a href="cad-papers-recipe.html#cadena">CADENA</a> writes a <a class="word-link" href="cad-definitions.html#recipe">recipe</a> for a shape. <a href="cad-papers-editing.html#brepcoder">BrepCoder</a> reads a <a class="word-link" href="cad-definitions.html#brep">B-rep</a> and writes its recipe, but only for <a class="word-link" href="cad-definitions.html#sketch-extrude-only">sketch-and-extrude</a> parts.</td></tr>
+      <tr><th>Edits with exact guarantees (stays symmetric, stays square)</th><td>Yes, once the recipe holds rules: a <a class="word-link" href="cad-definitions.html#word-solver">solver</a> keeps them true. <a href="cad-papers-editing.html#relicad">ReliCAD</a> and <a href="cad-papers-editing.html#dip-cad">DIP-CAD</a> write such rules while they build a part. <a href="cad-papers-editing.html#histcad">HistCAD</a> shows that writing the right rules is the hard part.</td><td>Not found for face editors, which have no solver.</td></tr>
+      <tr><th>Recover the links, not only the shape</th><td>Does not apply.</td><td>First steps only. <a href="cad-papers-editing.html#constraint-alignment">Aligning Constraint Generation</a> writes rules for flat sketches. <a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a> guesses links for a few simple solids.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="open-problems" data-title="Nine open problems, in four groups">
+  <h2>Nine open problems, in four groups</h2>
+  <p>Each row names the papers that come closest and says what is missing. The picture shows all nine at once.</p>
+  <figure class="equation-figure">
+    <a class="figure-zoom" href="assets/cad-papers/open-problems-map.svg" title="Open this figure by itself"><img src="assets/cad-papers/open-problems-map.svg" alt="The open problems of the CAD papers in their groups. Richer parts: 1. Recipes with rich moves; 2. More than one part. From a solid back to a recipe: 3. From a bare solid to a recipe worth editing; 4. Changing a size on a finished solid, by text. Links and rules: 5. Writing the rules; 6. Knowing what the designer meant; 7. Who decides a link. Judging and building: 8. How to score an edit; 9. Small trained model or big prompted model. Problems 3, 5, and 6 meet in one place: take a finished solid, recover a recipe with its rules, and prove it by changing a number." width="600" height="368"></a>
+    <figcaption>The nine problems of the tables below, in their four groups. A red dot marks the three that meet in one place.</figcaption>
+  </figure>
+  <h3 id="richer-parts">Richer parts</h3>
+  <p>Most models still build simple parts, and one part at a time.</p>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>Problem</th><th>Who comes closest</th><th>What is missing</th></tr></thead>
+    <tbody>
+      <tr><th>1. Recipes with rich moves</th><td><a href="cad-papers-recipe.html#futurecad">FutureCAD</a>, <a href="cad-papers-recipe.html#cadena">CADENA</a>, and <a href="cad-papers-editing.html#llm4cad-editor">LLM4CAD-Editor</a> go beyond <a class="word-link" href="cad-definitions.html#sketch-extrude-only">sketch and extrude</a>. <a href="cad-papers-editing.html#relicad">ReliCAD</a> and <a href="cad-papers-editing.html#dip-cad">DIP-CAD</a> do too, by prompting a big model.</td><td><a href="cad-papers-editing.html#pr-cad">PR-CAD</a>, <a href="cad-papers-editing.html#cad-refiner">CAD-Refiner</a>, <a href="cad-papers-editing.html#brepcoder">BrepCoder</a>, and <a href="cad-papers-recipe.html#cad-editor">CAD-Editor</a> still write sketch and extrude only. Training data with rich moves is small: <a href="cad-papers-editing.html#histcad">HistCAD</a> has 18,352 such recipes, <a href="https://arxiv.org/abs/2105.09492">DeepCAD</a><sup class="citation">[<a href="#ref-wu2021deepcaddeepgenerativenetwork">1</a>]</sup> has none.</td></tr>
+      <tr><th>2. More than one part</th><td><a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a> joins parts with pins and bolts.</td><td>Assemblies are future work in <a href="cad-papers-editing.html#relicad">ReliCAD</a> and are not in the other papers.</td></tr>
+    </tbody>
+  </table></div>
+  <h3 id="solid-to-recipe">From a finished solid back to something you can edit</h3>
+  <p>A finished solid has no steps. Getting steps back, or changing the solid without them, is still hard.</p>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>Problem</th><th>Who comes closest</th><th>What is missing</th></tr></thead>
+    <tbody>
+      <tr><th>3. From a bare solid to a recipe worth editing</th><td><a href="cad-papers-editing.html#brepcoder">BrepCoder</a> turns a B-rep into a recipe. <a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a> turns one into sliders.</td><td><a href="cad-papers-editing.html#brepcoder">BrepCoder</a> stops at sketch and extrude. The slider method was tried on five parts with flat and round faces. No paper grades a recovered recipe by editing it.</td></tr>
+      <tr><th>4. Changing a size on a finished solid, by text</th><td><a href="cad-papers-brep.html#b-repler">B-repLer</a> edits a solid by text, but only adds and removes.</td><td>"Make this hole 2 mm wider" on a solid with no recipe was not found.</td></tr>
+    </tbody>
+  </table></div>
+  <h3 id="links-and-rules">Links and rules</h3>
+  <p>A part only edits well when its recipe holds the right rules. Writing them, and knowing which ones the designer meant, is the least solved part.</p>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>Problem</th><th>Who comes closest</th><th>What is missing</th></tr></thead>
+    <tbody>
+      <tr><th>5. Writing the rules</th><td><a href="cad-papers-editing.html#constraint-alignment">Aligning Constraint Generation</a>, for one flat sketch. <a href="cad-papers-editing.html#histcad">HistCAD</a>'s rule-writing model. <a href="cad-papers-editing.html#relicad">ReliCAD</a> and <a href="cad-papers-editing.html#dip-cad">DIP-CAD</a>, while they build.</td><td><a href="cad-papers-editing.html#histcad">HistCAD</a>'s best model passes 52.4% of edits on simple parts and 29.0% on industrial ones. Rules between two features, not inside one sketch, are barely covered.</td></tr>
+      <tr><th>6. Knowing what the designer meant</th><td><a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a> lets a language model guess it.</td><td>Two holes that are equal today may be linked or equal by chance. The solid cannot say. Only data with the true rules can grade a guess.</td></tr>
+      <tr><th>7. Who decides a link</th><td>A model alone: <a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a>. A person alone: the designer, by hand, in any CAD program. Both together, for two parts: AutoMate.</td><td>Inside one part, a model that proposes links on a solid and a person who confirms them with a click were not found together. The papers that come close are in <a href="#gap-links">a closer look: who decides the links?</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3 id="judging">How the work is judged and built</h3>
+  <p>Even the way to measure progress is not settled yet.</p>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>Problem</th><th>Who comes closest</th><th>What is missing</th></tr></thead>
+    <tbody>
+      <tr><th>8. How to score an edit</th><td><a href="cad-papers-editing.html#histcad">HistCAD</a> changes one number and checks named relations. <a href="cad-papers-editing.html#dip-cad">DIP-CAD</a> makes all depths 10% deeper.</td><td>Most papers compare with one reference shape. There is no common test that any method's output can take, and no test of a chain of edits.</td></tr>
+      <tr><th>9. Small trained model or big prompted model</th><td>The newest systems train nothing: <a href="cad-papers-editing.html#relicad">ReliCAD</a>, <a href="cad-papers-editing.html#dip-cad">DIP-CAD</a>, <a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a>.</td><td>They need a closed model and often a commercial CAD program. Cost is not reported. Whether a small open model can do the same is open.</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Where three of them meet.</strong> Problems 3, 5, and 6 meet in one place: take a finished solid, recover a recipe with its rules, and prove it by changing a number. No paper in these notes does all three steps.</p>
+</section>
+
+<section id="gap-links" data-title="A closer look: who decides the links?">
+  <h2>A closer look: who decides the links?</h2>
+  <p>A link says that two things on a part belong together: two holes that must stay the same size, a hole that must stay in the middle, two parts that meet at one pin. A recipe with good rules holds its links. A finished solid holds none, so somebody has to put them back. A link can be decided in three ways: by a fixed rule, by a model, or by a person. The section on <a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a> shows <a href="cad-papers-editing.html#why-not-a-rule">why a fixed rule is not enough</a>. This section collects papers that try the other two ways, and says what is still missing.</p>
+  <p>The list comes from about ten searches in December 2026. It is a first map, not a full survey. None of these papers was run for these notes. Two of them, <a href="cad.html#concad">ConCAD</a> and AutoMate, are already explained in the CAD chapter. Of the eight new ones, four were read in the paper itself and four are known only from their abstract. The text says which.</p>
+
+  <h3>A model writes the rules</h3>
+  <p>The oldest form of this idea works on one flat sketch. The model gets the shapes and has to add the rules. <a href="cad-papers-editing.html#constraint-alignment">Aligning Constraint Generation</a>, in Part 4, trains a model for exactly this. <strong><a href="https://arxiv.org/abs/2409.17457">CadVLM</a></strong><sup class="citation">[<a href="#ref-wu2024cadvlmbridginglanguagevision">2</a>]</sup> (2024) uses a vision-language model that reads the sketch twice: once as a list of tokens, and once as a picture. It completes a half-drawn sketch and can add rules to it. This one is known from its abstract only.</p>
+  <p><strong><a href="https://arxiv.org/abs/2412.13810">CAD-Assistant</a></strong><sup class="citation">[<a href="#ref-mallis2025cadassistanttoolaugmentedvllmsgeneric">3</a>]</sup> (2025) trains nothing. A prompted GPT-4o gets the sketch as text and as a picture in which every shape carries a number. It adds one rule at a time through <a class="word-link" href="cad-definitions.html#freecad">FreeCAD</a>. A checking tool then tells it two things: is the rule valid, and did it move the drawing? On 700 sketches its rules match the designer's rules better than the trained model Vitruvion does: the score (F1) is 0.484 against 0.238. That is still far from 1. The request is text only, and nobody clicks.</p>
+  <p>Two systems in Part 4 write rules while they build a new part. In <a href="cad-papers-editing.html#relicad">ReliCAD</a> the language model writes the rules itself, as calls to the CAD program. In <a href="cad-papers-editing.html#dip-cad">DIP-CAD</a> it does not: the model only draws a rough shape, and <a href="cad-papers-editing.html#dip-who-decides">a fixed program proposes the rules</a> by testing what is almost true in that drawing. So DIP-CAD is the fixed rule again, "close, so tie it". Its ties reach from a new sketch to geometry that is already there, which makes them links between features.</p>
+  <p>Two papers come closer to a solid. <strong><a href="https://arxiv.org/abs/2510.23429">MiCADangelo</a></strong><sup class="citation">[<a href="#ref-karadeniz2025micadangelofinegrainedreconstructionconstrained">4</a>]</sup> (2025) starts from a scanned mesh. It cuts the mesh into slices, finds the slices that hold a sketch, and writes a <a class="word-link" href="cad-definitions.html#sketch-extrude-only">sketch-and-extrude</a> recipe whose sketches carry rules of 13 kinds. A trained network predicts the rules. No language model is used. The paper also tests the rules the right way: it moves one point of a sketch and checks whether the part still comes out like the true one. The method it compares with has no explicit rules, so this test shows that rules help. It does not show which rules are the right ones.</p>
+  <p><strong><a href="https://arxiv.org/abs/2405.20319">ParSEL</a></strong><sup class="citation">[<a href="#ref-ganeshan2024parselparameterizedshapeediting">5</a>]</sup> (2024) starts from a mesh that is already split into named pieces, and from a sentence such as "make the chair wider". A language model writes the first change. A second step, which uses exact algebra, then works out which other pieces must follow, until the change is complete. The user gets a slider for how much. The authors report that language models are good at the first change and often fail at the complete one. ParSEL works on meshes of everyday objects, not on CAD solids, and it is known from its abstract only.</p>
+  <p><a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a>, in Part 4, is the paper that starts from a real CAD solid: the kernel lists the candidates, and a language model picks which ones are links.</p>
+  <p>How can such links be graded? <strong><a href="cad.html#concad">ConCAD</a></strong><sup class="citation">[<a href="#ref-zhai2026concadconstraintawareimagetocadgeneration">6</a>]</sup> (2026), from the CAD chapter, offers a score called G-CSR. It reads relations such as "same axis", "tangent", "parallel", and "symmetric" off the finished solid, and counts how many relations of the reference part also hold in the result. The paper itself turns one picture into a <a class="word-link" href="cad-definitions.html#cadquery">CadQuery</a> script. It does not write explicit rules, so the score says which relations hold. It cannot say whether they were meant.</p>
+
+  <h3>A person points or clicks</h3>
+  <p><strong><a href="https://arxiv.org/abs/2504.13893">Semantic Direct Modeling</a></strong><sup class="citation">[<a href="#ref-zou2025semanticdirectmodeling">7</a>]</sup> (2025) works on a solid with no history, inside the CAD program Siemens NX. The designer says what to do and clicks one face to show which feature is meant. A prompted language model, Llama, takes the operation and its numbers out of the sentence. A separate trained network grows the one clicked face into the full list of faces of that feature. On the MFCAD dataset this list overlaps the true one by 99.54%. The whole chain is shown on three examples only. Here the click picks one feature. It does not link two features.</p>
+  <p><strong><a href="https://github.com/Hiram31/CADialogue">CADialogue</a></strong><sup class="citation">[<a href="#ref-zhou2026cadialogue">8</a>]</sup> (2026) is an assistant built on a general language model, with no extra training. It takes text, speech, pictures, and geometry that the user has selected, and writes code that makes or edits the part. Its code and data are public. It is known from its abstract only.</p>
+  <p><strong><a href="https://arxiv.org/abs/2604.16170">neuralCAD-Edit</a></strong><sup class="citation">[<a href="#ref-perrett2026neuralcadeditexpertbenchmarkmultimodalinstructed">9</a>]</sup> (2026) is a test set, not a method. Ten expert designers asked for 192 edits in the way they would ask a colleague: they talked, pointed at faces and edges, and drew on the model, inside Autodesk Fusion. Experts then carried out 384 edits. The best model in the test, GPT 5.2, is accepted by people far less often than the experts are: the gap is 53 points. This is the natural test set for "words plus a click".</p>
+
+  <h3>Links between parts</h3>
+  <p>The same question exists one level up, between two parts of an assembly. Here the loop "a model proposes, a person confirms" already exists. <strong><a href="cad.html#automate">AutoMate</a></strong><sup class="citation">[<a href="#ref-jones2021automatedatasetlearningapproach">10</a>]</sup> (2021), from the CAD chapter, works inside a CAD tool. The user picks two parts and points near the faces where they should meet. The model ranks the possible connections, and the user accepts one.</p>
+  <p>The newest work goes the other way and takes the person out. <strong><a href="https://arxiv.org/abs/2612.16240">BRepAssemblyLLM</a></strong><sup class="citation">[<a href="#ref-sun2026brepassemblyllmreasoningbrepsexecutable">11</a>]</sup> (2026) gets two B-reps. It names the face or edge on each part where the two meet, and then the pose. It is a trained model: Qwen2.5-VL-3B with small added weights and its own B-rep reader, trained on 32,148 joints from the <a class="word-link" href="cad-definitions.html#fusion-360">Fusion 360</a> Gallery. It finds the right pair in 89.61% of the cases. JoinABLe, an earlier method, finds 79.53%, and a human expert found 80% on 100 examples. Everything is automatic. Nobody clicks.</p>
+  <p>Close to it, and not read yet: <a href="https://aclanthology.org/2026.acl-long.834/">CADMate</a><sup class="citation">[<a href="#ref-chen-etal-2026-cadmate">12</a>]</sup>, <a href="https://arxiv.org/abs/2606.05058">UniCAD</a><sup class="citation">[<a href="#ref-sun2026unicadunifiedbenchmarkuniversal">13</a>]</sup>, <a href="https://arxiv.org/abs/2607.05123">AssemCAD</a><sup class="citation">[<a href="#ref-dong2026assemcadproductionreadycadassembly">14</a>]</sup>, and the test set <a href="https://arxiv.org/abs/2612.24648">MATE-CAD</a><sup class="citation">[<a href="#ref-fan2026matecadmechanicalassemblytesting">15</a>]</sup>.</p>
+
+  <h3>What is still missing</h3>
+  <p>Between two parts, "a model proposes, a person confirms" exists since AutoMate. Inside one part it was not found. No paper found here does these three things together: start from a finished CAD solid, let a model propose the links between its features, and let a person confirm or correct each link with a click. The pieces exist, but apart.</p>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>The piece</th><th>Who has it</th><th>What is missing there</th></tr></thead>
+    <tbody>
+      <tr><th>A model proposes links on a solid</th><td><a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a></td><td>No click. A person can only add a request in words.</td></tr>
+      <tr><th>A model proposes, a person accepts with a click</th><td>AutoMate</td><td>Only for the connection between two parts. Not for links between the features of one part.</td></tr>
+      <tr><th>A click on a solid</th><td>Semantic Direct Modeling</td><td>The click selects one feature. It does not link two.</td></tr>
+      <tr><th>Rules from a prompted model, with a checker</th><td>CAD-Assistant</td><td>Flat sketches only.</td></tr>
+      <tr><th>Ties between features, made while building</th><td><a href="cad-papers-editing.html#dip-cad">DIP-CAD</a>, by a fixed tolerance test. <a href="cad-papers-editing.html#relicad">ReliCAD</a>, by the language model.</td><td>Both build a new part from a picture or a sentence. Neither starts from a finished solid, and no person confirms a tie.</td></tr>
+      <tr><th>Rules recovered from a scan, tested by an edit</th><td>MiCADangelo</td><td>A trained network, no person, sketch and extrude only.</td></tr>
+      <tr><th>A test set with pointing</th><td>neuralCAD-Edit</td><td>The requests ask for edits, not for links.</td></tr>
+      <tr><th>A score for relations on a solid</th><td><a href="cad.html#concad">ConCAD</a>, with G-CSR</td><td>It counts relations that hold. It cannot tell "meant" from "chance".</td></tr>
+    </tbody>
+  </table></div>
+  <p>Four questions follow from this, and none is answered yet.</p>
+  <ol>
+    <li><strong>How far does the model get alone?</strong> Of all true links on a part, how many does a model propose correctly, and how many clicks does it take to fix the rest?</li>
+    <li><strong>What does one click mean?</strong> "These two are equal", "these belong to one pattern", and "this one is free" are three different answers. A tool has to offer them without asking for more than a click or two.</li>
+    <li><strong>How is a link graded?</strong> There are two candidates. An edit test changes one number and looks at what happens: <a href="cad-papers-editing.html#histcad">HistCAD</a> does this, and MiCADangelo moves one point. A relation score such as G-CSR counts what holds. The first one grades behavior, which is what a link is for.</li>
+    <li><strong>Where does the truth come from?</strong> Grading needs parts whose real links are known. <a href="cad-papers-editing.html#histcad">HistCAD</a>'s industrial set has them.</li>
+  </ol>
+</section>
+
+<section id="kernel-enough" data-title="Still to check: is a CAD kernel enough?">
+  <h2>Still to check: is a CAD kernel enough?</h2>
+  <p>This question is open in these notes. It came up in <a href="cad-papers-editing.html#static-to-editable">From Static Models to Editable CAD</a>, where a kernel does the measuring and a language model does the judging. Nothing below is settled. It is a list of what is known and what could be tested.</p>
+  <h3>What a kernel can tell you, exactly</h3>
+  <ul>
+    <li>Every face: its kind (flat, cylinder, cone, free-form), its size, and where it sits.</li>
+    <li>Which faces touch, and whether they meet as a hill or as a valley.</li>
+    <li>Distances: wall thicknesses, gaps, the distance between two axes.</li>
+    <li>What is equal today: two radii, two depths. What shares an axis. What is parallel.</li>
+    <li>Patterns that follow a rule, such as six equal holes on one circle.</li>
+    <li>Volume, and whether the solid is valid.</li>
+  </ul>
+  <h3>What a kernel cannot tell you</h3>
+  <ul>
+    <li><strong>Which numbers matter.</strong> A solid has hundreds of measurable numbers. A designer would change five of them. The paper says plainly that the kernel cannot judge which.</li>
+    <li><strong>Whether "equal" is meant.</strong> Two holes of radius 5 may be one bolt pattern, or two unrelated holes.</li>
+    <li><strong>What a feature is for.</strong> The paper's own examples: the gap of a fork is where another part plugs in, a stack of round features on one axis is a pivot, a certain diameter is a standard bolt. This is knowledge about machines, not geometry.</li>
+    <li><strong>The order of the steps.</strong> Many recipes end in the same solid.</li>
+  </ul>
+  <h3>Where even the measuring gets hard</h3>
+  <ul>
+    <li>A free-form face has no radius and no axis to report.</li>
+    <li>A <a class="word-link" href="cad-definitions.html#moves-words">fillet</a> melts two features into each other. The kernel sees one more curved face, not "a block and a post".</li>
+    <li>One feature is many faces. Deciding which faces form "a pocket" or "a rib" needs rules, and different rules give different answers.</li>
+  </ul>
+  <h3>Things one could test</h3>
+  <ol>
+    <li><strong>Kernel only.</strong> Take parts whose true rules are known, such as <a href="cad-papers-editing.html#histcad">HistCAD</a>'s industrial set. Let a kernel alone propose rules from its measurements: equal, same axis, parallel, symmetric. Run HistCAD's edit test. On that set the true rules pass 79.2% of the edits and "ends are joined" passes 36.6%. Where does "kernel only" land?</li>
+    <li><strong>Kernel plus language model.</strong> Add the judging step. Does the score go up, and for which kind of rule?</li>
+    <li><strong>Equal by chance.</strong> Among all pairs of numbers that are equal in the solid, how many are linked in the true recipe?</li>
+    <li><strong>Harder faces.</strong> Repeat on parts with fillets and free-form faces. Where does the kernel's table start to miss things?</li>
+    <li><strong>A click instead of a guess.</strong> Let the model propose the links, and let a person confirm or correct each one with a click. How many clicks does a part need, and how far does the edit score go up?</li>
+  </ol>
+  <p>Why it matters: if a kernel alone recovers most of the links, a converter from solid to recipe needs no learned model for that part of the job. If it does not, that gap is exactly what a model has to learn.</p>
+</section>
+
+
+<section id="references" data-title="References">
+<h2>References</h2>
+<ol class="reference-list">
+  <li id="ref-wu2021deepcaddeepgenerativenetwork">Rundi Wu, Chang Xiao, Changxi Zheng. <em>DeepCAD: A Deep Generative Network for Computer-Aided Design Models</em>. arXiv preprint arXiv:2105.09492, 2021. <a href="https://arxiv.org/abs/2105.09492">arXiv</a></li>
+  <li id="ref-wu2024cadvlmbridginglanguagevision">Sifan Wu, Amir Khasahmadi, Mor Katz et al. <em>CadVLM: Bridging Language and Vision in the Generation of Parametric CAD Sketches</em>. arXiv preprint arXiv:2409.17457, 2024. <a href="https://arxiv.org/abs/2409.17457">arXiv</a></li>
+  <li id="ref-mallis2025cadassistanttoolaugmentedvllmsgeneric">Dimitrios Mallis, Ahmet Serdar Karadeniz, Sebastian Cavada et al. <em>CAD-Assistant: Tool-Augmented VLLMs as Generic CAD Task Solvers</em>. arXiv preprint arXiv:2412.13810, 2025. <a href="https://arxiv.org/abs/2412.13810">arXiv</a></li>
+  <li id="ref-karadeniz2025micadangelofinegrainedreconstructionconstrained">Ahmet Serdar Karadeniz, Dimitrios Mallis, Danila Rukhovich et al. <em>MiCADangelo: Fine-Grained Reconstruction of Constrained CAD Models from 3D Scans</em>. arXiv preprint arXiv:2510.23429, 2025. <a href="https://arxiv.org/abs/2510.23429">arXiv</a></li>
+  <li id="ref-ganeshan2024parselparameterizedshapeediting">Aditya Ganeshan, Ryan Y. Huang, Xianghao Xu et al. <em>ParSEL: Parameterized Shape Editing with Language</em>. arXiv preprint arXiv:2405.20319, 2024. <a href="https://arxiv.org/abs/2405.20319">arXiv</a></li>
+  <li id="ref-zhai2026concadconstraintawareimagetocadgeneration">Chenxi Zhai, Xi Cheng, Hang Cheng et al. <em>ConCAD: Constraint-Aware Image-to-CAD Generation with Dual-Granularity Rewards</em>. arXiv preprint arXiv:2609.34494, 2026. <a href="https://arxiv.org/abs/2609.34494">arXiv</a></li>
+  <li id="ref-zou2025semanticdirectmodeling">Qiang Zou, Shuo Liu. <em>Semantic Direct Modeling</em>. arXiv preprint arXiv:2504.13893, 2025. <a href="https://arxiv.org/abs/2504.13893">arXiv</a></li>
+  <li id="ref-zhou2026cadialogue">Jiwei Zhou, Jorge D. Camba, Pedro Company. <em>CADialogue: A Multimodal LLM-Powered Conversational Assistant for Intuitive Parametric CAD Modeling</em>. Computer-Aided Design 191:104006, 2026. <a href="https://doi.org/10.1016/j.cad.2025.104006">DOI</a></li>
+  <li id="ref-perrett2026neuralcadeditexpertbenchmarkmultimodalinstructed">Toby Perrett, Matthew Bouchard, William McCarthy. <em>neuralCAD-Edit: An Expert Benchmark for Multimodal-Instructed 3D CAD Model Editing</em>. arXiv preprint arXiv:2604.16170, 2026. <a href="https://arxiv.org/abs/2604.16170">arXiv</a></li>
+  <li id="ref-jones2021automatedatasetlearningapproach">Benjamin Jones, Dalton Hildreth, Duowen Chen et al. <em>AutoMate: A Dataset and Learning Approach for Automatic Mating of CAD Assemblies</em>. arXiv preprint arXiv:2105.12238, 2021. <a href="https://arxiv.org/abs/2105.12238">arXiv</a></li>
+  <li id="ref-sun2026brepassemblyllmreasoningbrepsexecutable">Haopeng Sun, Sheng Jin, Wentao Liu, Chen Qian. <em>BRepAssemblyLLM: Reasoning over BReps for Executable CAD Assembly</em>. arXiv preprint arXiv:2612.16240, 2026. <a href="https://arxiv.org/abs/2612.16240">arXiv</a></li>
+  <li id="ref-chen-etal-2026-cadmate">Jiali Chen, DingBa Fu, Xusen Hei et al. <em>CADMate: Generating CAD Assembly Plan with Geometric Chain-of-Thought and Spatial Physical Rewards</em>. Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), 2026. <a href="https://aclanthology.org/2026.acl-long.834/">link</a> <a href="https://doi.org/10.18653/v1/2026.acl-long.834">DOI</a></li>
+  <li id="ref-sun2026unicadunifiedbenchmarkuniversal">Haopeng Sun, Sheng Jin, Wentao Liu, Chen Qian. <em>UniCAD: A Unified Benchmark and Universal Model for Multi-Modal Multi-Task CAD</em>. arXiv preprint arXiv:2606.05058, 2026. <a href="https://arxiv.org/abs/2606.05058">arXiv</a></li>
+  <li id="ref-dong2026assemcadproductionreadycadassembly">Yurui Dong, Shu Zou, Siqi Li et al. <em>ASSEMCAD: Production-Ready CAD Assembly Generation from Natural Language</em>. arXiv preprint arXiv:2607.05123, 2026. <a href="https://arxiv.org/abs/2607.05123">arXiv</a></li>
+  <li id="ref-fan2026matecadmechanicalassemblytesting">Fengxiao Fan, Fan Sang, Xiaolong Yin et al. <em>MATE-CAD: Mechanical Assembly Testing and Evaluation for CAD Generation</em>. arXiv preprint arXiv:2612.24648, 2026. <a href="https://arxiv.org/abs/2612.24648">arXiv</a></li>
+</ol>
+</section>
+</article>
+      <nav class="chapter-pagination" aria-label="Chapter navigation"><a class="page-previous" rel="prev" href="cad-task-results-brep.html">← B-rep papers: results</a><a class="page-next" rel="next" href="nerf.html">NeRF and radiance fields →</a></nav>
+      <footer class="page-footer"><a href="#chapter-start">Back to top ↑</a></footer>
+    </main>
+  </div>
+  <button class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Close contents" type="button" hidden></button>
+</body>
+</html>

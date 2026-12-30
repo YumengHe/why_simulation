@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that the CAD papers pages (2.4.B, its four parts, and its reference page) agree with their generated data.
+"""Check that the CAD papers pages (2.4.B definitions, 2.4.C papers with its four parts, and 2.4.E unsolved problems) agree with their generated data.
 
 Run after export_cad_papers_examples.py and draw_cad_papers.py. It compares the
 page with cad_papers.json (dates, grouping), with the figure manifest (every
@@ -13,7 +13,7 @@ import json, re, sys
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'book/assets/cad-papers'
-PAGES = ['cad-papers.html', 'cad-papers-recipe.html', 'cad-papers-brep.html', 'cad-papers-moving.html', 'cad-papers-editing.html', 'cad-papers-words.html']
+PAGES = ['cad-definitions.html', 'cad-papers.html', 'cad-papers-recipe.html', 'cad-papers-brep.html', 'cad-papers-moving.html', 'cad-papers-editing.html', 'cad-open-problems.html']
 sources = {name: (ROOT / 'book/chapters' / name).read_text() for name in PAGES}
 raw = '\n'.join(sources.values())
 page = unescape(raw)
@@ -231,9 +231,13 @@ if 'The assembling step is not spelled out' in page:
     problems.append('the assembling bullet is back')
 recipe_page = unescape(sources['cad-papers-recipe.html'])
 table_at = recipe_page.index('id="recipe-table"')
+definitions = unescape(sources['cad-definitions.html'])
+four_ways = definitions[definitions.index('id="recipe-formats"'):definitions.index('</section>', definitions.index('id="recipe-formats"'))]
+if 'href="cad-definitions.html#recipe-formats"' not in recipe_page[:table_at]:
+    problems.append('Part 1 does not point to the four ways to write a recipe before its table')
 for entry, explained_as in (('Dense text of numbers and end markers', 'The first way is dense text.'), ('Plain CadQuery code', '<strong>Plain CadQuery code</strong>'),
                             ('CadQuery code with word-pointers', '<strong>CadQuery code with word-pointers</strong>'), ('CadQuery code, one move per round', '<strong>CadQuery code, one move per round</strong>')):
-    if f'<td>{entry}</td>' not in recipe_page[table_at:] or explained_as not in recipe_page[:table_at]:
+    if f'<td>{entry}</td>' not in recipe_page[table_at:] or explained_as not in four_ways:
         problems.append(f'the table entry {entry!r} is not explained before the table')
 clumsy = examples['clumsy_recipe']
 need(f"stacks {clumsy['slices']} thin slices", 'slice count')
@@ -259,11 +263,23 @@ if manifest['parameters']['caddreamer-snap.svg']['after_deg'] != [90.0, 90.0, 60
     problems.append('tidy-up example changed')
 
 # ---------------- Part 4: the papers about editing
+waiting_for_bibtex = []
 EDITING_PAGE = sources['cad-papers-editing.html']
 editing, groups = data['editing_papers'], data['editing_groups']
-bib_text = (ROOT / 'book/references.bib').read_text()
-bib_by_arxiv = {eprint: key for key, eprint in re.findall(r'@\w+\{([^,\s]+),(?:(?!\n@).)*?eprint\s*=\s*\{([^}]+)\}', bib_text, re.S)}
-bib_by_url = {url: key for key, url in re.findall(r'@\w+\{([^,\s]+),(?:(?!\n@).)*?url\s*=\s*\{([^}]+)\}', bib_text, re.S)}
+sys.path.insert(0, str(ROOT / 'scripts'))
+from book_references import load_bib, latex_to_text
+BIB_ENTRIES = load_bib(ROOT / 'book/references.bib')        # the book's own reader, so braces and quotes in a title do not matter
+def bib_key(arxiv_id=None, name=None):
+    """The key of a paper in book/references.bib: by its arXiv number anywhere in the entry, or else by its name in the title. None when there is no entry yet."""
+    if arxiv_id:
+        found = [key for key, fields in BIB_ENTRIES.items() if any(re.search(r'(?<![\d.])' + re.escape(arxiv_id) + r'(?![\d])', str(value)) for value in fields.values())]
+        if len(found) == 1:
+            return found[0]
+    if name:
+        found = [key for key, fields in BIB_ENTRIES.items() if name.lower() in latex_to_text(fields.get('title', '')).lower()]
+        if len(found) == 1:
+            return found[0]
+    return None
 spots = []
 for paper in editing:
     match = re.search(rf'<section id="{re.escape(paper["id"])}" data-title="[^"]*">(.*?)</section>', EDITING_PAGE, re.S)
@@ -285,12 +301,15 @@ for paper in editing:
         need(f'<a href="https://arxiv.org/abs/{paper["arxiv_id"]}">arXiv:{paper["arxiv_id"]}</a>', f'{name} arXiv link', section)
         if paper['arxiv_id'][:4] != paper['arxiv'][2:4] + paper['arxiv'][5:]:
             problems.append(f'{name}: the arXiv number does not belong to the month it was first posted')
-        key = bib_by_arxiv.get(paper['arxiv_id'])
+        source_link = f'arXiv:{paper["arxiv_id"]}</a>'
     else:
         need(f'<a href="{paper["url"]}">', f'{name} link', section)
-        key = bib_by_url.get(paper['url'])
+        source_link = 'conference page</a>'
+    key = bib_key(paper['arxiv_id'], name)
     if not key:
-        problems.append(f'{name} has no entry in references.bib')
+        waiting_for_bibtex.append(name)                 # the entry comes from the author of the book; until then the section carries no citation mark
+        if source_link + '{{cite:' in section:
+            problems.append(f'{name} has a citation mark but no entry in references.bib')
     elif '{{cite:' + key + '}}' not in section:
         problems.append(f'{name}: its section does not cite it')
     if section.count('<h3>The equations</h3>') != 1 or section.count('<h3>How it works</h3>') != 1 or section.count('<h3>Details that are easy to miss</h3>') != 1:
@@ -324,7 +343,8 @@ need(f'{count_word} papers about changing a part that already exists', 'Part 4 l
 
 manifest_titles = {f['file']: f['title'] for f in manifest['figures']}
 # ---------------- worked pictures of Part 4 and the reference page: numbers in the text are the numbers in the generated data
-WORDS_PAGE = sources['cad-papers-words.html']
+WORDS_PAGE = sources['cad-definitions.html']
+OPEN_PAGE = sources['cad-open-problems.html']
 drawn = manifest['parameters']
 slide = drawn['sliders.svg']
 touch = f"{slide['limits']['touch']:.2f}"
@@ -393,10 +413,23 @@ if drawn['named-faces.svg'] != {k: steps[k] for k in ('radius', 'height', 'fille
 for wanted, what in ((f"a valid solid with {steps['faces_after_fillet']} faces", 'the face count of the finished example part'), (f"with radius {steps['fillet']:g}", 'the fillet radius of the example script'),
                      (f'"The edge at height {steps["height"]:g}."', 'the height of the example part in the table of ways to point'), ('"Script" means recipe.', 'the sentence that says a script is a recipe')):
     need(wanted, what, EDITING_PAGE)
-for section_id in ('general-shapes', 'recipe-general', 'recipe-layers', 'brep-general', 'valid-two-ways', 'forms-in-detail', 'cad-kernel', 'recipe-shape', 'brep-shape', 'step-file', 'input-forms',
-                   'picture-dictionary', 'rules-words', 'moves-words', 'words', 'word-slider', 'word-script', 'gap-links', 'which-is-the-kernel', 'fusion-360', 'open-problems', 'kernel-enough'):
+for section_id in ('general-shapes', 'cad-kernel', 'recipe', 'recipe-general', 'recipe-shape', 'recipe-program', 'recipe-layers', 'sketch-extrude-only', 'recipe-formats', 'brep', 'brep-general', 'brep-shape', 'step-file',
+                   'two-forms-compared', 'valid-two-ways', 'no-recipe-editable', 'input-forms', 'picture-dictionary', 'rules-words', 'moves-words', 'words', 'word-slider', 'word-script', 'which-is-the-kernel', 'fusion-360'):
     if f'id="{section_id}"' not in WORDS_PAGE:
-        problems.append(f'the reference page has no anchor "{section_id}"')
+        problems.append(f'the definitions page has no anchor "{section_id}"')
+for section_id in ['works-today', 'open-problems', 'gap-links', 'kernel-enough'] + [g['id'] for g in data['open_problems']['groups']]:
+    if f'id="{section_id}"' not in OPEN_PAGE:
+        problems.append(f'the page on unsolved problems has no anchor "{section_id}"')
+# the open problems: the tables and the map are filled from one list, and the page says how up to date it is
+open_list = [r for g in data['open_problems']['groups'] for r in g['rows']]
+if [r['number'] for r in open_list] != list(range(1, len(open_list) + 1)) or drawn['open-problems-map.svg']['names'] != [r['name'] for r in open_list] or drawn['open-problems-map.svg']['meet'] != data['open_problems']['meet']:
+    problems.append('open problems: the numbers, the names in the map, or the three that meet do not match scripts/cad_papers.json; run draw_cad_papers.py again')
+for r in open_list:
+    need(f'<th>{r["number"]}. {r["name"]}</th>', f'open problem {r["number"]} in its table', OPEN_PAGE)
+need(f"Up to date: {data['open_problems']['as_of']}.", 'the line that says how up to date the open problems are', OPEN_PAGE)
+for old_line in ('This is a reading of the papers', 'This table is a reading of the papers'):
+    if old_line in raw:
+        problems.append(f'the line "{old_line} ..." was to be removed')
 for word in [name for group in drawn['rules-dictionary.svg']['words'].values() for name in group] + drawn['more-moves.svg']['words']:
     if word not in manifest_titles.get('rules-dictionary.svg', '') + manifest_titles.get('more-moves.svg', ''):
         problems.append(f'picture dictionary: "{word}" is not described in the picture text')
@@ -428,3 +461,5 @@ for name, html in sources.items():
 if problems:
     sys.exit('cad-papers page check failed:\n- ' + '\n- '.join(problems))
 print(f'cad-papers page: {len(data["papers"])} papers and {len(data["editing_papers"])} editing papers, {len(manifest["figures"])} figures, and all quoted values match the generated data')
+if waiting_for_bibtex:
+    print(f'  {len(waiting_for_bibtex)} editing papers have no entry in book/references.bib yet, so their sections carry no citation mark: ' + ', '.join(waiting_for_bibtex))

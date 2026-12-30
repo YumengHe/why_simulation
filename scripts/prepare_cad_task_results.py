@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pictures for the Task results pages (2.4.C and its two parts).
+"""Pictures for the Task results pages (2.4.D and its two parts).
 
 Two kinds of picture, both made by scripts:
 

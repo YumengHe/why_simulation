@@ -7,6 +7,7 @@ drawn from distance functions or from plain geometry, and every number in a labe
 """
 import json
 import math
+from pathlib import Path
 import numpy as np
 from draw_cad_papers import (save, rect, arrow, wrap, text, poly, seg, dot, mono, halo, view, W, OUT, INK, MUTED, GOLD, BLUE, TEAL, LINE, PAPER, ROLE,
                              SOLIDS, solid_tile, fit_scale, sd_box, sd_post, draw_chain, pipeline, FACE_COLOURS, paint_plate)
@@ -1165,6 +1166,44 @@ def kernel_layers():
     return save('kernel-layers.svg', title, b, 356), {'kernel': 'OpenCASCADE', 'not_kernels': ['CadQuery', 'FreeCAD']}
 
 
+# ---------------------------------------------------------------- the page on unsolved problems: nine problems in four groups
+def open_problems_map():
+    """All open problems at once, in their four groups. The names come from scripts/cad_papers.json, the same list that fills the tables."""
+    problems = json.loads((Path(__file__).resolve().parent / 'cad_papers.json').read_text())['open_problems']
+    first_upper = lambda words: words[0].upper() + words[1:]
+    tints = [('#eef3f7', BLUE), ('#e6f0ee', TEAL), ('#fbf3dc', GOLD), ('#f1f0ec', MUTED)]
+    plain = lambda html: html.replace('&amp;', '&')
+    word = lambda n: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n]
+    b = head(16, 28, f'{first_upper(word(sum(len(g["rows"]) for g in problems["groups"])))} open problems in {word(len(problems["groups"]))} groups')
+    y, names = 42, []
+    for pair in (problems['groups'][:2], problems['groups'][2:]):
+        tall = 0
+        cells = []
+        for g in pair:
+            rows = [(r['number'], wrap(f'{r["number"]}. {plain(r["name"])}', 36)) for r in g['rows']]
+            cells.append((g, rows))
+            tall = max(tall, 34 + 18 * sum(len(lines_) for _, lines_ in rows) + 6 * len(rows) + 4)
+        for k, (g, rows) in enumerate(cells):
+            x = 16 + 290 * k
+            fill, colour = tints[problems['groups'].index(g)]
+            b += rect(x, y, 278, tall, fill, colour, 1.4, 6) + text(x + 12, y + 22, plain(g['short']), 14, colour if colour != MUTED else INK, bold=True)
+            yy = y + 44
+            for number, lines_ in rows:
+                if number in problems['meet']:
+                    b += circ((x + 14, yy - 4.5), 3.6, RED, 'none', 0)
+                b += lines(x + 24, yy, lines_, 13, INK, 18)
+                yy += 18 * len(lines_) + 6
+                names.append(' '.join(lines_))
+        y += tall + 12
+    meet = problems['meet']
+    b += rect(16, y, 568, 58, PAPER, RED, 1.6, 6) + circ((30, y + 19.5), 3.6, RED, 'none', 0)
+    b += text(42, y + 24, f'Where problems {meet[0]}, {meet[1]}, and {meet[2]} meet:', 13.5, RED, bold=True)
+    b += text(42, y + 44, first_upper(problems['meet_text']) + '.', 13, INK)
+    title = ('The open problems of the CAD papers in their groups. ' + ' '.join(f'{plain(g["short"])}: ' + '; '.join(f'{r["number"]}. {plain(r["name"])}' for r in g['rows']) + '.' for g in problems['groups'])
+             + f' Problems {meet[0]}, {meet[1]}, and {meet[2]} meet in one place: {problems["meet_text"]}.')
+    return save('open-problems-map.svg', title, b, y + 70), {'names': [r['name'] for g in problems['groups'] for r in g['rows']], 'groups': [g['id'] for g in problems['groups']], 'meet': meet}
+
+
 # ---------------------------------------------------------------- ReliCAD: move the pivot pin, with and without rules
 def lever(cx, cy, s, pin=(0.0, 0.0), boss=(0.0, 0.0), colour=BLUE):
     """Outline of a lever: a big round end (boss) and a small round end, joined by two straight sides that touch both."""
@@ -1435,4 +1474,4 @@ def slider_demo():
 
 
 FIGURES = [sliders, static_in_out, rocker_example, equal_rule, three_pictures, static_walkthrough, pr_cad_turns, script_steps, named_faces, name_vs_coordinate, llm4cad_experiments, cad_refiner_tree, cad_refiner_inside, recipe_table, cad_refiner_fails,
-           brep_tokens, writing_task, brepcoder_phase2, sketch_layers, histcad_edit, rules_dictionary, more_moves, move_names, kernel_layers, relicad_pin, dip_rib, dip_rule_order, dip_walkthrough, dip_edit_test, general_recipe, general_brep]
+           brep_tokens, writing_task, brepcoder_phase2, sketch_layers, histcad_edit, rules_dictionary, more_moves, move_names, kernel_layers, open_problems_map, relicad_pin, dip_rib, dip_rule_order, dip_walkthrough, dip_edit_test, general_recipe, general_brep]
