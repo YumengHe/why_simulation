@@ -1,0 +1,86 @@
+{
+ "autobrep": [
+  "results/autobrep/samples/fiAmEAk8NIzpGYvd8L4J_005.stl",
+  "results/autobrep/samples/qhglZFv0Fd8B7k0kC6mD_005.stl",
+  "results/autobrep/samples/qGKq8xr1MuZetmexUeWl_000.stl",
+  "results/autobrep/samples/JfbC169As4WkgvalVX84_005.stl",
+  "results/autobrep/samples/ESqevzw9NNtlBoeIvt1U_004.stl"
+ ],
+ "brepgen": [
+  "results/brepgen/samples_deepcad/Mn8iTWcgUkY8miB_2.stl",
+  "results/brepgen/samples_deepcad/2G7kSebb0lb6e2l_5.stl",
+  "results/brepgen/samples_deepcad/5xFniJCSQ94vDkr_2.stl",
+  "results/brepgen/samples_deepcad/OQDp7dY2hc0EXe5_5.stl",
+  "results/brepgen/samples_deepcad/LhWzt6l2nGBqnJe_3.stl"
+ ],
+ "brepler": [
+  "results/brepler/gif_src/08.stl",
+  "results/brepler/gif_src/26.stl",
+  "results/brepler/gif_src/17.stl",
+  "results/brepler/gif_src/22.stl",
+  "results/brepler/gif_src/11.stl"
+ ],
+ "caddreamer": [
+  "results/caddreamer/cases/real2/result.stl",
+  "results/caddreamer/cases/box0009/result.stl",
+  "results/caddreamer/cases/box0002/result.stl",
+  "results/caddreamer/cases/box0008/result.stl",
+  "results/caddreamer/cases/box0010/result.stl"
+ ],
+ "cadeditor": [
+  "results/cadeditor/vis/00029_00226006_origInput_00226006_postAC4/00029_00226006_origInput_00226006_postAC4_002_final.stl",
+  "results/cadeditor/vis/00012_00017462_origInput_00017462_postAC17/00012_00017462_origInput_00017462_postAC17_002_final.stl",
+  "results/cadeditor/vis/00046_00490032_origInput_00490032_postAC4/00046_00490032_origInput_00490032_postAC4_002_final.stl",
+  "results/cadeditor/vis/00027_00198299_origInput_00198299_postAC5/00027_00198299_origInput_00198299_postAC5_002_final.stl",
+  "results/cadeditor/vis/00021_00139823_origInput_00139823_postAC0/00021_00139823_origInput_00139823_postAC0_002_final.stl"
+ ],
+ "cadena": [
+  "results/cadena/rl/work/inference/bench_sub200/greedy/cadena_data_bench_sub200_CADNET_3317_Thick_Plates_FUSION[_Size 40_, _1_, _4_, _6_, _3.5_]x/greedy_0.stl",
+  "results/cadena/rl/work/inference/bench_sub200/greedy/cadena_data_bench_sub200_TMCAD_pulley_274/greedy_4.stl",
+  "results/cadena/rl/work/inference/bench_sub200/greedy/cadena_data_bench_sub200_datasets_MCB_A_00015214/greedy_6.stl",
+  "results/cadena/rl/work/inference/bench_sub200/greedy/cadena_data_bench_sub200_CADNET_3317_Non-90_degree_elbows_FUSION[_Size 41_, _9_, _11_, _2_, _15_, _1_, _8_, _9.933_]x/greedy_0.stl",
+  "results/cadena/rl/work/inference/bench_sub200/greedy/cadena_data_bench_sub200_TMCAD_nut_804/greedy_9.stl"
+ ],
+ "cadfusion": [
+  "results/cadfusion/v1_1/vis/000059/000059_001_final.stl",
+  "results/cadfusion/v1_1/vis/000033/000033_001_final.stl",
+  "results/cadfusion/v1_1/vis/000023/000023_001_final.stl",
+  "results/cadfusion/v1_1/vis/000177/000177_001_final.stl",
+  "results/cadfusion/v1_1/vis/000091/000091_001_final.stl"
+ ],
+ "cadialogue": [
+  "results/cadialogue/runs/gpt-4.1/C68/result.stl",
+  "results/cadialogue/runs/gpt-4.1/C20/result.stl",
+  "results/cadialogue/runs/gpt-4.1/C09/result.stl",
+  "results/cadialogue/runs/gpt-4.1/C63/result.stl",
+  "results/cadialogue/runs/gpt-4.1/C55/result.stl"
+ ],
+ "cadrille": [
+  "results/cadrille/cadrille_pc/tmp_mesh/00008597+0.stl",
+  "results/cadrille/cadrille_pc/tmp_mesh/00035541+0.stl",
+  "results/cadrille/cadrille_pc/tmp_mesh/00019677+0.stl",
+  "results/cadrille/cadrille_pc/tmp_mesh/00010111+0.stl",
+  "results/cadrille/cadrille_pc/tmp_mesh/00000093+0.stl"
+ ],
+ "flexcad": [
+  "results/flexcad/vis_sketch/00021/00021_001_final.stl",
+  "results/flexcad/vis_sketch/00005/00005_001_final.stl",
+  "results/flexcad/vis_sketch/00023/00023_001_final.stl",
+  "results/flexcad/vis_sketch/00022/00022_001_final.stl",
+  "results/flexcad/vis_sketch/00025/00025_001_final.stl"
+ ],
+ "futurecad": [
+  "results/futurecad/work/pred/00041501/sample0/model.stl",
+  "results/futurecad/work/pred/00004440/sample0/model.stl",
+  "results/futurecad/work/pred/00092867/sample0/model.stl",
+  "results/futurecad/work/pred/00163716/sample0/model.stl",
+  "results/futurecad/work/pred/00180999/sample0/model.stl"
+ ],
+ "nurbgen": [
+  "results/nurbgen/work/step/0000_00002558_Part17.stl",
+  "results/nurbgen/work/step/0006_00064304_Part36.stl",
+  "results/nurbgen/work/step/0000_00008117_Part1.stl",
+  "results/nurbgen/work/step/0000_00007379_Part73.stl",
+  "results/nurbgen/work/step/0000_00006379_Part390.stl"
+ ]
+}

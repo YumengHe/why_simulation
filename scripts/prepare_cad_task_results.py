@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pictures for the Task results pages (2.4.D and its two parts).
+"""Pictures for the Task results pages (2.4.D and its three parts).
 
 Two kinds of picture, both made by scripts:
 
@@ -14,7 +14,13 @@ Two kinds of picture, both made by scripts:
    Without a path it leaves the copied pictures as they are and only checks
    that each one is present.
 
-2. The chart of usable solids. It is drawn here from the counts in
+2. Turning pictures. Each one is a GIF of five results making one full turn
+   (36 frames, 10 degrees apart), drawn on the test server by
+   cad_task_results/server/make_web_gifs.py, with a still PNG of its first
+   frame for print and for readers who switched motion off. They are copied
+   the same way, from the web_gifs folder next to the folder of pictures.
+
+3. The chart of usable solids. It is drawn here from the counts in
    cad_task_results.json.
 
 Needs only the standard library.
@@ -41,6 +47,27 @@ def png_size(path):
     if head[:8] != b'\x89PNG\r\n\x1a\n':
         raise SystemExit(f'{path} is not a PNG file')
     return struct.unpack('>II', head[16:24])
+
+
+def gif_size(path):
+    """Width, height and number of frames of a GIF, read from its blocks."""
+    data = path.read_bytes()
+    if data[:6] not in (b'GIF87a', b'GIF89a'):
+        raise SystemExit(f'{path} is not a GIF file')
+    width, height = struct.unpack('<HH', data[6:10])
+    pos = 13 + (3 * 2 ** ((data[10] & 7) + 1) if data[10] & 0x80 else 0)
+    frames = 0
+    while pos < len(data) and data[pos] != 0x3B:
+        if data[pos] == 0x2C:                       # one picture
+            frames += 1
+            flags = data[pos + 9]
+            pos += 10 + (3 * 2 ** ((flags & 7) + 1) if flags & 0x80 else 0) + 1
+        else:                                        # an extension block
+            pos += 2
+        while data[pos]:                             # its data, in sub-blocks
+            pos += data[pos] + 1
+        pos += 1
+    return width, height, frames
 
 
 def text(x, y, s, size=13, color=INK, anchor='start', bold=False):
@@ -81,7 +108,8 @@ def usable_chart():
     starred = [p['name'] for p in DATA['papers'] if p.get('star')]
     if starred:
         body += text(16, height - 12, f"* {', '.join(starred)}: counted after a joining step that this test added.", 12, MUTED)
-    title = 'Share of tries that gave a usable solid, for the eight papers that were run'
+    count = {8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve', 13: 'thirteen'}[len(DATA['papers'])]
+    title = f'Share of tries that gave a usable solid, for the {count} papers that were run'
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" viewBox="0 0 {W} {height}" role="img">'
            f'<title>{escape(title)}</title><rect width="{W}" height="{height}" fill="{PAPER}"/>'
            f'<g font-family="Arial, Helvetica, sans-serif">{body}</g></svg>\n')
@@ -104,6 +132,20 @@ def main():
         figures.append({'file': item['file'], 'width': width, 'height': height, 'paper': item['paper'],
                         'script': 'cad_task_results/server/' + item['script'],
                         'sha256': hashlib.sha256(target.read_bytes()).hexdigest()})
+    for item in DATA.get('turns', []):
+        target, still = OUT / item['file'], OUT / item['still']
+        if source:
+            target.write_bytes((source / item['from']).read_bytes())
+            still.write_bytes((source / item['from']).with_suffix('.png').read_bytes())
+        if not target.exists() or not still.exists():
+            raise SystemExit(f"{target} or its still picture is missing. Run again with the folder of pictures from the test server.")
+        width, height, frames = gif_size(target)
+        if (width, height) != png_size(still) or frames != item['frames']:
+            raise SystemExit(f"{target}: its size or number of frames is not what cad_task_results.json says")
+        figures.append({'file': item['file'], 'still': item['still'], 'width': width, 'height': height, 'frames': frames, 'paper': item['paper'],
+                        'script': 'cad_task_results/server/' + item['script'],
+                        'sha256': hashlib.sha256(target.read_bytes()).hexdigest(),
+                        'still_sha256': hashlib.sha256(still.read_bytes()).hexdigest()})
     figures.append(usable_chart())
     (OUT / 'manifest.json').write_text(json.dumps({'figures': figures}, indent=1) + '\n')
     print(f'{len(figures)} pictures in {OUT.relative_to(ROOT)}')

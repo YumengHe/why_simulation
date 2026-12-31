@@ -1,0 +1,32 @@
+{
+ "A": {
+  "prompt": "Adapt the hole for use with a non-countersunk, standard-head fastener.",
+  "distance": 0.02785,
+  "distance_untouched": 0.02014,
+  "tries_ok": 6
+ },
+ "B": {
+  "prompt": "Extend the lower and recessed faces of the left block's step feature to eliminate the re-entrant corner.",
+  "distance": 0.04036,
+  "distance_untouched": 0.03991,
+  "tries_ok": 8
+ },
+ "C": {
+  "prompt": "Remove the integrated guide feature to provide clearance for other parts.",
+  "distance": 0.04784,
+  "distance_untouched": 0.84327,
+  "tries_ok": 8
+ },
+ "D": {
+  "prompt": "Re-establish a sharp corner under the head to act as a definitive seating surface.",
+  "distance": 0.05656,
+  "distance_untouched": 0.17508,
+  "tries_ok": 8
+ },
+ "E": {
+  "prompt": "Create a specific internal profile to act as a poka-yoke (mistake-proofing) feature, ensuring the bushing can only be assembled with a specific mating part in the correct orientation.",
+  "distance": 0.17948,
+  "distance_untouched": 0.10941,
+  "tries_ok": 2
+ }
+}

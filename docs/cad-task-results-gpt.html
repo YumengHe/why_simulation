@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompted GPT tools: results · Why Simulation?</title>
+  <meta name="description" content="Tasks and results for two tools that prompt GPT and train nothing: CAD-Assistant answers questions about a CAD file, and CADialogue writes a FreeCAD program from a description.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/book.css?v=f15897ac421a">
+  <script src="assets/book.js?v=f15897ac421a" defer></script>
+  <script src="assets/articulation.js?v=f15897ac421a" defer></script>
+  <script src="assets/frames.js?v=f15897ac421a" defer></script>
+
+</head>
+<body data-review-additions="false">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside id="sidebar" class="sidebar" aria-label="Book contents">
+    <a class="book-name" href="overview.html">Why Simulation?</a>
+    <span class="book-version" aria-label="Book version">v0.1.0</span>
+    <nav aria-label="Chapters"><ol class="chapter-list"><li><a class="chapter-link" href="overview.html#chapter-start">Overview</a></li><li><a class="chapter-link draft-addition" href="llm-vlm-vla.html#chapter-start"><span class="nav-number">1.</span>LLM, VLM and VLA</a></li><li class="chapter-group"><a class="chapter-group-title" href="3d-generation.html#chapter-start"><span class="nav-number">2.</span>3D representations</a><ol class="chapter-children"><li><a class="chapter-link" href="3d-generation.html#chapter-start"><span class="nav-number">2.1</span>What is a 3D representation?</a></li><li><a class="chapter-link" href="meshes.html#chapter-start"><span class="nav-number">2.2</span>Mesh</a></li><li><a class="chapter-link" href="point-clouds.html#chapter-start"><span class="nav-number">2.3</span>Point cloud</a></li><li><a class="chapter-link" href="cad.html#chapter-start"><span class="nav-number">2.4</span>CAD</a><ol class="chapter-subpages chapter-nested"><li><a class="chapter-link" href="cad-equations.html#chapter-start"><span class="nav-number">2.4.A</span>Shape equations in CAD</a></li><li><a class="chapter-link" href="cad-definitions.html#chapter-start"><span class="nav-number">2.4.B</span>Definitions: recipe and B-rep</a></li><li><a class="chapter-link" href="cad-papers.html#chapter-start"><span class="nav-number">2.4.C</span>Papers: map and timeline</a><ol class="chapter-subpages chapter-nested"><li><a class="chapter-link" href="cad-papers-recipe.html#chapter-start"><span class="nav-number">2.4.C.1</span>Part 1: recipe papers</a></li><li><a class="chapter-link" href="cad-papers-brep.html#chapter-start"><span class="nav-number">2.4.C.2</span>Part 2: B-rep papers</a></li><li><a class="chapter-link" href="cad-papers-moving.html#chapter-start"><span class="nav-number">2.4.C.3</span>Part 3: from recipe to B-rep and back</a></li><li><a class="chapter-link" href="cad-papers-editing.html#chapter-start"><span class="nav-number">2.4.C.4</span>Part 4: editing papers</a></li></ol></li><li><a class="chapter-link" href="cad-task-results.html#chapter-start"><span class="nav-number">2.4.D</span>Task results: running the code</a><ol class="chapter-subpages chapter-nested"><li><a class="chapter-link" href="cad-task-results-recipe.html#chapter-start"><span class="nav-number">2.4.D.1</span>Recipe papers: results</a></li><li><a class="chapter-link" href="cad-task-results-brep.html#chapter-start"><span class="nav-number">2.4.D.2</span>B-rep papers: results</a></li><li><a class="chapter-link" href="#chapter-start"><span class="nav-number">2.4.D.3</span>Prompted GPT tools: results</a></li></ol></li><li><a class="chapter-link" href="cad-open-problems.html#chapter-start"><span class="nav-number">2.4.E</span>Unsolved problems</a></li></ol></li><li><a class="chapter-link" href="nerf.html#chapter-start"><span class="nav-number">2.5</span>NeRF and radiance fields</a></li><li><a class="chapter-link" href="gaussian-splatting.html#chapter-start"><span class="nav-number">2.6</span>3DGS / 4DGS</a></li><li><a class="chapter-link" href="representation-conversion.html#chapter-start"><span class="nav-number">2.7</span>Representation conversion</a></li><li><a class="chapter-link" href="3d-software.html#chapter-start"><span class="nav-number">2.8</span>Software</a></li></ol></li><li class="chapter-group"><a class="chapter-group-title" href="articulated-objects.html#chapter-start"><span class="nav-number">3.</span>Articulated objects</a><ol class="chapter-children"><li><a class="chapter-link" href="articulated-objects.html#chapter-start"><span class="nav-number">3.1</span>Parts, joints, and motion</a></li><li><a class="chapter-link" href="visual-to-simulation.html#chapter-start"><span class="nav-number">3.2</span>From 3D shape to a movable object</a></li><li><a class="chapter-link" href="frames-and-urdf.html#chapter-start"><span class="nav-number">3.3</span>Frames, orientation &amp; URDF</a></li><li><a class="chapter-link" href="reading-urdf.html#chapter-start"><span class="nav-number">3.4</span>Reading a URDF file</a></li><li><a class="chapter-link" href="changing-urdf.html#chapter-start"><span class="nav-number">3.5</span>Changing a URDF</a></li><li><a class="chapter-link" href="automatic-articulation.html#chapter-start"><span class="nav-number">3.6</span>Automatically build articulated models</a></li></ol></li><li class="chapter-group"><a class="chapter-group-title" href="animation-and-simulation.html#chapter-start"><span class="nav-number">4.</span>Simulation</a><ol class="chapter-children"><li><a class="chapter-link" href="animation-and-simulation.html#chapter-start"><span class="nav-number">4.1</span>From animation to simulation</a></li><li><a class="chapter-link" href="preparing-simulation.html#chapter-start"><span class="nav-number">4.2</span>Preparing a simulation model</a></li><li><a class="chapter-link" href="mujoco-experiments.html#chapter-start"><span class="nav-number">4.3</span>MuJoCo experiments</a></li><li><a class="chapter-link" href="robot-interaction.html#chapter-start"><span class="nav-number">4.4</span>Robot interaction and control</a></li><li><a class="chapter-link" href="simulation-platforms.html#chapter-start"><span class="nav-number">4.5</span>From physics engines to robot learning tasks</a></li></ol></li></ol></nav>
+    <div class="sidebar-links">
+      <a href="https://heyumeng.com/ArticulateArena-web/">ArticulateArena ↗</a>
+      <a href="https://github.com/YumengHe/why_simulation">Code ↗</a>
+    </div>
+  </aside>
+  <div class="book-body">
+    <header class="toolbar">
+      <div class="toolbar-left">
+        <button id="menu-toggle" class="icon-button" type="button" aria-label="Toggle contents" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button id="search-toggle" class="icon-button" type="button" aria-label="Search the book" aria-controls="book-search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      </div>
+      <a href="overview.html" class="toolbar-title">Why Simulation?</a>
+      <button id="print" class="icon-button" type="button" aria-label="Print this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6Z"/><path d="M17 11h1"/></svg></button>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="book-search" class="search-panel" hidden>
+        <label for="search-input">Search the book</label>
+        <div class="search-input-row"><input id="search-input" type="search" placeholder="Try “joint” or “drawer”" autocomplete="off"><button id="search-close" class="text-button" type="button">Close</button></div>
+        <p id="search-status" role="status"></p>
+        <ul id="search-results"></ul>
+      </div>
+      <article><header class="chapter-header" id="chapter-start">
+  <h1><span class="chapter-number">2.4.D.3</span> Results for two tools that prompt GPT</h1>
+  <p class="lead">Every paper on the first two result pages trained a model on CAD parts. That raises a simple question: is the training needed? A general GPT model has read a great deal of code, and CAD software can be driven by code. The two tools on this page try exactly that. They train nothing. They connect GPT to FreeCAD, a free CAD program: GPT writes small programs, FreeCAD runs them, and GPT sees what happened. Neither is one of the thirteen papers of <a href="cad-papers.html#chapter-start">2.4.C</a>. Both are described in <a href="cad-open-problems.html#gap-links">2.4.E</a>. The words "usable solid" and "try" are explained in <a href="cad-task-results.html#words">the overview</a>.</p>
+</header>
+
+<section id="gpt-results-overview" data-title="The two runs at a glance">
+  <h2>The two runs at a glance</h2>
+  <div class="table-scroll" style="--cols:4"><table class="learning-table">
+    <thead><tr><th>Tool</th><th>The job in the test</th><th>Result</th><th>Where it fails</th></tr></thead>
+    <tbody>
+      <tr><th><a href="#cad-assistant">CAD-Assistant</a></th><td>Answer a question about a CAD file</td><td>75 of 99 (76%) right on flat sketches, 89 of 100 (89%) right on solid parts</td><td>It makes no part, so there is no solid to check</td></tr>
+      <tr><th><a href="#cadialogue">CADialogue</a></th><td>Description to FreeCAD program</td><td>62 of 70 (89%) gave sound, closed solids with GPT-4.1</td><td>A sound solid is sometimes the wrong part. Both gears came out wrong</td></tr>
+    </tbody>
+  </table></div>
+  <p>Three things are different from the other two pages.</p>
+  <ul>
+    <li><strong>No graphics card, but every use is paid.</strong> Each step is a call to OpenAI.</li>
+    <li><strong>The model can change under the tool.</strong> Nobody who uses the tool holds the model. It is whatever OpenAI serves that day.</li>
+    <li><strong>The two numbers cannot be put next to the others.</strong> CAD-Assistant's number counts right answers, not solids. CADialogue was tested on its own 70 descriptions, which give exact sizes.</li>
+  </ul>
+</section>
+
+<section id="cad-assistant" data-title="CAD-Assistant">
+  <h2 class="paper-title"><span class="paper-name">CAD-Assistant</span> <span class="paper-tagline">A CAD file and a question go in, an answer comes out</span></h2>
+  <dl class="paper-facts">
+    <div><dt>The paper</dt><dd><a href="cad-open-problems.html#gap-links">CAD-Assistant in 2.4.E</a><sup class="citation">[<a href="#ref-mallis2025cadassistanttoolaugmentedvllmsgeneric">1</a>]</sup></dd></div>
+    <div><dt>Goes in</dt><dd>A CAD file that is open in FreeCAD, and a question about it with four answers to choose from.</dd></div>
+    <div><dt>Comes out</dt><dd>One of the four answers. No part is made.</dd></div>
+    <div><dt>Built on</dt><dd>GPT-4o, prompted and not trained, with FreeCAD as its tool.</dd></div>
+    <div><dt>What we ran</dt><dd>The authors' own question set, SGP-Bench. 99 questions about flat sketches and 100 about solid parts, picked at random, with one try each.</dd></div>
+    <div><dt>What came back</dt><dd><strong>75 of 99 (76%)</strong> right on flat sketches and <strong>89 of 100 (89%)</strong> right on solid parts. Guessing would give 25%.</dd></div>
+  </dl>
+  <p><strong>The question.</strong> Can a general GPT understand a CAD part that it has never seen? It may not answer from memory: the answer is in the file. But it may use CAD software to look.</p>
+  <p><strong>The answer in one line.</strong> Mostly yes, about four questions in five, as long as it can see a picture of the part.</p>
+
+  <h3>How it answers</h3>
+  <p>GPT does not answer from memory. Before it answers it can do three things with the file: run code that lists what is in it, such as lines, circles, and sizes; ask for a picture of the part; and calculate with what it found. In the test it used about 2 calls to GPT for one question.</p>
+
+  <h3>Task and result</h3>
+  <p>Six of the questions, each with the picture that the tool drew for GPT. Four were answered right and two wrong.</p>
+  <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/cadassistant-examples.png" title="Open this picture by itself"><img src="assets/cad-task-results/cadassistant-examples.png" alt="Six questions with their four answers. Top row: three flat sketches drawn as black lines, with a question about how circles are lined up and two questions about the kind of angle at a corner. Bottom row: three solid parts, each shown from seven directions, with questions about the number of holes in a flange, the main shape of a part, and the shape of a base. Under each one stands the answer of the tool and the correct answer. Two in each row are right, and one is wrong" width="1864" height="1379" loading="lazy"></a>
+    <figcaption>Top: questions about flat sketches. Bottom: questions about solid parts, which the tool draws from seven directions. Green text: the tool was right. Red text: it was wrong.</figcaption>
+  </figure>
+
+  <h3>The whole test, counted</h3>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>What was checked</th><th>Flat sketches</th><th>Solid parts</th></tr></thead>
+    <tbody>
+      <tr><th>Right answers</th><td>75 of 99 (76%)</td><td>89 of 100 (89%)</td></tr>
+      <tr><th>What the authors report</th><td>79%</td><td>86%</td></tr>
+      <tr><th>Time for one question</th><td>About 3 seconds</td><td>About 8 seconds</td></tr>
+      <tr><th>Cost of one question</th><td>About 2 cents</td><td>About 2 cents</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>What to remember</h3>
+  <ul>
+    <li><strong>It tests reading, not making.</strong> The tool has to understand one given part with the help of CAD software. It never builds anything, so it has no usable solids and no turning picture.</li>
+    <li><strong>Seeing the part matters.</strong> In a first trial the step that draws the picture crashed, so GPT answered without seeing the solid. It got 1 of 3 questions right. With the pictures working it got 4 of 4, and then 89 of 100. The code that lists the file is not enough. GPT needs the picture.</li>
+    <li><strong>The paper's numbers hold up.</strong> 76% and 89% against their 79% and 86%. With about 100 questions each, gaps of this size can be chance.</li>
+    <li><strong>The tool can do more than this run shows.</strong> The paper also has it add rules to a sketch, which is why it appears in <a href="cad-open-problems.html#gap-links">2.4.E</a>. The released code covers the questions only.</li>
+  </ul>
+</section>
+
+<section id="cadialogue" data-title="CADialogue">
+  <h2 class="paper-title"><span class="paper-name">CADialogue</span> <span class="paper-tagline">A description goes in, a FreeCAD program comes out</span></h2>
+  <dl class="paper-facts">
+    <div><dt>The paper</dt><dd><a href="cad-open-problems.html#gap-links">CADialogue in 2.4.E</a><sup class="citation">[<a href="#ref-zhou2026cadialogue">2</a>]</sup></dd></div>
+    <div><dt>Goes in</dt><dd>A description of a part in words. The real tool also takes speech, pictures, and a click on the part. The test used words only.</dd></div>
+    <div><dt>Comes out</dt><dd>A short FreeCAD program. FreeCAD runs it and the part appears. The program is a recipe: you can read it and change its sizes.</dd></div>
+    <div><dt>Built on</dt><dd>GPT-4.1 or GPT-4o, prompted and not trained, with FreeCAD.</dd></div>
+    <div><dt>What we ran</dt><dd>The authors' 70 test descriptions: 23 easy, 23 medium, 24 hard. Each one was sent once to GPT-4.1 and once to GPT-4o.</dd></div>
+    <div><dt>What came back</dt><dd><strong>62 of 70 (89%)</strong> gave sound, closed solids with GPT-4.1, and <strong>56 of 70 (80%)</strong> with GPT-4o. About 5 seconds for one description.</dd></div>
+  </dl>
+  <p><strong>The question.</strong> Can a general GPT, with no CAD training at all, write the program that builds a part from a description?</p>
+  <p><strong>The answer in one line.</strong> Most of the time it can, and it knows objects that no CAD collection holds. But a program that runs is not always the part that you asked for.</p>
+
+  <h3>How it works</h3>
+  <p>GPT writes the program. The tool runs it in FreeCAD. If the program crashes, the tool sends the error message back to GPT and asks for a repair, up to three times. The tool checks only that the program runs. It does not check that the part is the one that was asked for.</p>
+
+  <h3>Task and result</h3>
+  <p>Twelve of the 70 descriptions with what GPT-4.1 built. We picked them by eye: eight that look right, and the four clearest mistakes.</p>
+  <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/cadialogue-examples.png" title="Open this picture by itself"><img src="assets/cad-task-results/cadialogue-examples.png" alt="Twelve descriptions, each above the part that was built. Eight parts are blue and marked looks right: a hollow cone with its top cut off, a flat star, a bookshelf, a stepped flange with bolt holes, a wheel with four spokes, a table with four legs, a block with a roller on top, and a shaft with three sections. Four parts are orange and marked wrong: two short pegs with no ball between them, a full disc with a strip in place of a half disc, a ring of loose teeth with no gear body, and a plain disc with no teeth" width="2256" height="1262" loading="lazy"></a>
+    <figcaption>Blue: the result looks like the part that was asked for. Orange: it does not. The words under each part are our own judgment.</figcaption>
+  </figure>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>What the description said</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>"A plate which is similar to the shape of a star that has a side length of 5 mm and thickness 2 mm."</td><td>Looks right. A flat star.</td></tr>
+      <tr><td>"A four-legged rectangular table with a 1000mm x 600mm tabletop (thickness 30mm) and legs positioned 100mm inward from each corner."</td><td>Looks right. A table with four legs.</td></tr>
+      <tr><td>"A rectangular block of 100mm by 50mm by 50mm with a separate cylindrical roller of 100mm length and 20mm diameter lying parallel and tangent to the block's top surface."</td><td>Looks right. A block with a roller that lies on top.</td></tr>
+      <tr><td>"A solid sphere of radius 15mm with three small cylindrical pegs (5mm radius, 10mm height) emerging equidistant on the surface."</td><td>Wrong. Two pegs, and no ball.</td></tr>
+      <tr><td>"A semi-circular disc with radius of 25mm and thickness of 5mm."</td><td>Wrong. Not a half disc.</td></tr>
+      <tr><td>"A circular gear with 61 teeth, a face width of 8.0mm, bore diameter 21.8mm and has a module of 3."</td><td>Wrong. A ring of loose teeth with no gear body.</td></tr>
+      <tr><td>"A gear component which has 7 module and 79 number of teeth with 6.1mm face width and 17.0mm bore diameter."</td><td>Wrong. A plain disc with no teeth.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Seen from all sides</h3>
+  <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/cadialogue-turn.gif" title="Open this picture by itself"><picture><source media="(prefers-reduced-motion: reduce), print" srcset="assets/cad-task-results/cadialogue-turn.png"><img src="assets/cad-task-results/cadialogue-turn.gif" alt="Five blue solids side by side, each turning once all the way around: a cube with a pyramid-shaped cut in its top, a flat star, a block with a roller on top, a wheel with four spokes, and a stepped flange with bolt holes" width="1100" height="229" loading="lazy"></picture></a>
+    <figcaption>Five results of CADialogue with GPT-4.1 in one full turn. They come from results that looked right to us, so this row shows what a good result is like and not how often one comes out. How the five were picked: <a href="cad-task-results.html#turning">the overview</a>.</figcaption>
+  </figure>
+
+  <h3>The whole test, counted</h3>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>What was checked</th><th>GPT-4.1</th><th>GPT-4o</th></tr></thead>
+    <tbody>
+      <tr><th>The program ran on the first try</th><td>57 of 70</td><td>40 of 70</td></tr>
+      <tr><th>It ran after a repair</th><td>9 of 70</td><td>24 of 70</td></tr>
+      <tr><th>It never ran, even after three repairs</th><td>4 of 70</td><td>6 of 70</td></tr>
+      <tr><th>The result is made of sound, closed solids</th><td>62 of 70 (89%)</td><td>56 of 70 (80%)</td></tr>
+      <tr><th>Easy, medium, hard</th><td>23 of 23, 17 of 23, 22 of 24</td><td>22 of 23, 16 of 23, 18 of 24</td></tr>
+      <tr><th>Looks like the part that was asked for, by our eye</th><td>About 59 of 70 (84%)</td><td>Not looked at</td></tr>
+      <tr><th>Time and cost for one description</th><td>About 5 seconds, under 1 cent</td><td>About 6 seconds, under 1 cent</td></tr>
+    </tbody>
+  </table></div>
+  <p>"Sound, closed solids" is the same bar as "usable solid" on the other pages, with one difference: a result may be more than one solid, such as a block and a separate roller. With GPT-4.1, 51 of the 62 results are exactly one solid.</p>
+
+  <h3>What to remember</h3>
+  <ul>
+    <li><strong>A prompted GPT builds sound solids about as often as the trained recipe papers.</strong> 89% with GPT-4.1, where the recipe papers gave 75% to 98%. But the tests differ: these 70 descriptions were written for this tool and give exact sizes.</li>
+    <li><strong>It knows everyday objects.</strong> A bookshelf, a table, a ladder, a goal for football, each with the sizes that were asked for. The trained papers learned from collections of machine parts. We did not give them these 70 descriptions, so this is a difference in what each was built for and not a measured contest.</li>
+    <li><strong>A sound solid is not always the right solid.</strong> Both gears came out wrong, and the ball with pegs came out as pegs only. By our eye about 59 of the 70 results are the part that was asked for. That is one quick look by us, not a measurement.</li>
+    <li><strong>The repair loop matters more for the weaker model.</strong> GPT-4o needed a repair for 24 of 70 descriptions, and GPT-4.1 for 9.</li>
+    <li><strong>The answers shift a little from run to run.</strong> In three runs with GPT-4.1 the program ran on the first try 58, 61, and 57 times. The number of sound results was 62 each time. The table shows the last of the three runs.</li>
+  </ul>
+</section>
+
+<section id="run-notes" data-title="Notes on the runs">
+  <h2>Notes on the runs</h2>
+  <p>For readers who want to repeat a run. Both runs used the authors' released code and the GPT models that the authors name. The calls to OpenAI for both runs together cost about 7.50 US dollars.</p>
+  <div class="table-scroll" style="--cols:4"><table class="learning-table">
+    <thead><tr><th>Tool</th><th>Run on</th><th>What it was given</th><th>What we had to change</th></tr></thead>
+    <tbody>
+      <tr><th>CAD-Assistant</th><td>30 December 2026</td><td>99 questions about flat sketches and 100 about solid parts, picked at random from SGP-Bench, with GPT-4o</td><td>It was installed by hand and not from the authors' container. The step that draws the part crashed on the test server, so it was switched to the off-screen mode of the same library, which gives the same views.</td></tr>
+      <tr><th>CADialogue</th><td>30 December 2026</td><td>The authors' 70 descriptions, with GPT-4.1 and GPT-4o</td><td>The real tool is a panel that you click in FreeCAD, with speech, pictures, and a memory of answers that the user approved. A script drove only the path from typed words to a part, with the authors' own instructions to GPT and their repair steps, inside a real FreeCAD window. It called OpenAI directly, where the authors reach the same models through Microsoft Azure.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="next" data-title="Where to read next">
+  <h2>Where to read next</h2>
+  <p><a href="cad-task-results-recipe.html#chapter-start">The recipe page</a> and <a href="cad-task-results-brep.html#chapter-start">the B-rep page</a> have the results for the eleven papers that trained a model. <a href="cad-open-problems.html#gap-links">2.4.E</a> explains what these two tools do about the links in a part.</p>
+</section>
+
+
+<section id="references" data-title="References">
+<h2>References</h2>
+<ol class="reference-list">
+  <li id="ref-mallis2025cadassistanttoolaugmentedvllmsgeneric">Dimitrios Mallis, Ahmet Serdar Karadeniz, Sebastian Cavada et al. <em>CAD-Assistant: Tool-Augmented VLLMs as Generic CAD Task Solvers</em>. arXiv preprint arXiv:2412.13810, 2025. <a href="https://arxiv.org/abs/2412.13810">arXiv</a></li>
+  <li id="ref-zhou2026cadialogue">Jiwei Zhou, Jorge D. Camba, Pedro Company. <em>CADialogue: A Multimodal LLM-Powered Conversational Assistant for Intuitive Parametric CAD Modeling</em>. Computer-Aided Design 191:104006, 2026. <a href="https://doi.org/10.1016/j.cad.2025.104006">DOI</a></li>
+</ol>
+</section>
+</article>
+      <nav class="chapter-pagination" aria-label="Chapter navigation"><a class="page-previous" rel="prev" href="cad-task-results-brep.html">← B-rep papers: results</a><a class="page-next" rel="next" href="cad-open-problems.html">Unsolved problems →</a></nav>
+      <footer class="page-footer"><a href="#chapter-start">Back to top ↑</a></footer>
+    </main>
+  </div>
+  <button class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Close contents" type="button" hidden></button>
+</body>
+</html>

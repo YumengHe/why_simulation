@@ -153,9 +153,189 @@
    "sha256": "3b7da804658c82504b2c5869eb62a1b4791dd654b9be1812583b6ba322c6e945"
   },
   {
+   "file": "autobrep-examples.png",
+   "width": 1725,
+   "height": 720,
+   "paper": "autobrep",
+   "script": "cad_task_results/server/make_autobrep_figures.py",
+   "sha256": "8ae6f42fc4bfdb98ce9c46a436439895407d8ed1633f989bae5c122708a9d9e6"
+  },
+  {
+   "file": "autobrep-flawed.png",
+   "width": 1725,
+   "height": 375,
+   "paper": "autobrep",
+   "script": "cad_task_results/server/make_autobrep_figures.py",
+   "sha256": "6c6864f814fc4396ceaed49c7ba05a396bb778915b177476527ea04da4f8998b"
+  },
+  {
+   "file": "caddreamer-examples.png",
+   "width": 1725,
+   "height": 1050,
+   "paper": "caddreamer",
+   "script": "cad_task_results/server/make_caddreamer_figures.py",
+   "sha256": "54293bbc094691eb78f67b0f2da7b279ab696a02e8b7cafd113e1f2413c36e0b"
+  },
+  {
+   "file": "brepler-examples.png",
+   "width": 1725,
+   "height": 1050,
+   "paper": "b-repler",
+   "script": "cad_task_results/server/make_brepler_figures.py",
+   "sha256": "c787322bebf4baefce6493c3b28bae26c7dc4fa6ceac99ef90cc12f4f8e36d66"
+  },
+  {
+   "file": "cadassistant-examples.png",
+   "width": 1864,
+   "height": 1379,
+   "paper": "cad-assistant",
+   "script": "cad_task_results/server/make_cadassistant_figure.py",
+   "sha256": "75938256ec3aeab627dea9a5f3a5ff54c3570734e430a23ca3efdfcfe6dfa6b3"
+  },
+  {
+   "file": "cadialogue-examples.png",
+   "width": 2256,
+   "height": 1262,
+   "paper": "cadialogue",
+   "script": "cad_task_results/server/make_cadialogue_figures.py",
+   "sha256": "092d851bdf8a44e8fce78aecb4eda88310ba2678b310111c28523f30d7995bcc"
+  },
+  {
+   "file": "flexcad-turn.gif",
+   "still": "flexcad-turn.png",
+   "width": 1100,
+   "height": 229,
+   "frames": 36,
+   "paper": "flexcad",
+   "script": "cad_task_results/server/make_web_gifs.py",
+   "sha256": "0fd1040fc55893a8d83371fab693e719b82f45d19ba01f6ea067eca0dbf725a5",
+   "still_sha256": "b72d55cef4b59038c8389b1dfae30da7b4600167f767165385b13312d1ba2c7b"
+  },
+  {
+   "file": "cadfusion-turn.gif",
+   "still": "cadfusion-turn.png",
+   "width": 1100,
+   "height": 229,
+   "frames": 36,
+   "paper": "cadfusion",
+   "script": "cad_task_results/server/make_web_gifs.py",
+   "sha256": "643dc0832470388641a3114293c9edc19bed368a3cf1a46ed9a48447a5726f58",
+   "still_sha256": "89af0ea8851b464c584cf059fe9a8ae0f41c61f5a5497ca7f2c3b3095a87464b"
+  },
+  {
+   "file": "cadeditor-turn.gif",
+   "still": "cadeditor-turn.png",
+   "width": 1100,
+   "height": 229,
+   "frames": 36,
+   "paper": "cad-editor",
+   "script": "cad_task_results/server/make_web_gifs.py",
+   "sha256": "6de2fbd53cfebabd9e8e397e7ba14d42786e6615528adbd464b9c50f84d96437",
+   "still_sha256": "c986efd8a33a2e162b23773c6714eabe540032638535851c4c389ea8593bdd8e"
+  },
+  {
+   "file": "cadrille-turn.gif",
+   "still": "cadrille-turn.png",
+   "width": 1100,
+   "height": 229,
+   "frames": 36,
+   "paper": "cadrille",
+   "script": "cad_task_results/server/make_web_gifs.py",
+   "sha256": "1d0f4505b3fd1a8f07fea9978cc4a94e7e2e269f7873065ea51272b60199c396",
+   "still_sha256": "a7b33739da22593450313b2f34b0d1db0f940159cd733976f457930946df605f"
+  },
+  {
+   "file": "futurecad-turn.gif",
+   "still": "futurecad-turn.png",
+   "width": 1100,
+   "height": 229,
+   "frames": 36,
+   "paper": "futurecad",
+   "script": "cad_task_results/server/make_web_gifs.py",
+   "sha256": "53a3a0a4d4076409675f8f51ba8202a15a92ad924217168d1bc51842f987d5e5",
+   "still_sha256": "6c55063835d5eeb7b6a08ff5f256a275f76a1e5416d0d11c6fe847f0d1d1690a"
+  },
+  {
+   "file": "cadena-turn.gif",
+   "still": "cadena-turn.png",
+   "width": 1100,
+   "height": 229,
+   "frames": 36,
+   "paper": "cadena",
+   "script": "cad_task_results/server/make_web_gifs.py",
+   "sha256": "be037fd41fd78e2fbba4f7fe2d93c5f1ecfb1e2fc5815ddb571f215c61d60a3b",
+   "still_sha256": "824ea04b9aa1beef3da601bb5f9eb1cdb720b5742123d816774faf242407ff7d"
+  },
+  {
+   "file": "brepgen-turn.gif",
+   "still": "brepgen-turn.png",
+   "width": 1100,
+   "height": 229,
+   "frames": 36,
+   "paper": "brepgen",
+   "script": "cad_task_results/server/make_web_gifs.py",
+   "sha256": "ec58ffa85a88ff6ad8c53717f9f7064a3aedc5bdd7b6152a7ef914b9ebdda2d7",
+   "still_sha256": "b0cc8c68ca5e5761c0c6dcd93dd45b8aab4123304bc61d32a56440a5e1979ccc"
+  },
+  {
+   "file": "nurbgen-turn.gif",
+   "still": "nurbgen-turn.png",
+   "width": 1100,
+   "height": 229,
+   "frames": 36,
+   "paper": "nurbgen",
+   "script": "cad_task_results/server/make_web_gifs.py",
+   "sha256": "d81a9cf813cff823ce75f0ea01d22af5ebb85218836b609e875c5af1723dc8d0",
+   "still_sha256": "841da5bc088769270ecc445d00a4b9c47fdb10114906d36abe8e56dcc8c60b8d"
+  },
+  {
+   "file": "autobrep-turn.gif",
+   "still": "autobrep-turn.png",
+   "width": 1100,
+   "height": 229,
+   "frames": 36,
+   "paper": "autobrep",
+   "script": "cad_task_results/server/make_web_gifs.py",
+   "sha256": "26815202c6ddad5e1c660ffcd75b03a474396eea525229a527873fe2e0f85a13",
+   "still_sha256": "08bc3799aeb91295f2e8df4ee9e3e201eb6f66dd26df072a3685c69493f0e29a"
+  },
+  {
+   "file": "caddreamer-turn.gif",
+   "still": "caddreamer-turn.png",
+   "width": 1100,
+   "height": 229,
+   "frames": 36,
+   "paper": "caddreamer",
+   "script": "cad_task_results/server/make_web_gifs.py",
+   "sha256": "a58ceffe080bc7d79a2ff7134b7cbec9d486ad8ba9148aae341433a0fc969597",
+   "still_sha256": "4a90691ef41a4bbe1fdc32af269bcd071511b0e96b64915421c1052eab9414d9"
+  },
+  {
+   "file": "brepler-turn.gif",
+   "still": "brepler-turn.png",
+   "width": 1100,
+   "height": 229,
+   "frames": 36,
+   "paper": "b-repler",
+   "script": "cad_task_results/server/make_web_gifs.py",
+   "sha256": "71e9eb1e11bd527fa6460842d72f4466ef0e1ca087ae6bb8b270b6a78c62dbb6",
+   "still_sha256": "4222c0418e0d4484115142022864e9e72152f4e51e5244d023e045755aea70a5"
+  },
+  {
+   "file": "cadialogue-turn.gif",
+   "still": "cadialogue-turn.png",
+   "width": 1100,
+   "height": 229,
+   "frames": 36,
+   "paper": "cadialogue",
+   "script": "cad_task_results/server/make_web_gifs.py",
+   "sha256": "9b57be6bcf2c2053b267dd225126c113c3afa2ba23f8207f30a3f0e58a08293f",
+   "still_sha256": "bc10c57ae88888e09f07ec0f9582edb72b376772330cd1d72946078bccf6ce3d"
+  },
+  {
    "file": "usable-solids.svg",
    "width": 600,
-   "height": 414,
+   "height": 504,
    "script": "prepare_cad_task_results.py",
    "shares": {
     "flexcad": 75,
@@ -165,7 +345,10 @@
     "futurecad": 95,
     "cadena": 95,
     "brepgen": 63,
-    "nurbgen": 53
+    "nurbgen": 53,
+    "autobrep": 38,
+    "caddreamer": 70,
+    "b-repler": 67
    }
   }
  ]

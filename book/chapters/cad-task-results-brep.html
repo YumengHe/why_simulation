@@ -1,18 +1,22 @@
 <header class="chapter-header" id="chapter-start">
   <h1><span class="chapter-number">2.4.D.2</span> Results for the B-rep papers</h1>
-  <p class="lead">Seven papers write a B-rep. Two of them could be run so far: BrepGen and NURBGen. Both had to do the thing that a recipe paper gets for free: make faces that close up into a solid. This part shows how often that worked and what a failure looks like. The words "usable solid", "intended part", and "try" are explained in <a href="cad-task-results.html#words">the overview</a>.</p>
+  <p class="lead">Seven papers write a B-rep. Five of them could be run: BrepGen, NURBGen, AutoBrep, CADDreamer, and B-repLer. A recipe paper gets one thing for free: the CAD kernel closes the solid. A B-rep paper has to make faces that close up by themselves, and <a href="cad-papers-brep.html#chapter-start">2.4.C.2</a> showed how much of each method is spent on exactly that. This page runs the five methods and looks at the seams: how often the faces close, and what you get when they do not. The words "usable solid", "intended part", and "try" are explained in <a href="cad-task-results.html#words">the overview</a>.</p>
 </header>
 
-<section id="brep-results-overview" data-title="The two tests side by side">
-  <h2>The two tests side by side</h2>
+<section id="brep-results-overview" data-title="The five runs at a glance">
+  <h2>The five runs at a glance</h2>
+  <p>The five papers do three different jobs. BrepGen and AutoBrep invent a part from nothing. NURBGen and CADDreamer make a part from a description or a picture. B-repLer changes a part that exists.</p>
   <div class="table-scroll" style="--cols:4"><table class="learning-table">
     <thead><tr><th>Paper</th><th>The job in the test</th><th>Usable solids</th><th>Where it fails</th></tr></thead>
     <tbody>
       <tr><th><a href="#brepgen">BrepGen</a></th><td>Invent a part from nothing</td><td>40 of 64 (63%)</td><td>The faces it made do not line up, so they cannot be joined: 22 of 64</td></tr>
       <tr><th><a href="#nurbgen">NURBGen</a></th><td>Description to faces</td><td>53 of 100 (53%), after a joining step that we added</td><td>The faces come out loose, and only about half of the sets close up</td></tr>
+      <tr><th><a href="#autobrep">AutoBrep</a></th><td>Invent a part from nothing</td><td>24 of 64 (38%)</td><td>Something nearly always comes out, but it often does not seal into one solid: 28 of 64</td></tr>
+      <tr><th><a href="#caddreamer">CADDreamer</a></th><td>One picture to faces</td><td>14 of 20 (70%), after a joining step that we added</td><td>The last step, fitting clean faces, crashes: 6 of 20</td></tr>
+      <tr><th><a href="#b-repler">B-repLer</a></th><td>Solid and instruction to changed solid</td><td>67 of 100 (67%) on the first try</td><td>A single try often gives no sound solid. With 8 tries, 93 of 100 edits get one</td></tr>
     </tbody>
   </table></div>
-  <p>The other five B-rep papers are listed under <a href="cad-task-results.html#not-tested">papers not tested yet</a>.</p>
+  <p>The other two B-rep papers are listed under <a href="cad-task-results.html#not-tested">papers not tested yet</a>.</p>
 </section>
 
 <section id="brepgen" data-title="BrepGen">
@@ -22,9 +26,11 @@
     <div><dt>Goes in</dt><dd>Nothing. You press go and it invents a part, like an image generator with no prompt. You cannot tell it what to make.</dd></div>
     <div><dt>Comes out</dt><dd>A B-rep: faces, edges, and corners, joined into one solid and saved as a CAD file.</dd></div>
     <div><dt>Built on</dt><dd>Its own diffusion models. No language model.</dd></div>
-    <div><dt>Our test</dt><dd>64 tries with the model that was trained on DeepCAD parts.</dd></div>
-    <div><dt>Result</dt><dd><strong>40 of 64 (63%)</strong> were usable solids. About 8 seconds for one try.</dd></div>
+    <div><dt>What we ran</dt><dd>64 tries with the model that was trained on DeepCAD parts.</dd></div>
+    <div><dt>What came back</dt><dd><strong>40 of 64 (63%)</strong> were usable solids. About 8 seconds for one try.</dd></div>
   </dl>
+  <p><strong>The question.</strong> BrepGen never predicts which faces touch. It makes every face with its own copy of the border, and hopes that the two copies of a shared edge land in the same place. <a href="cad-papers-brep.html#brepgen">2.4.C.2</a> calls this a learned habit and not a guarantee. So how often does the habit hold?</p>
+  <p><strong>The answer in one line.</strong> About two times in three. When it fails, you do not get a bad part. You get nothing.</p>
 
   <h3>Task and result</h3>
   <div class="task-pair">
@@ -35,6 +41,12 @@
   </figure>
     <p><span class="task-tag">Result</span> The detailed ones look like real machine parts: brackets, plates with holes, mounts. The plain ones are a ring or a flat bar.</p>
   </div>
+
+  <h3>Seen from all sides</h3>
+  <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/brepgen-turn.gif" title="Open this picture by itself"><picture><source media="(prefers-reduced-motion: reduce), print" srcset="assets/cad-task-results/brepgen-turn.png"><img src="assets/cad-task-results/brepgen-turn.gif" alt="Five blue solids side by side, each turning once all the way around: a tall plain bar, a block with a step cut out of one corner, a thin rod, a square plate with four holes and a slot, and a flat ring" width="1100" height="229" loading="lazy"></picture></a>
+    <figcaption>Five of the solids that BrepGen saved, from the plainest to the most detailed, in one full turn. How the five were picked: <a href="cad-task-results.html#turning">the overview</a>.</figcaption>
+  </figure>
 
   <h3>How a try ends</h3>
   <div class="table-scroll" style="--cols:3"><table class="learning-table">
@@ -75,12 +87,12 @@
   </figure>
   <p>Left: a ring with a long open seam. It also failed the kernel's check. Right: a plate with a small gap along one end. Both look fine from far away, and neither is a solid.</p>
 
-  <h3>What this shows</h3>
+  <h3>What to remember</h3>
   <ul>
     <li><strong>The good results look like real machine parts.</strong></li>
     <li><strong>About one try in three fails, almost always by giving nothing.</strong> Once a solid does come out, it is nearly always sound: 40 of 42.</li>
     <li><strong>Many results are very simple.</strong> 16 of the 40 usable solids have only 6 faces, such as a flat bar or a plain ring.</li>
-    <li><strong>The weak point is the join.</strong> The faces are made first and have to agree afterwards. Later papers work on exactly this step. <a href="cad-papers-brep.html#hidigen">HiDiGen</a> plans which faces touch before it shapes them, and <a href="cad-papers-brep.html#autobrep">AutoBrep</a> writes the connections into the same stream as the faces.</li>
+    <li><strong>The weak point is the join.</strong> The faces are made first and have to agree afterwards. Later papers work on exactly this step. <a href="cad-papers-brep.html#hidigen">HiDiGen</a> plans which faces touch before it shapes them, and <a href="cad-papers-brep.html#autobrep">AutoBrep</a> writes the connections into the same stream as the faces. <a href="#autobrep">Our AutoBrep test</a> shows what that changed.</li>
   </ul>
 </section>
 
@@ -91,9 +103,11 @@
     <div><dt>Goes in</dt><dd>A written description of a part.</dd></div>
     <div><dt>Comes out</dt><dd>A list of the part's faces. A language model writes each face out as numbers. There is no recipe, so any face shape is possible.</dd></div>
     <div><dt>Built on</dt><dd>Qwen3 4B, a language model that was trained further.</dd></div>
-    <div><dt>Our test</dt><dd>100 descriptions picked at random from the authors' test set, with one answer each.</dd></div>
-    <div><dt>Result</dt><dd><strong>53 of 100 (53%)</strong> became a closed solid, after a joining step that we added. About 200 seconds for one part.</dd></div>
+    <div><dt>What we ran</dt><dd>100 descriptions picked at random from the authors' test set, with one answer each.</dd></div>
+    <div><dt>What came back</dt><dd><strong>53 of 100 (53%)</strong> became a closed solid, after a joining step that we added. About 200 seconds for one part.</dd></div>
   </dl>
+  <p><strong>The question.</strong> NURBGen lets a language model type out every face as a list of numbers. Each face can be any curved shape. But nothing in a list of numbers forces two faces to share a border. Do the typed faces fit together?</p>
+  <p><strong>The answer in one line.</strong> Each face alone is fine. Only about half of the sets close up into a solid, and the training parts do no better.</p>
 
   <h3>Task and result</h3>
   <p>Five tasks in one picture, from one of the closest results to one of the worst.</p>
@@ -113,7 +127,13 @@
   </table></div>
   <p>"Distance" measures how far the result is from the intended part. Lower is closer. The five tasks sit at the 10%, 25%, 50%, 75%, and 95% marks when all results are sorted by distance.</p>
 
-  <h3>The numbers</h3>
+  <h3>Seen from all sides</h3>
+  <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/nurbgen-turn.gif" title="Open this picture by itself"><picture><source media="(prefers-reduced-motion: reduce), print" srcset="assets/cad-task-results/nurbgen-turn.png"><img src="assets/cad-task-results/nurbgen-turn.gif" alt="Five blue solids side by side, each turning once all the way around: a plain block, a block with a sloped cut, a tall block, a round container with a round post inside, and a twisted thin strip that is not a part" width="1100" height="229" loading="lazy"></picture></a>
+    <figcaption>Five of NURBGen's answers after they were rebuilt into faces, from the plainest to the most detailed, in one full turn. These are not only the good ones: the last one is a set of faces that did not close up. How the five were picked: <a href="cad-task-results.html#turning">the overview</a>.</figcaption>
+  </figure>
+
+  <h3>The whole test, counted</h3>
   <div class="table-scroll" style="--cols:2"><table class="learning-table">
     <thead><tr><th>What was checked</th><th>Result</th></tr></thead>
     <tbody>
@@ -126,7 +146,7 @@
     </tbody>
   </table></div>
 
-  <h3>What this shows</h3>
+  <h3>What to remember</h3>
   <ul>
     <li><strong>The released program gives loose faces and not a solid.</strong> <a href="cad-papers-brep.html#nurbgen">2.4.C.2</a> describes a last step where a CAD library sews the faces together. In our run the released program stopped before that. This is true for the dataset's own intended parts too, so 0 of 100 says nothing about the model.</li>
     <li><strong>So we added one step.</strong> It sews the faces together and checks that the result is closed. With it, 53 of 100 answers became a closed solid. The intended parts themselves reach 49 of 100. So the model's faces fit together about as well as its training data does.</li>
@@ -137,7 +157,195 @@
   </ul>
 </section>
 
+<section id="autobrep" data-title="AutoBrep">
+  <h2 class="paper-title"><span class="paper-name">AutoBrep</span> <span class="paper-tagline">Nothing goes in, a detailed B-rep comes out, written piece by piece</span></h2>
+  <dl class="paper-facts">
+    <div><dt>The paper</dt><dd><a href="cad-papers-brep.html#autobrep">AutoBrep in 2.4.C.2</a>{{cite:xu2025autobrepautoregressivebrepgeneration}}</dd></div>
+    <div><dt>Goes in</dt><dd>Nothing, except one setting for how complex the part should be. You cannot tell it what to make.</dd></div>
+    <div><dt>Comes out</dt><dd>A B-rep: faces, edges, and the list of who touches whom, written as one row of tokens and then built into a solid.</dd></div>
+    <div><dt>Built on</dt><dd>Its own transformer. No language model.</dd></div>
+    <div><dt>What we ran</dt><dd>64 tries with the authors' model and settings, with the complexity set to "medium". It does the same job as <a href="#brepgen">BrepGen</a>, so it got the same number of tries and the same three checks.</dd></div>
+    <div><dt>What came back</dt><dd><strong>24 of 64 (38%)</strong> were usable solids. About 22 seconds for one try.</dd></div>
+  </dl>
+  <p><strong>The question.</strong> BrepGen leaves the links between faces to chance. AutoBrep writes them down: who touches whom is part of the same row of tokens as the faces. Does writing the links down end the closing problem?</p>
+  <p><strong>The answer in one line.</strong> No. AutoBrep makes far richer parts, and they seal less often than BrepGen's simple ones.</p>
+
+  <h3>Task and result</h3>
+  <div class="task-pair">
+    <p><span class="task-tag">Task</span> Invent a part.</p>
+    <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/autobrep-examples.png" title="Open this picture by itself"><img src="assets/cad-task-results/autobrep-examples.png" alt="Ten blue solids, each with its number of faces, from 25 to 67. Among them: a square plate with square holes, a block with two slots, a long bracket with holes in its ends, an L-shaped block with three holes, a plate with many small holes, a tube on a base plate, and a ring with teeth like a gear" width="1725" height="720" loading="lazy"></a>
+    <figcaption>Ten of the 24 usable solids, with the number of faces of each. They are every second or third one in the order of the run.</figcaption>
+  </figure>
+    <p><span class="task-tag">Result</span> These look like parts from a real machine: plates with many holes, brackets, a ring with teeth. None is a plain block.</p>
+  </div>
+
+  <h3>Seen from all sides</h3>
+  <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/autobrep-turn.gif" title="Open this picture by itself"><picture><source media="(prefers-reduced-motion: reduce), print" srcset="assets/cad-task-results/autobrep-turn.png"><img src="assets/cad-task-results/autobrep-turn.gif" alt="Five blue solids side by side, each turning once all the way around: a box with two square openings, a bracket plate with two slots, a housing with rounded corners and holes, a thin strip with a row of holes, and a flat plate with small square holes" width="1100" height="229" loading="lazy"></picture></a>
+    <figcaption>Five of the 24 usable solids, from the plainest to the most detailed, in one full turn. How the five were picked: <a href="cad-task-results.html#turning">the overview</a>.</figcaption>
+  </figure>
+
+  <h3>How a try ends, next to BrepGen</h3>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>Outcome</th><th>AutoBrep</th><th>BrepGen</th></tr></thead>
+    <tbody>
+      <tr><th>A usable solid</th><td>24 of 64 (38%)</td><td>40 of 64 (63%)</td></tr>
+      <tr><th>A solid with a flaw</th><td>28 of 64</td><td>2 of 64</td></tr>
+      <tr><th>Nothing</th><td>12 of 64</td><td>22 of 64</td></tr>
+      <tr><th>Faces in a saved part, middle value</th><td>32</td><td>9</td></tr>
+      <tr><th>Time for one try</th><td>About 22 seconds</td><td>About 8 seconds</td></tr>
+    </tbody>
+  </table></div>
+  <p>The same three checks as for BrepGen, one after another.</p>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>Check</th><th>Tries that got this far</th></tr></thead>
+    <tbody>
+      <tr><th>1. A part file was saved at all</th><td>52 of 64</td></tr>
+      <tr><th>2. The <a href="cad-definitions.html#cad-kernel">CAD kernel</a>'s own check passed</th><td>48 of 64</td></tr>
+      <tr><th>3. The file holds one solid, and its surface is sealed</th><td>24 of 64</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The usual failure: a file that is not a sealed solid</h3>
+  <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/autobrep-flawed.png" title="Open this picture by itself"><img src="assets/cad-task-results/autobrep-flawed.png" alt="Five orange solids: a thick ring, a triangular plate with a post, a rod with a thin spike, a U-shaped block, and a plate with a D-shaped opening. Four are labelled not one solid, and one is labelled surface not sealed" width="1725" height="375" loading="lazy"></a>
+    <figcaption>Five of the 28 flawed results, every fifth one in the order of the run. They look like parts, and none of them is a solid.</figcaption>
+  </figure>
+  <p>28 of 64 tries saved a file that failed a check. In 4 of the 28 the kernel's own check failed. In 17 the faces did not close up into a solid. In 7 there was a solid, but its surface had a gap.</p>
+
+  <h3>What to remember</h3>
+  <ul>
+    <li><strong>The parts are much more detailed than BrepGen's.</strong> The plainest saved part has 24 faces, and the largest has 68. BrepGen's middle value is 9 faces.</li>
+    <li><strong>Fewer of them are usable: 38% against 63%.</strong> AutoBrep nearly always saves something, 52 of 64 against BrepGen's 42 of 64. The failure moves to the last step: the faces do not seal into one solid.</li>
+    <li><strong>This is not a like-for-like contest.</strong> The two models were trained on different collections of parts, and BrepGen's is the simpler one. A part with more faces has more seams that can fail. The run used the "medium" setting only.</li>
+    <li><strong>Writing the connections down did not make closing easy.</strong> <a href="cad-papers-brep.html#autobrep">2.4.C.2</a> explains that AutoBrep writes who touches whom into the same row as the faces. In our small test the faces still often failed to meet exactly.</li>
+  </ul>
+</section>
+
+<section id="caddreamer" data-title="CADDreamer">
+  <h2 class="paper-title"><span class="paper-name">CADDreamer</span> <span class="paper-tagline">One picture goes in, clean faces come out</span></h2>
+  <dl class="paper-facts">
+    <div><dt>The paper</dt><dd><a href="cad-papers-brep.html#caddreamer">CADDreamer in 2.4.C.2</a>{{cite:li2025caddreamercadobjectgeneration}}</dd></div>
+    <div><dt>Goes in</dt><dd>One picture of the part. In the test the picture is a normal map: the color of each pixel says which way the surface faces there. The step from a photo to a normal map was not part of the test.</dd></div>
+    <div><dt>Comes out</dt><dd>Flat, round, and cone-shaped faces, trimmed where they meet, saved as a CAD file.</dd></div>
+    <div><dt>Built on</dt><dd>A multi-view diffusion model, an existing one that the authors trained further. After it comes a fitting program in which nothing is learned.</dd></div>
+    <div><dt>What we ran</dt><dd>20 pictures with one try each: the 4 examples that come with the code, and the first 16 of the authors' test set.</dd></div>
+    <div><dt>What came back</dt><dd><strong>14 of 20 (70%)</strong> became a closed solid, after a joining step that we added. About 28 minutes for one picture.</dd></div>
+  </dl>
+  <p><strong>The question.</strong> CADDreamer gets one picture. It has to imagine the five sides that the picture does not show, and then fit exact flat and round faces to a rough shape. Either step could go wrong. Which one does?</p>
+  <p><strong>The answer in one line.</strong> The imagining holds up. The fitting is the weak step: for about a third of the pictures it crashes and nothing comes out.</p>
+
+  <h3>Task and result</h3>
+  <p>Five tasks in one picture. A to D are four of the pictures that gave a part. E is one of the six that gave nothing.</p>
+  <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/caddreamer-examples.png" title="Open this picture by itself"><img src="assets/cad-task-results/caddreamer-examples.png" alt="Five columns, A to E. Top row: the picture that went in, a part painted in colors that show which way each face points. Middle row: the result of CADDreamer in blue, with 7 or 8 faces, for A to D, and the words no part produced for E. Bottom row: the intended part in grey. A is an L-shaped block, B a wedge, C a block with a step, D a thin L-shaped plate, and E a cylinder" width="1725" height="1050" loading="lazy"></a>
+    <figcaption>Top: the picture that went in. Blue: what CADDreamer made. Grey: the intended part. The picture calls the faces "surfaces" and the intended part the "true part".</figcaption>
+  </figure>
+  <p>The blue part and the grey part are turned differently. CADDreamer builds its part as the camera of the picture sees it, and the intended part is stored in its own directions. So compare the shapes and not the poses.</p>
+
+  <h3>Seen from all sides</h3>
+  <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/caddreamer-turn.gif" title="Open this picture by itself"><picture><source media="(prefers-reduced-motion: reduce), print" srcset="assets/cad-task-results/caddreamer-turn.png"><img src="assets/cad-task-results/caddreamer-turn.gif" alt="Five blue solids side by side, each turning once all the way around: a slanted bar, a block with a V-shaped notch, a thin square plate, a block with a zigzag edge, and a round pin with a head" width="1100" height="229" loading="lazy"></picture></a>
+    <figcaption>Five of the 14 parts that CADDreamer wrote, from the plainest to the most detailed, in one full turn. How the five were picked: <a href="cad-task-results.html#turning">the overview</a>.</figcaption>
+  </figure>
+
+  <h3>The whole test, counted</h3>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>What was checked</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><th>The first two steps worked: six views, then a rough shape</th><td>20 of 20</td></tr>
+      <tr><th>A part file was written</th><td>14 of 20</td></tr>
+      <tr><th>Closed solid, straight from the authors' program</th><td>0 of 20. The program never joins the faces.</td></tr>
+      <tr><th>Closed solid after our joining step</th><td>14 of 20</td></tr>
+      <tr><th>Faces in a part</th><td>5 to 10, with 8 in the middle</td></tr>
+      <tr><th>Time for one picture</th><td>About 28 minutes</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>What to remember</h3>
+  <ul>
+    <li><strong>When a part comes out, its shape is right.</strong> We turned each result until it lined up with the intended part. The 12 results that have an intended part were then at a distance of 0.8 from it. Two samplings of the same intended part are at 0.6 from each other, so 0.8 is close to the best possible. The turning is our own step and keeps the best fit, so this is on the generous side.</li>
+    <li><strong>About a third of the pictures gave nothing: 6 of 20.</strong> All six failed in the last step, where clean faces are fitted and cut against each other. The first two steps always worked. A failed picture that was run again sometimes failed in a different way, so read 14 of 20 as "about two thirds".</li>
+    <li><strong>The faces come out loose, as with NURBGen.</strong> The released program writes trimmed faces and never joins them. The authors' own example files are the same. Here the faces do meet: when we sewed them together, as for <a href="#nurbgen">NURBGen</a>, all 14 files closed.</li>
+    <li><strong>It is slow, and the test parts are simple.</strong> About 28 minutes for one picture, and 5 to 10 faces in a part.</li>
+  </ul>
+</section>
+
+<section id="b-repler" data-title="B-repLer">
+  <h2 class="paper-title"><span class="paper-name">B-repLer</span> <span class="paper-tagline">A finished solid and an instruction go in, the changed solid comes out</span></h2>
+  <dl class="paper-facts">
+    <div><dt>The paper</dt><dd><a href="cad-papers-brep.html#b-repler">B-repLer in 2.4.C.2</a>{{cite:liu2026breplerlanguageguidededitingcad}}</dd></div>
+    <div><dt>Goes in</dt><dd>A finished solid and an instruction in words. No recipe is needed.</dd></div>
+    <div><dt>Comes out</dt><dd>The changed solid, as a B-rep.</dd></div>
+    <div><dt>Built on</dt><dd>Its own models, which work on a short code for the whole B-rep. No big language model runs when you use it.</dd></div>
+    <div><dt>What we ran</dt><dd>100 edits picked at random from the authors' list of 500. The authors let the model try each edit 8 times and count the edit as done when any try works. We count the first try, as for every other paper, and give the authors' count next to it.</dd></div>
+    <div><dt>What came back</dt><dd><strong>67 of 100 (67%)</strong> first tries were usable solids. With 8 tries, 93 of 100 edits got one. About 4 seconds for one try.</dd></div>
+  </dl>
+  <p><strong>The question.</strong> <a href="cad-task-results-recipe.html#cad-editor">CAD-Editor</a> needs the recipe of a part. Most real parts arrive without one. B-repLer edits the finished solid directly. Can a sentence really change a solid and leave it closed?</p>
+  <p><strong>The answer in one line.</strong> Yes, but not every time. One try gives a sound solid two times in three, which is why the authors let it try 8 times.</p>
+
+  <h3>Task and result</h3>
+  <p>Five tasks in one picture, from one of the closest results to one of the worst.</p>
+  <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/brepler-examples.png" title="Open this picture by itself"><img src="assets/cad-task-results/brepler-examples.png" alt="Five columns, A to E. Top row in grey: the part before the edit. Middle row in blue: the edit that B-repLer made. Bottom row in green: the reference edit. A is a bar, B a bar with two blocks on its ends, C a pin that stands on a block, D a screw with a wide head, and E a ring. In A to D the blue result looks like the green one. In E the blue result is a closed plug, and the green one is still a ring" width="1725" height="1050" loading="lazy"></a>
+    <figcaption>Grey: the part that went in. Blue: what B-repLer made. Green: the reference edit from the test data.</figcaption>
+  </figure>
+  <div class="table-scroll" style="--cols:3"><table class="learning-table">
+    <thead><tr><th>Task</th><th>The instruction</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><th>A</th><td>"Adapt the hole for use with a non-countersunk, standard-head fastener."</td><td>Looks like the reference edit. Distance 0.028.</td></tr>
+      <tr><th>B</th><td>"Extend the lower and recessed faces of the left block's step feature to eliminate the re-entrant corner."</td><td>Looks like the reference edit. Distance 0.040.</td></tr>
+      <tr><th>C</th><td>"Remove the integrated guide feature to provide clearance for other parts."</td><td>The block is gone and the pin is left, as in the reference. Distance 0.048.</td></tr>
+      <tr><th>D</th><td>"Re-establish a sharp corner under the head to act as a definitive seating surface."</td><td>The head is now flat underneath, as in the reference. Distance 0.057.</td></tr>
+      <tr><th>E</th><td>"Create a specific internal profile to act as a poka-yoke (mistake-proofing) feature, ensuring the bushing can only be assembled with a specific mating part in the correct orientation."</td><td>Wrong. It closed the ring into a plug. The reference keeps the ring open and shapes its inside. Distance 0.179.</td></tr>
+    </tbody>
+  </table></div>
+  <p>"Distance" measures how far the result is from the reference edit, with the authors' own score. Lower is closer. The five tasks sit at the 10%, 33%, 50%, 67%, and 92% marks when all results are sorted by distance.</p>
+
+  <h3>Seen from all sides</h3>
+  <figure class="equation-figure result-figure" style="max-width:760px">
+    <a class="figure-zoom" href="assets/cad-task-results/brepler-turn.gif" title="Open this picture by itself"><picture><source media="(prefers-reduced-motion: reduce), print" srcset="assets/cad-task-results/brepler-turn.png"><img src="assets/cad-task-results/brepler-turn.gif" alt="Five blue solids side by side, each turning once all the way around: a plain block, a flat plate with rounded corners, a thin frame of bars, a round bushing with a flange and a hole, and a hexagonal nut" width="1100" height="229" loading="lazy"></picture></a>
+    <figcaption>Five solids that B-repLer edited, from the plainest to the most detailed, in one full turn. They are not the five tasks above. How the five were picked: <a href="cad-task-results.html#turning">the overview</a>.</figcaption>
+  </figure>
+
+  <h3>The whole test, counted</h3>
+  <div class="table-scroll" style="--cols:2"><table class="learning-table">
+    <thead><tr><th>What was checked</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><th>Edits whose first try is a usable solid</th><td>67 of 100</td></tr>
+      <tr><th>Edits with a usable solid in at least one of 8 tries, the authors' way of counting</th><td>93 of 100</td></tr>
+      <tr><th>All tries that gave a usable solid</th><td>531 of 800 (66%)</td></tr>
+      <tr><th>Distance to the reference edit, middle value</th><td>0.048. The authors report about 0.05.</td></tr>
+      <tr><th>Time</th><td>About 4 seconds to edit, and then about 20 minutes on 14 processor cores to rebuild all 800 results into solids</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>What to remember</h3>
+  <ul>
+    <li><strong>Editing a solid is a game of several tries.</strong> One try alone works two times in three. With 8 tries almost every edit gets a sound solid. A person who uses the tool would do the same: ask again.</li>
+    <li><strong>The paper's numbers hold up.</strong> With 8 tries we count 93 of 100 edits against their 91%, and a distance of 0.048 against their 0.05.</li>
+    <li><strong>The distance says little, as with <a href="cad-task-results-recipe.html#cad-editor">CAD-Editor</a>.</strong> Many edits in the test are tiny: a chamfer, the shape of a hole. The part before the edit is already at 0.057 from the reference. The result was closer to the reference than the untouched part in only 42 of 93 edits. The pictures are the better guide.</li>
+    <li><strong>It edits parts that have no recipe.</strong> CAD-Editor cannot do that. Some of the test parts are curved, such as the screw and the ring above.</li>
+  </ul>
+</section>
+
+<section id="run-notes" data-title="Notes on the runs">
+  <h2>Notes on the runs</h2>
+  <p>For readers who want to repeat a run. Every run used the authors' released code and trained model, on one graphics card.</p>
+  <div class="table-scroll" style="--cols:4"><table class="learning-table">
+    <thead><tr><th>Paper</th><th>Run on</th><th>What it was given</th><th>What we had to change</th></tr></thead>
+    <tbody>
+      <tr><th>BrepGen</th><td>9 December 2026</td><td>64 tries, with the model trained on DeepCAD parts</td><td>The authors' script never stops by itself, so its sampling step was called 64 times.</td></tr>
+      <tr><th>NURBGen</th><td>12 December 2026</td><td>100 descriptions picked at random from the test set</td><td>One setting had a name that the library did not accept. We added the step that joins the faces.</td></tr>
+      <tr><th>AutoBrep</th><td>25 December 2026</td><td>64 tries, complexity "medium"</td><td>Nothing.</td></tr>
+      <tr><th>CADDreamer</th><td>25 December 2026</td><td>4 pictures that come with the code and the first 16 of the test set</td><td>A few files that the code expects were missing, and we used stand-ins. The test pictures needed a see-through background. We added the step that joins the faces.</td></tr>
+      <tr><th>B-repLer</th><td>25 December 2026</td><td>100 edits picked at random from the authors' list of 500, 8 tries each</td><td>Nothing.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
 <section id="next" data-title="Where to read next">
   <h2>Where to read next</h2>
-  <p><a href="cad-task-results-recipe.html#chapter-start">The recipe page</a> has the results for the six recipe papers. <a href="cad-task-results.html#not-tested">The overview</a> lists the five B-rep papers that have no result yet. Three of them can be run next.</p>
+  <p><a href="cad-task-results-recipe.html#chapter-start">The recipe page</a> has the results for the six recipe papers. <a href="cad-task-results-gpt.html#chapter-start">The third page</a> has two tools that prompt GPT and train nothing. <a href="cad-task-results.html#not-tested">The overview</a> lists the two B-rep papers that have no result yet.</p>
 </section>

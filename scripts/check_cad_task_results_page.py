@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that the Task results pages (2.4.D and its two parts) agree with their data.
+"""Check that the Task results pages (2.4.D and its three parts) agree with their data.
 
 Run after prepare_cad_task_results.py. It compares the pages with
 cad_task_results.json (the counts of the test), with the picture manifest
@@ -14,7 +14,7 @@ import hashlib, json, re, sys
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'book/assets/cad-task-results'
 TEXTS = ROOT / 'scripts/cad_task_results/data'
-PAGES = ['cad-task-results.html', 'cad-task-results-recipe.html', 'cad-task-results-brep.html']
+PAGES = ['cad-task-results.html', 'cad-task-results-recipe.html', 'cad-task-results-brep.html', 'cad-task-results-gpt.html']
 OTHER_CAD_PAGES = ['cad.html', 'cad-equations.html', 'cad-papers.html', 'cad-papers-recipe.html', 'cad-papers-brep.html', 'cad-papers-moving.html', 'cad-papers-editing.html', 'cad-definitions.html', 'cad-open-problems.html']
 sources = {name: (ROOT / 'book/chapters' / name).read_text() for name in PAGES}
 data = json.loads((ROOT / 'scripts/cad_task_results.json').read_text())
@@ -56,9 +56,13 @@ for p in data['papers']:
     need(headline, f'{p["name"]} headline', 'cad-task-results.html')
     if p['built_on'].lower() not in texts[p['page']].lower():
         problems.append(f'{p["name"]}: {p["page"]} does not name the model it is built on, {p["built_on"]}')
-recipe, brep = 'cad-task-results-recipe.html', 'cad-task-results-brep.html'
+recipe, brep, gpt = 'cad-task-results-recipe.html', 'cad-task-results-brep.html', 'cad-task-results-gpt.html'
 shares = [percent(p['usable'], p['tries']) for p in data['papers'] if p['form'] == 'recipe']
 need(f'{min(shares)}% to {max(shares)}%', 'range of the recipe papers', 'cad-task-results.html')
+shares = [percent(p['usable'], p['tries']) for p in data['papers'] if p['form'] == 'brep']
+need(f'The five B-rep papers gave {min(shares)}% to {max(shares)}%', 'range of the B-rep papers', 'cad-task-results.html')
+words = {8: 'Eight', 9: 'Nine', 10: 'Ten', 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen'}
+need(f'{words[len(data["papers"])]} of the thirteen papers could be run', 'number of papers that were run', 'cad-task-results.html')
 tries = [p['tries'] for p in data['papers']]
 need(f'between {min(tries)} and {max(tries)} tries', 'size of the tests', 'cad-task-results.html')
 
@@ -146,6 +150,85 @@ need(f"{p['closed_without_joining']} of {p['tries']}. The program never joins", 
 need(f"intended parts {p['intended_parts_closed_after_joining']} of {p['tries']}", 'NURBGen intended parts', brep)
 need(f"The typical distance is {p['distance']}, in the same range as FutureCAD's {papers['futurecad']['distance']}", 'NURBGen distance', brep)
 
+# ---- AutoBrep
+p = papers['autobrep']
+same(p['usable'] + p['flawed'] + p['nothing'], p['tries'], 'AutoBrep outcomes add up')
+same(p['checks']['file_saved'], p['usable'] + p['flawed'], 'AutoBrep saved files')
+same(p['checks']['sealed'], p['usable'], 'AutoBrep sealed solids')
+same(sum(p['flawed_because'].values()), p['flawed'], 'AutoBrep flaws add up')
+same(p['checks']['file_saved'] - p['checks']['kernel_check_passed'], p['flawed_because']['kernel_check_failed'], 'AutoBrep kernel check')
+old = papers['brepgen']
+need(f"A usable solid {p['usable']} of {p['tries']} ({percent(p['usable'], p['tries'])}%) {old['usable']} of {old['tries']} ({percent(old['usable'], old['tries'])}%)", 'AutoBrep next to BrepGen', brep)
+need(f"A solid with a flaw {p['flawed']} of {p['tries']} {old['flawed']} of {old['tries']}", 'AutoBrep flawed', brep)
+need(f"Nothing {p['nothing']} of {p['tries']} {old['nothing']} of {old['tries']}", 'AutoBrep nothing', brep)
+need(f"middle value {p['faces']['middle']} {p['brepgen_middle_faces']}", 'AutoBrep faces', brep)
+for label, key in [('saved at all', 'file_saved'), ("own check passed", 'kernel_check_passed'), ('its surface is sealed', 'sealed')]:
+    need(f"{label} {p['checks'][key]} of {p['tries']}", 'AutoBrep checks', brep)
+flaws = p['flawed_because']
+need(f"In {flaws['kernel_check_failed']} of the {p['flawed']} the kernel's own check failed. In {flaws['not_one_solid']} the faces did not close up into a solid. In {flaws['gap']} there was a solid", 'AutoBrep flaws', brep)
+need(f"The plainest saved part has {p['faces']['fewest']} faces, and the largest has {p['faces']['most']}", 'AutoBrep faces', brep)
+need(f"{p['checks']['file_saved']} of {p['tries']} against BrepGen's {old['checks']['file_saved']} of {old['tries']}", 'AutoBrep saved files next to BrepGen', brep)
+need(f"about {p['faces']['middle']} faces where BrepGen's have about {p['brepgen_middle_faces']}", 'AutoBrep faces in the overview', 'cad-task-results.html')
+
+# ---- CADDreamer
+p = papers['caddreamer']
+same(p['file_written'], p['usable'], 'CADDreamer: every written file closed after joining')
+need(f"then a rough shape {p['first_steps_worked']} of {p['tries']}", 'CADDreamer first steps', brep)
+need(f"A part file was written {p['file_written']} of {p['tries']}", 'CADDreamer files', brep)
+need(f"{p['closed_without_joining']} of {p['tries']}. The program never joins the faces", 'CADDreamer without joining', brep)
+need(f"Closed solid after our joining step {p['usable']} of {p['tries']}", 'CADDreamer after joining', brep)
+need(f"{p['faces']['fewest']} to {p['faces']['most']}, with {p['faces']['middle']} in the middle", 'CADDreamer faces', brep)
+need(f"The {p['compared']} results that have an intended part were then at a distance of {p['distance_after_turning']} from it", 'CADDreamer distance', brep)
+need(f"gave nothing: {p['tries'] - p['file_written']} of {p['tries']}", 'CADDreamer failures', brep)
+
+# ---- B-repLer
+p = papers['b-repler']
+same(p['all_tries']['tries'], p['tries'] * p['tries_each'], 'B-repLer tries')
+need(f"Edits whose first try is a usable solid {p['usable']} of {p['tries']}", 'B-repLer first try', brep)
+need(f"the authors' way of counting {p['any_of_eight']} of {p['tries']}", 'B-repLer any try', brep)
+need(f"{p['all_tries']['usable']} of {p['all_tries']['tries']} ({percent(p['all_tries']['usable'], p['all_tries']['tries'])}%)", 'B-repLer all tries', brep)
+need(f"middle value {p['distance']}. The authors report about {p['authors']['distance']}", 'B-repLer distance', brep)
+need(f"{p['any_of_eight']} of {p['tries']} edits against their {p['authors']['valid']}%", "B-repLer against the authors' number", brep)
+need(f"already at {p['distance_untouched']} from the reference", 'B-repLer untouched part', brep)
+need(f"only {p['closer_than_untouched'][0]} of {p['closer_than_untouched'][1]} edits", 'B-repLer closer than untouched', brep)
+need(f"With all {p['tries_each']} tries: {p['any_of_eight']} of {p['tries']} ({percent(p['any_of_eight'], p['tries'])}%)", 'B-repLer in the overview', 'cad-task-results.html')
+edits = json.loads((TEXTS / 'brepler_texts.json').read_text())
+for letter, item in edits.items():
+    need(f'{letter} "{item["prompt"]}"', f'B-repLer task {letter}', brep)
+    need(f"Distance {item['distance']:.3f}.", f'B-repLer distance {letter}', brep)
+
+# ---- the two tools that prompt GPT
+tools = {t['id']: t for t in data['gpt_tools']}
+t = tools['cad-assistant']
+for kind, label in [('sketch', 'flat sketches'), ('solid', 'solid parts')]:
+    count = f"{t[kind]['right']} of {t[kind]['asked']} ({percent(t[kind]['right'], t[kind]['asked'])}%)"
+    need(count, f'CAD-Assistant {label}', gpt)
+    need(count, f'CAD-Assistant {label}', 'cad-task-results.html')
+need(f"What the authors report {t['sketch']['paper']}% {t['solid']['paper']}%", "CAD-Assistant authors' numbers", gpt)
+need(f"It got {t['blind_trial'][0]} of {t['blind_trial'][1]} questions right. With the pictures working it got {t['seeing_trial'][0]} of {t['seeing_trial'][1]}", 'CAD-Assistant trial', gpt)
+need(f"Built on {t['model']}", 'CAD-Assistant model', gpt)
+t = tools['cadialogue']
+for model, label in [('gpt41', 'GPT-4.1'), ('gpt4o', 'GPT-4o')]:
+    m = t[model]
+    same(m['first_try'] + m['after_fix'] + m['never'], t['descriptions'], f'CADialogue {label} programs add up')
+    same(sum(whole for _, whole in m['by_level']), t['descriptions'], f'CADialogue {label} levels add up')
+    same(sum(part for part, _ in m['by_level']), m['sound'], f'CADialogue {label} sound results add up')
+    need(f"{m['sound']} of {t['descriptions']} ({percent(m['sound'], t['descriptions'])}%)", f'CADialogue {label}', 'cad-task-results.html')
+a, b = t['gpt41'], t['gpt4o']
+n = t['descriptions']
+need(f"on the first try {a['first_try']} of {n} {b['first_try']} of {n}", 'CADialogue first try', gpt)
+need(f"after a repair {a['after_fix']} of {n} {b['after_fix']} of {n}", 'CADialogue repairs', gpt)
+need(f"three repairs {a['never']} of {n} {b['never']} of {n}", 'CADialogue never ran', gpt)
+need(f"closed solids {a['sound']} of {n} ({percent(a['sound'], n)}%) {b['sound']} of {n} ({percent(b['sound'], n)}%)", 'CADialogue sound results', gpt)
+need(' '.join(', '.join(f'{part} of {whole}' for part, whole in m['by_level']) for m in (a, b)), 'CADialogue levels', gpt)
+need(f"About {a['looks_right']} of {n} ({percent(a['looks_right'], n)}%)", 'CADialogue by eye', gpt)
+need(f"{a['one_solid']} of the {a['sound']} results are exactly one solid", 'CADialogue one solid', gpt)
+need(f"{a['three_runs_first_try'][0]}, {a['three_runs_first_try'][1]}, and {a['three_runs_first_try'][2]} times", 'CADialogue three runs', gpt)
+same(a['three_runs_first_try'][-1], a['first_try'], 'CADialogue: the table shows the last run')
+for tool in data['gpt_tools']:
+    if f'<section id="{tool["id"]}"' not in sources[gpt]:
+        problems.append(f'{tool["name"]} has no section on {gpt}')
+
 # ---- the tasks quoted on the pages are tasks that were really given
 saved = json.loads((TEXTS / 'texts.json').read_text())
 clean = lambda s: ' '.join(s.replace('\u00a0', ' ').split()).lstrip(', ')
@@ -171,6 +254,12 @@ for letter, item in nurb.items():
 picks = json.loads((TEXTS / 'batch2_picks.json').read_text())
 overlaps = [f'{overlap:.0f}%' for _, _, overlap in picks['cadena_examples']]
 need(f"{', '.join(overlaps[:-1])}, and {overlaps[-1]} overlap", 'CADENA example overlaps', recipe)
+turns = [item for item in manifest if 'still' in item]
+same(sorted(item['paper'] for item in turns), sorted([p['id'] for p in data['papers']] + ['cadialogue']), 'a turning picture for every paper or tool that makes a solid')
+need('360 degrees in 36 steps of 10 degrees', 'what a turning picture is', 'cad-task-results.html')
+shown = json.loads((TEXTS / 'turn_sources.json').read_text())
+if any(len(files) != 5 for files in shown.values()) or len(shown) != len(turns):
+    problems.append('turn_sources.json should list five results for each turning picture')
 
 # ---- papers with no result yet
 section = re.search(r'<section id="not-tested".*?</section>', sources['cad-task-results.html'], re.S).group(0)
@@ -205,6 +294,15 @@ for item in manifest:
     if len(tags) != 1:
         problems.append(f'{item["file"]} is used {len(tags)} times')
         continue
+    if 'still' in item:                         # a turning picture: one full turn, and a still for print and for less motion
+        still = ASSETS / item['still']
+        if not still.exists() or hashlib.sha256(still.read_bytes()).hexdigest() != item['still_sha256']:
+            problems.append(f'{item["still"]} is missing or changed since the manifest was written')
+        fallback = '<source media="(prefers-reduced-motion: reduce), print" srcset="assets/cad-task-results/%s"><img src="assets/cad-task-results/%s"' % (item['still'], item['file'])
+        if fallback not in raw:
+            problems.append(f'{item["file"]}: the page does not offer {item["still"]} for print and for less motion')
+        if item['frames'] != 36 or 'turning once all the way around' not in tags[0]:
+            problems.append(f'{item["file"]}: it should be one full turn in 36 steps, and its alt text should say that it turns')
     if f'width="{item["width"]}" height="{item["height"]}"' not in tags[0]:
         problems.append(f'{item["file"]}: width and height on the page do not match the picture')
     alt = re.search(r'alt="([^"]*)"', tags[0])
@@ -243,4 +341,4 @@ for name in OTHER_CAD_PAGES:
 if problems:
     print('\n'.join(problems))
     sys.exit(1)
-print(f'cad-task-results pages: {len(data["papers"])} papers tested, {len(manifest)} pictures, and all quoted counts and tasks match the data')
+print(f'cad-task-results pages: {len(data["papers"])} papers and {len(data["gpt_tools"])} GPT tools tested, {len(manifest)} pictures, {len(turns)} of them turning, and all quoted counts and tasks match the data')

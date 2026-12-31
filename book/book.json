@@ -116,7 +116,7 @@
       "title": "Task results: running the code",
       "source": "chapters/cad-task-results.html",
       "output": "cad-task-results.html",
-      "description": "What happened when the papers' released code was run on a small test: how the tests were run, all results side by side, and which papers have no result yet.",
+      "description": "What happened when the papers' released code was run on a small test: how the tests were run, all results side by side, turning pictures of the 3D results, and which papers have no result yet.",
       "group": "3d-generation",
       "parent": "cad.html"
     },
@@ -134,7 +134,16 @@
       "title": "B-rep papers: results",
       "source": "chapters/cad-task-results-brep.html",
       "output": "cad-task-results-brep.html",
-      "description": "Tasks and results for the two B-rep papers that could be run: BrepGen and NURBGen.",
+      "description": "Tasks and results for the five B-rep papers that could be run: BrepGen, NURBGen, AutoBrep, CADDreamer, and B-repLer.",
+      "group": "3d-generation",
+      "parent": "cad-task-results.html"
+    },
+    {
+      "number": "2.4.D.3",
+      "title": "Prompted GPT tools: results",
+      "source": "chapters/cad-task-results-gpt.html",
+      "output": "cad-task-results-gpt.html",
+      "description": "Tasks and results for two tools that prompt GPT and train nothing: CAD-Assistant answers questions about a CAD file, and CADialogue writes a FreeCAD program from a description.",
       "group": "3d-generation",
       "parent": "cad-task-results.html"
     },
